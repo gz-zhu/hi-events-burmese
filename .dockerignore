@@ -12,5 +12,9 @@ misc
 
 fly.toml
 
-frontend/.env*
-backend/.env*
+**/.env*
+.env*
+.git
+frontend/node_modules
+frontend/dist
+backend/vendor
