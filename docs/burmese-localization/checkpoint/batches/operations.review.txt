@@ -1,0 +1,25 @@
+o0019 Headliners may be speakers as well as performing artists; verify preferred domain wording.
+o0098–o0100 Please review the team’s wording for production run sheets.
+o0186–o0187 Review the grammar after checking the runtime values of {0}.
+o0244 Check whether this filter is shown on its own or as a modifier for date.
+o0371–o0391 Review calendar-rule sentence fragments assembled at runtime for natural Burmese word order.
+o0444 Review with the option label appended by the UI.
+o0503 Review metric wording against the data unit (count versus percentage).
+o0512 Review gross-sales wording with finance terminology.
+o0633 Review wording for payment reference in the full paragraph.
+o0701–o0704 Confirm webhook transliteration from glossary expansion.
+o0774 Tax terminology needs native and domain review, in particular reverse charge mechanism.
+o0817–o0819 Confirm finance labels on the report.
+o0966 Review the formal data-controller wording with a native speaker familiar with privacy law.
+o0978–o1060 Review point-of-sale terms for consistent door-sales terminology.
+o1026 Check whether Covers means a count of admissions or the scope of a licence. Current wording assumes scope.
+o1034 Keep APP_LICENCE_KEY and both commands unchanged.
+o1095 Confirm that single seat means orphaned empty seat, as implied by nearby rule.
+o1113 Check whether {0} is always a named venue map.
+o1197 Thrust is a theatre arrangement; confirm local vocabulary for a stage extending into the audience.
+o1210 Check action inflection for the runtime value of {0}.
+o0244 Confirmed filter modifier for non-edited occurrences.
+o1026 Confirmed covered annual sales scope, clarified label.
+o1095 Confirmed orphaned empty seat rule in SeatingRulesCard.
+o1113 Confirmed {0} is the name of the source venue map.
+o1210 Source substitutes literal English activated/cancelled strings; localization is preserved around the placeholder, but this English fragment is a source-level issue.

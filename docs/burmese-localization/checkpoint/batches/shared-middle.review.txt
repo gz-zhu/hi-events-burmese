@@ -1,0 +1,1 @@
+s1186–s1207, s1212–s1215 — review security guidance and API terminology in UI.

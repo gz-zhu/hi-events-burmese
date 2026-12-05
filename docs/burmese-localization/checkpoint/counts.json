@@ -1,0 +1,663 @@
+{
+  "total": {
+    "frontend translated": 5174,
+    "frontend invariant": 53,
+    "frontend fallback": 53,
+    "JSON translated": 1544,
+    "JSON invariant": 6,
+    "JSON fallback": 1,
+    "PHP translated": 147,
+    "PHP invariant": 1
+  },
+  "modules": {
+    "src/components/layouts/Event": {
+      "translated": 39
+    },
+    "src/components/common/NoResultsSplash": {
+      "translated": 3
+    },
+    "src/components/routes/admin": {
+      "translated": 380,
+      "invariant": 1
+    },
+    "src/components/common/ReportTable": {
+      "invariant": 1,
+      "translated": 6
+    },
+    "src/ee/box-office/components": {
+      "translated": 267,
+      "invariant": 1
+    },
+    "src/components/common/CheckInStatusModal": {
+      "invariant": 1,
+      "translated": 5
+    },
+    "src/hooks/useCheckInController.tsx": {
+      "translated": 15
+    },
+    "src/ee/seating/components": {
+      "translated": 355,
+      "invariant": 1
+    },
+    "src/components/routes/event": {
+      "translated": 1044,
+      "invariant": 7
+    },
+    "src/components/routes/settings": {
+      "invariant": 1,
+      "translated": 255
+    },
+    "src/components/routes/product-widget": {
+      "translated": 218
+    },
+    "src/ee/sso/components": {
+      "translated": 129,
+      "fallback": 1,
+      "invariant": 2
+    },
+    "src/components/modals/ProductPurchasesModal": {
+      "translated": 12,
+      "fallback": 1
+    },
+    "src/components/common/ProductsTable": {
+      "translated": 64
+    },
+    "src/components/layouts/AppLayout": {
+      "translated": 6
+    },
+    "src/components/modals/CreateAttendeeModal": {
+      "translated": 25,
+      "invariant": 1
+    },
+    "src/ee/licensing/components": {
+      "translated": 59,
+      "invariant": 1
+    },
+    "src/components/routes/events": {
+      "translated": 8
+    },
+    "src/components/routes/oauth": {
+      "translated": 15
+    },
+    "src/components/routes/organizer": {
+      "translated": 207,
+      "invariant": 21
+    },
+    "src/components/common/CheckIn": {
+      "translated": 11
+    },
+    "src/components/common/TwoFactor": {
+      "translated": 36
+    },
+    "src/components/common/EventCard": {
+      "translated": 30
+    },
+    "src/components/common/Countdown": {
+      "translated": 4
+    },
+    "src/components/layouts/CheckIn": {
+      "translated": 72,
+      "fallback": 1,
+      "invariant": 1
+    },
+    "src/components/layouts/OrganizerHomepage": {
+      "translated": 8
+    },
+    "src/components/common/OrganizerWebhookTable": {
+      "translated": 18,
+      "invariant": 1
+    },
+    "src/components/forms/ProductForm": {
+      "translated": 113
+    },
+    "src/components/layouts/EventHomepage": {
+      "translated": 40
+    },
+    "src/hooks/useSortableAccessibility.ts": {
+      "translated": 6
+    },
+    "src/components/routes/welcome": {
+      "translated": 34
+    },
+    "src/components/routes/sso": {
+      "translated": 58
+    },
+    "src/components/common/WidgetEditor": {
+      "invariant": 2,
+      "translated": 147
+    },
+    "src/components/modals/DuplicateEventModal": {
+      "fallback": 27,
+      "translated": 6
+    },
+    "src/components/common/Currency": {
+      "translated": 6
+    },
+    "src/components/modals/CreateEventModal": {
+      "translated": 27
+    },
+    "src/components/routes/auth": {
+      "translated": 90,
+      "invariant": 1
+    },
+    "src/components/common/CheckInListList": {
+      "translated": 15
+    },
+    "src/components/common/CapacityAssignmentList": {
+      "translated": 11
+    },
+    "src/components/common/PlatformFeesSettings": {
+      "translated": 19
+    },
+    "src/components/modals/SendMessageModal": {
+      "translated": 46
+    },
+    "src/components/common/CapacityHelp": {
+      "translated": 36
+    },
+    "src/components/common/AdminUsersTable": {
+      "translated": 6
+    },
+    "src/components/common/CheckInListTable": {
+      "translated": 7
+    },
+    "src/utilites/homepageSections.ts": {
+      "translated": 8
+    },
+    "src/components/forms/ProductCategoryForm": {
+      "translated": 6
+    },
+    "src/components/forms/PromoCodeForm": {
+      "translated": 16
+    },
+    "src/components/common/OrdersTable": {
+      "translated": 22,
+      "invariant": 1
+    },
+    "src/components/common/ThemeColorControls": {
+      "translated": 18
+    },
+    "src/components/common/CookieConsentBanner": {
+      "translated": 13
+    },
+    "src/components/common/TeamAccessFields": {
+      "translated": 23
+    },
+    "src/components/common/TeamAccessPanel": {
+      "translated": 13
+    },
+    "src/components/common/AdminOrdersTable": {
+      "translated": 9
+    },
+    "src/components/common/GlobalMenu": {
+      "translated": 6
+    },
+    "src/components/common/AdminEventsTable": {
+      "translated": 13
+    },
+    "src/hooks/useAttendeeActions.tsx": {
+      "translated": 12
+    },
+    "src/components/forms/CheckInListForm": {
+      "translated": 28
+    },
+    "src/components/common/AffiliateTable": {
+      "translated": 20
+    },
+    "src/components/forms/QuestionForm": {
+      "translated": 59
+    },
+    "src/components/modals/ManageAttendeeModal": {
+      "translated": 8
+    },
+    "src/components/modals/ManageOrderModal": {
+      "translated": 12
+    },
+    "src/components/modals/PublishEventModal": {
+      "translated": 14
+    },
+    "src/components/common/LocationsTable": {
+      "translated": 13
+    },
+    "src/components/modals/CreateTaxOrFeeModal": {
+      "translated": 5
+    },
+    "src/components/common/AddToCalendarCTA": {
+      "translated": 2
+    },
+    "src/components/common/AddEventToCalendarButton": {
+      "translated": 1
+    },
+    "src/components/forms/TaxAndFeeForm": {
+      "translated": 13,
+      "invariant": 1
+    },
+    "src/components/common/CheckoutQuestion": {
+      "translated": 8
+    },
+    "src/components/common/LocationPicker": {
+      "translated": 15
+    },
+    "src/components/forms/AffiliateForm": {
+      "translated": 11
+    },
+    "src/components/modals/CreateAffiliateModal": {
+      "translated": 7
+    },
+    "src/components/layouts/AuthLayout": {
+      "translated": 17
+    },
+    "src/components/modals/EditAffiliateModal": {
+      "fallback": 2
+    },
+    "src/utilites/lineup.ts": {
+      "translated": 5
+    },
+    "src/components/common/MessageList": {
+      "translated": 6
+    },
+    "src/components/common/DesignerShell": {
+      "translated": 9
+    },
+    "src/components/common/OrganizerReportTable": {
+      "translated": 24
+    },
+    "src/components/common/PromoCodeTable": {
+      "translated": 19
+    },
+    "src/components/common/SelfServiceSettings": {
+      "translated": 4
+    },
+    "src/components/modals/RefundOrderModal": {
+      "translated": 19
+    },
+    "src/components/modals/CancelOrderModal": {
+      "translated": 10
+    },
+    "src/components/common/DateTimeField": {
+      "translated": 3
+    },
+    "src/components/common/OfflinePaymentDetails": {
+      "translated": 5
+    },
+    "src/mutations/useExportAnswers.ts": {
+      "translated": 5
+    },
+    "src/components/common/ErrorDisplay": {
+      "translated": 5
+    },
+    "src/components/forms/StripeCheckoutForm": {
+      "translated": 12
+    },
+    "src/hooks/useFormErrorResponseHandler.tsx": {
+      "translated": 2
+    },
+    "src/components/layouts/Admin": {
+      "translated": 11
+    },
+    "src/components/common/QuestionAndAnswerList": {
+      "translated": 8
+    },
+    "src/components/layouts/SettingsLayout": {
+      "translated": 9
+    },
+    "src/components/common/FilterModal": {
+      "translated": 6
+    },
+    "src/components/modals/SwitchOrganizerModal": {
+      "translated": 2
+    },
+    "src/components/modals/ManageOccurrenceModal": {
+      "translated": 6
+    },
+    "src/components/common/ImageUploadDropzone": {
+      "translated": 7
+    },
+    "src/components/common/EmailTemplateSettings": {
+      "translated": 29
+    },
+    "src/components/layouts/Checkout": {
+      "translated": 28
+    },
+    "src/components/layouts/OrganizerLayout": {
+      "translated": 20
+    },
+    "src/components/common/WaitlistTable": {
+      "translated": 15
+    },
+    "src/components/common/StatusToggle": {
+      "translated": 10
+    },
+    "src/constants/eventCategories.ts": {
+      "translated": 23
+    },
+    "src/components/common/WriteAccess": {
+      "translated": 2
+    },
+    "src/components/modals/CreateOrganizerWebhookModal": {
+      "translated": 8
+    },
+    "src/components/common/AttendeeTicket": {
+      "translated": 15
+    },
+    "src/components/forms/WebhookForm": {
+      "translated": 39,
+      "invariant": 2
+    },
+    "src/components/common/AttendeeTable": {
+      "translated": 12
+    },
+    "src/components/common/EmailTemplateEditor": {
+      "translated": 28
+    },
+    "src/components/common/StatsCharts": {
+      "translated": 8
+    },
+    "src/components/modals/OfferWaitlistModal": {
+      "translated": 16
+    },
+    "src/components/common/Editor": {
+      "translated": 15
+    },
+    "src/components/common/OrderStatusBadge": {
+      "translated": 7
+    },
+    "src/components/common/AttendeeStatusBadge": {
+      "translated": 2
+    },
+    "src/components/forms/OrganizerForm": {
+      "invariant": 2,
+      "translated": 9
+    },
+    "src/components/common/BrandingUpsell": {
+      "translated": 24,
+      "invariant": 1
+    },
+    "src/components/modals/MessageRecipientsModal": {
+      "translated": 9
+    },
+    "src/ee/licensing/licenceNotice.ts": {
+      "translated": 7
+    },
+    "src/locales.ts": {
+      "translated": 20
+    },
+    "src/components/common/PendingDeletionBanner": {
+      "translated": 2
+    },
+    "src/hooks/useOrderActions.tsx": {
+      "translated": 13
+    },
+    "src/components/modals/CreateCapacityAssignmentModal": {
+      "translated": 4
+    },
+    "src/components/modals/CreateProductCategoryModal": {
+      "translated": 5
+    },
+    "src/components/modals/EditUserModal": {
+      "fallback": 6,
+      "translated": 3
+    },
+    "src/components/layouts/EventContentWidget": {
+      "translated": 3
+    },
+    "src/components/layouts/OrganizerEventsWidget": {
+      "translated": 8
+    },
+    "src/components/modals/CheckInListSuccessModal": {
+      "translated": 2
+    },
+    "src/components/common/CalendarOptionsPopover": {
+      "translated": 3
+    },
+    "src/components/common/DateField": {
+      "translated": 2
+    },
+    "src/components/common/SearchBar": {
+      "translated": 2
+    },
+    "src/components/modals/CreatePromoCodeModal": {
+      "translated": 3
+    },
+    "src/components/common/ColumnVisibilityToggle": {
+      "translated": 2
+    },
+    "src/components/common/StatBoxes": {
+      "translated": 4
+    },
+    "src/utilites/confirmationDialog.tsx": {
+      "translated": 1
+    },
+    "src/components/routes/profile": {
+      "translated": 10
+    },
+    "src/components/modals/EventLiveCelebrationModal": {
+      "translated": 4
+    },
+    "src/components/common/ContactOrganizerModal": {
+      "translated": 14
+    },
+    "src/components/modals/CreateOrganizerModal": {
+      "translated": 6
+    },
+    "src/components/common/SsoButtons": {
+      "translated": 12
+    },
+    "src/components/common/CopyButton": {
+      "translated": 1
+    },
+    "src/components/modals/ShareModal": {
+      "translated": 5
+    },
+    "src/components/common/AddressAutocomplete": {
+      "translated": 4
+    },
+    "src/hooks/useImageUploads.ts": {
+      "translated": 1
+    },
+    "src/components/modals/SelectCheckInListModal": {
+      "translated": 4
+    },
+    "src/components/modals/CreateCheckInListModal": {
+      "translated": 3
+    },
+    "src/components/common/NoEventsBlankSlate": {
+      "translated": 5
+    },
+    "src/components/modals/CreateProductModal": {
+      "translated": 4
+    },
+    "src/components/modals/CreateQuestionModal": {
+      "translated": 2
+    },
+    "src/components/common/ConfirmIdentity": {
+      "translated": 3
+    },
+    "src/components/common/DangerZone": {
+      "translated": 1
+    },
+    "src/utilites/eventListingLabels.ts": {
+      "translated": 3
+    },
+    "src/components/forms/CapaciyAssigmentForm": {
+      "translated": 5
+    },
+    "src/components/common/NumberSelector": {
+      "translated": 3
+    },
+    "src/components/common/ProgressStepper": {
+      "translated": 2
+    },
+    "src/components/common/PoweredByFooter": {
+      "translated": 3
+    },
+    "src/components/common/Callout": {
+      "translated": 1
+    },
+    "src/components/common/AnnouncementDisplay": {
+      "translated": 2
+    },
+    "src/components/modals/LocationEditModal": {
+      "translated": 7
+    },
+    "src/components/common/DownloadCsvButton": {
+      "translated": 1
+    },
+    "src/components/modals/DuplicateProductModal": {
+      "translated": 3
+    },
+    "src/components/modals/EditCapacityAssignmentModal": {
+      "fallback": 2
+    },
+    "src/components/modals/EditTaxOrFeeModal": {
+      "fallback": 4
+    },
+    "src/components/modals/EditProductModal": {
+      "translated": 2
+    },
+    "src/components/modals/EditProductCategoryModal": {
+      "translated": 2
+    },
+    "src/components/modals/EditPromoCodeModal": {
+      "fallback": 2
+    },
+    "src/components/modals/EditQuestionModal": {
+      "fallback": 2
+    },
+    "src/components/modals/EditOrganizerWebhookModal": {
+      "fallback": 3
+    },
+    "src/components/common/OrderDetails": {
+      "translated": 7
+    },
+    "src/components/common/LanguageSwitcher": {
+      "translated": 2
+    },
+    "src/components/modals/OrganizerWebhookLogsModal": {
+      "translated": 8
+    },
+    "src/components/common/PeriodSelector": {
+      "translated": 6
+    },
+    "src/components/common/AdminAccountsTable": {
+      "translated": 8
+    },
+    "src/components/modals/EditCheckInListModal": {
+      "fallback": 2
+    },
+    "src/components/common/ImpersonationBanner": {
+      "translated": 4
+    },
+    "src/utilites/imageUploadValidation.ts": {
+      "translated": 2
+    },
+    "src/components/common/InlineOrderSummary": {
+      "translated": 6
+    },
+    "src/components/modals/JoinWaitlistModal": {
+      "translated": 11
+    },
+    "src/constants/socialMediaConfig.ts": {
+      "invariant": 3
+    },
+    "src/components/common/ThemeFontControl": {
+      "translated": 2
+    },
+    "src/components/routes/my-tickets": {
+      "translated": 9
+    },
+    "src/components/common/AdvancedOptions": {
+      "translated": 2
+    },
+    "src/components/common/AttendeeList": {
+      "translated": 4
+    },
+    "src/components/modals/InviteUserModal": {
+      "translated": 4
+    },
+    "src/components/layouts/ProductWidget": {
+      "translated": 1
+    },
+    "src/components/common/JoinWaitlistButton": {
+      "translated": 2
+    },
+    "src/hooks/useUnsavedChangesGuard.ts": {
+      "translated": 1
+    },
+    "src/components/common/EntityActions": {
+      "translated": 1
+    },
+    "src/components/widget/WidgetSections": {
+      "translated": 1
+    },
+    "src/components/common/EventDateRange": {
+      "translated": 2
+    },
+    "src/components/common/OccurrenceAttendeesAndOrders": {
+      "translated": 6
+    },
+    "src/components/common/KpiGrid": {
+      "translated": 1
+    },
+    "src/components/common/OccurrenceSelect": {
+      "translated": 5
+    },
+    "src/components/common/ProductSelector": {
+      "translated": 3
+    },
+    "src/components/common/ProductPriceAvailability": {
+      "translated": 4
+    },
+    "src/components/common/WaitlistStats": {
+      "translated": 4
+    },
+    "src/components/common/EventStatusBadge": {
+      "translated": 2
+    },
+    "src/components/common/OnlineEventDetails": {
+      "translated": 1
+    },
+    "src/components/layouts/PublicOrganizer": {
+      "translated": 2
+    },
+    "src/ee/box-office/hooks": {
+      "translated": 1
+    },
+    "src/components/common/ToolBar": {
+      "translated": 1
+    },
+    "src/components/common/SettingsPage": {
+      "translated": 1
+    },
+    "src/components/common/ShareIcon": {
+      "translated": 1
+    },
+    "src/components/routes/emails": {
+      "translated": 7
+    },
+    "src/components/layouts/HomepageFrame": {
+      "translated": 1
+    },
+    "src/components/common/Turnstile": {
+      "translated": 1
+    },
+    "src/utilites/ssoErrors.ts": {
+      "translated": 1
+    },
+    "src/components/common/EventsDashboardStatusButtons": {
+      "translated": 1
+    },
+    "src/hooks/useOccurrenceCheckIn.tsx": {
+      "translated": 1
+    },
+    "src/components/common/ErrorLoadingMessage": {
+      "translated": 1
+    },
+    "src/components/common/ProfileLinkIcon": {
+      "translated": 1
+    },
+    "src/hooks/useLoginSteps.ts": {
+      "translated": 2
+    }
+  }
+}

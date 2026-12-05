@@ -1,0 +1,16 @@
+p0395, p0410, p0411 — fragments next to a changing value; check final syntax in the UI.
+p0422 — confirm whether this displays a starting price or an origin.
+p0430 — English source omits a space after {0}; Burmese keeps both placeholders and uses normal spacing.
+p0684–p0696 and p0736–p0747 — confirm the glossary for per-date inventory overrides and seat price bands with an organizer.
+p0755 — confirm surrounding linked phrase after fragment.
+p0796 — confirm terminology for lifecycle email automation.
+p0901 — tender means the point-of-sale payment method; confirm in context.
+p0950 — keep legal/privacy wording under native specialist review.
+p1094–p1110 — verify attribution/UTM terminology and “Paid Accounts” against admin data headings.
+p1196, p1198, p1200 — confirm email delivery terms and accurate Postmark setup labels.
+p1277 — “Paid organizer gone quiet” refers to the activity-trigger rules, not necessarily a paid plan.
+p1331–p1332 — validate shared inventory wording in context.
+p1389–p1396 — design presets; verify labels against screenshots.
+p1412 — fragment followed by linked page label; check sentence order in context.
+p1539 — Name, Start, End intentionally unchanged if importer recognises the literal headers only.
+p1542–p1545, p1550 — verify that the UI supplies the implied count.

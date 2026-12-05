@@ -1,0 +1,16 @@
+s1551 Review terminology for best available seat selection.
+s1636 Check runtime value of {0} for action order.
+s1704 Generate pairing code is a literal external reader menu. Preserve it.
+s1765 White-label refers to licensing terms; verify with product glossary.
+s1786, s1848, s1900, s1915 Review consistent inclusive accessibility terminology.
+s1789–s1791 Confirm canvas alignment labels (centering by horizontal versus vertical axis).
+s1943 Head is likely the head table in a banquet layout. Verify against screenshot.
+s1970 Value could be the budget seating band; review the default band in the map template.
+s1971–s2055 Review consistency of SSO and identity-provider terminology.
+s2086–s2098 Third-party setup screen labels are left in the original language. Verify consistency with vendor UI.
+s2110–s2112 Verify the result banner and emphasis markup visually.
+s2131–s2149 Review preferred Burmese spelling of locale names.
+s2156 Check where the 'From free' label appears before final review.
+s1636 Confirmed runtime meaning is cash change, corrected to အမ်းငွေ {0}.
+s1943 Confirmed label refers to head table in the banquet layout, corrected to ပင်မစားပွဲ.
+s1970 Shared identifier covers budget seating band and raw TXT record value. A neutral Burmese noun is retained for both.

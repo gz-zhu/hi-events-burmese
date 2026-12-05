@@ -1,0 +1,361 @@
+Welcome back	ပြန်လည်ကြိုဆိုပါတယ်
+English	အင်္ဂလိပ်
+Japanese	ဂျပန်
+Language	ဘာသာစကား
+Sign in	အကောင့်ဝင်ရန်
+Sign up	အကောင့်ဖွင့်ရန်
+Log in	အကောင့်ဝင်ရန်
+Log out	အကောင့်မှထွက်ရန်
+Sign out	အကောင့်မှထွက်ရန်
+Register	စာရင်းသွင်းရန်
+Create account	အကောင့်ဖွင့်ရန်
+Email	အီးမေးလ်
+Email address	အီးမေးလ်လိပ်စာ
+Email Address	အီးမေးလ်လိပ်စာ
+Password	စကားဝှက်
+Confirm Password	စကားဝှက် အတည်ပြုရန်
+Forgot password?	စကားဝှက် မေ့နေပါသလား။
+Forgot Password	စကားဝှက် မေ့နေပါသလား
+Reset Password	စကားဝှက် ပြန်သတ်မှတ်ရန်
+Reset password	စကားဝှက် ပြန်သတ်မှတ်ရန်
+First name	အမည်
+Last name	မျိုးရိုးအမည်
+First Name	အမည်
+Last Name	မျိုးရိုးအမည်
+Name	အမည်
+Dashboard	ခြုံငုံကြည့်ရန်
+Event	ပွဲ
+Events	ပွဲများ
+Organizer	စီစဉ်သူ
+Organizers	စီစဉ်သူများ
+Create event	ပွဲအသစ် ဖန်တီးရန်
+Create Event	ပွဲအသစ် ဖန်တီးရန်
+Create organizer	စီစဉ်သူ ထည့်ရန်
+Event name	ပွဲအမည်
+Event title	ပွဲအမည်
+Event details	ပွဲအချက်အလက်
+Location	နေရာ
+Venue	ကျင်းပမည့်နေရာ
+Date	ရက်စွဲ
+Time	အချိန်
+Date & Time	ရက်စွဲနှင့် အချိန်
+Date & Time:	ရက်စွဲနှင့် အချိန်:
+Timezone	အချိန်ဇုန်
+Currency	ငွေကြေး
+Ticket	လက်မှတ်
+Tickets	လက်မှတ်များ
+Ticket type	လက်မှတ်အမျိုးအစား
+Ticket details	လက်မှတ်အချက်အလက်
+Ticket:	လက်မှတ်:
+View Ticket	လက်မှတ် ကြည့်ရန်
+Print to PDF	PDF အဖြစ် ပုံနှိပ်ရန်
+Buy tickets	လက်မှတ် ဝယ်ရန်
+Get tickets	လက်မှတ် ရယူရန်
+Select tickets	လက်မှတ် ရွေးရန်
+Attendee	တက်ရောက်သူ
+Attendees	တက်ရောက်သူများ
+Attendee:	တက်ရောက်သူ:
+Product	ပစ္စည်း
+Products	ပစ္စည်းများ
+Order	မှာယူမှု
+Orders	မှာယူမှုများ
+Order summary	မှာယူမှု အနှစ်ချုပ်
+Order Summary	မှာယူမှု အနှစ်ချုပ်
+Order confirmation	မှာယူမှု အတည်ပြုချက်
+Invoice	ငွေတောင်းခံလွှာ
+Invoice Number	ငွေတောင်းခံလွှာ အမှတ်
+Date Issued	ထုတ်ပေးသည့်ရက်
+Due Date	ပေးချေရမည့်ရက်
+Download Invoice	ငွေတောင်းခံလွှာ ဒေါင်းလုဒ်လုပ်ရန်
+Checkout	မှာယူမှု အတည်ပြုရန်
+Payment	ငွေပေးချေမှု
+Payments	ငွေပေးချေမှုများ
+Payment successful	ငွေပေးချေမှု အောင်မြင်ပါသည်
+Payment failed	ငွေပေးချေမှု မအောင်မြင်ပါ
+Refund	ငွေပြန်အမ်းရန်
+Refunded	ငွေပြန်အမ်းပြီး
+Waitlist	စောင့်ဆိုင်းစာရင်း
+Join waitlist	စောင့်ဆိုင်းစာရင်းတွင် ပါဝင်ရန်
+Check-in	ဝင်ရောက်ကြောင်း အတည်ပြုရန်
+QR Code	QR ကုဒ်
+Reports	အစီရင်ခံစာများ
+Settings	ဆက်တင်များ
+Account Settings	အကောင့် ဆက်တင်များ
+Notifications	အသိပေးချက်များ
+Continue	ဆက်လုပ်ရန်
+Back	နောက်သို့
+Next	ရှေ့သို့
+Previous	ယခင်
+Save	သိမ်းရန်
+Cancel	ပယ်ဖျက်ရန်
+Close	ပိတ်ရန်
+Confirm	အတည်ပြုရန်
+Submit	ပေးပို့ရန်
+Create	ဖန်တီးရန်
+Edit	တည်းဖြတ်ရန်
+Delete	ဖျက်ရန်
+Search	ရှာရန်
+Download	ဒေါင်းလုဒ်လုပ်ရန်
+Loading...	ဖွင့်နေပါသည်…
+Success	အောင်မြင်ပါသည်
+Error	အမှား
+Free	အခမဲ့
+Paid	ငွေပေးချေပြီး
+Unpaid	ငွေမပေးချေရသေး
+Void	ပယ်ဖျက်ပြီး
+Total	စုစုပေါင်း
+Subtotal	စုစုပေါင်းခွဲ
+Quantity	အရေအတွက်
+Qty	အရေအတွက်
+Amount	ပမာဏ
+Amount Paid	ပေးချေပြီးသည့် ပမာဏ
+Amount Due	ပေးချေရမည့် ပမာဏ
+Balance Due	ကျန်ပေးချေရမည့်ငွေ
+Status	အခြေအနေ
+Description	ဖော်ပြချက်
+Rate	နှုန်းထား
+Billed To	ငွေတောင်းခံသူ
+Thank you	ကျေးဇူးတင်ပါတယ်
+Just looking for your tickets?	သင့်လက်မှတ်တွေကို ရှာနေတာလား။
+Sell out your event.	ပွဲလက်မှတ်အားလုံး ရောင်းကုန်ပါစေ။
+Keep the profit.	အမြတ်ငွေကို သင်ပဲရယူပါ။
+View Order Summary & Tickets	မှာယူမှု အနှစ်ချုပ်နှင့် လက်မှတ်များ ကြည့်ရန်
+Please find your ticket details below.	လက်မှတ်အချက်အလက်များကို အောက်တွင် ကြည့်ရှုနိုင်ပါသည်။
+These credentials do not match our records.	အကောင့်ဝင်ရန် ထည့်သွင်းထားသော အချက်အလက်များ မကိုက်ညီပါ။
+The provided password is incorrect.	ထည့်သွင်းထားသော စကားဝှက် မှားနေပါသည်။
+Your password has been reset.	သင့်စကားဝှက်ကို ပြန်လည်သတ်မှတ်ပြီးပါပြီ။
+Hi.Events	Hi.Events
+Powered by Hi.Events	Powered by Hi.Events
+{0} logo	{0} လိုဂို
+<0>{accountName}</0> requires two-factor authentication for everyone on the team. Set it up now to continue. It takes about a minute.	<0>{accountName}</0> ရှိ အဖွဲ့ဝင်တိုင်း နှစ်ဆင့် အထောက်အထားစစ်ဆေးမှု သုံးရပါမည်။ ဆက်လုပ်ရန် ယခု သတ်မှတ်ပါ။ တစ်မိနစ်ခန့် ကြာပါမည်။
+Accounts for this email address are managed by your organization. Sign in through its identity provider instead of creating a new account.	ဤအီးမေးလ်လိပ်စာနှင့် ချိတ်ဆက်ထားသော အကောင့်များကို သင့်အဖွဲ့အစည်းက စီမံပါသည်။ အကောင့်အသစ်ဖွင့်မည့်အစား အဖွဲ့အစည်း၏ အကောင့်ဝင်စနစ်ဖြင့် ဝင်ပါ။
+Affiliate program	မိတ်ဖက်အစီအစဉ်
+Already have an account? <0>{0}</0>	အကောင့်ရှိပြီးသားလား။ <0>{0}</0>
+Authentication code	အထောက်အထားစစ်ဆေးရေးကုဒ်
+Back to sign in	အကောင့်ဝင်သည့်စာမျက်နှာသို့ ပြန်သွားရန်
+By continuing you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>.	ဆက်လုပ်ခြင်းဖြင့် ကျွန်ုပ်တို့၏ <0>ဝန်ဆောင်မှုစည်းကမ်းများ</0> နှင့် <1>ကိုယ်ရေးအချက်အလက် မူဝါဒ</1> ကို သဘောတူပါသည်။
+Can't use your authenticator app or recovery codes?	အထောက်အထားစစ်ဆေးရေးအက်ပ် သို့မဟုတ် ပြန်လည်ရယူရေးကုဒ်များကို သုံးမရဘူးလား။
+Capacity management	လက်ခံနိုင်သည့် အရေအတွက် စီမံခန့်ခွဲမှု
+Check your email	သင့်အီးမေးလ်ကို စစ်ဆေးပါ
+Check your inbox! If tickets are associated with this email, you'll receive a link to view them.	ဝင်စာပုံးကို စစ်ဆေးပါ။ ဤအီးမေးလ်နှင့် ဆက်စပ်သည့် လက်မှတ်များရှိပါက ကြည့်ရှုရန်လင့်ခ်ကို ပေးပို့ပါမည်။
+Choose an account	အကောင့်တစ်ခု ရွေးပါ
+Confirm new password	စကားဝှက်အသစ်ကို အတည်ပြုပါ
+Confirm password	စကားဝှက် အတည်ပြုရန်
+Contact your account administrator or our support team. Once they've confirmed it's you, they can reset two-factor authentication so you can sign in with your password and set it up again.	အကောင့်စီမံသူ သို့မဟုတ် ကျွန်ုပ်တို့၏ ကူညီရေးအဖွဲ့ကို ဆက်သွယ်ပါ။ သင်ဖြစ်ကြောင်း အတည်ပြုပြီးလျှင် နှစ်ဆင့် အထောက်အထားစစ်ဆေးမှုကို ပြန်သတ်မှတ်ပေးနိုင်ပါသည်။ ထို့နောက် စကားဝှက်ဖြင့် ဝင်ပြီး ပြန်ဖွင့်နိုင်ပါသည်။
+Continue to dashboard	ထိန်းချုပ်စာမျက်နှာသို့ ဆက်သွားရန်
+Create a password	စကားဝှက် သတ်မှတ်ပါ
+Create new password	စကားဝှက်အသစ် သတ်မှတ်ပါ
+Custom branding	ကိုယ်ပိုင် အမှတ်တံဆိပ် သတ်မှတ်မှု
+Custom questions	စိတ်ကြိုက်မေးခွန်းများ
+Don't have an account? <0>Sign up</0>	အကောင့် မရှိသေးဘူးလား။ <0>အကောင့်ဖွင့်ပါ</0>
+Email & scheduled messages	အီးမေးလ်နှင့် အချိန်ဇယားဖြင့် ပေးပို့မည့်စာများ
+Embeddable widget	ဝက်ဘ်ဆိုက်တွင် ထည့်သွင်းနိုင်သည့် ဝစ်ဂျက်
+Enter new password	စကားဝှက်အသစ် ထည့်ပါ
+Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once.	နှစ်ဆင့် အထောက်အထားစစ်ဆေးမှု ဖွင့်စဉ် သိမ်းထားသည့် ပြန်လည်ရယူရေးကုဒ်တစ်ခု ထည့်ပါ။ ကုဒ်တစ်ခုကို တစ်ကြိမ်သာ သုံးနိုင်ပါသည်။
+Enter the 6-digit code from your authenticator app.	အထောက်အထားစစ်ဆေးရေးအက်ပ်မှ ဂဏန်း ၆ လုံးပါ ကုဒ်ကို ထည့်ပါ။
+Enter your email	သင့်အီးမေးလ်လိပ်စာ ထည့်ပါ
+Enter your email and we'll send you instructions to reset your password.	သင့်အီးမေးလ်လိပ်စာ ထည့်ပါ။ စကားဝှက် ပြန်လည်သတ်မှတ်နည်းကို ပေးပို့ပါမည်။
+First name must be between 1 and 50 characters	အမည်သည် စာလုံး ၁ လုံးမှ ၅၀ လုံးအတွင်း ဖြစ်ရပါမည်။
+Full data ownership	ဒေတာအပေါ် အပြည့်အဝ ပိုင်ဆိုင်မှု
+Get started	စတင်ရန်
+I agree to the <0>terms and conditions</0>	<0>စည်းကမ်းသတ်မှတ်ချက်များ</0> ကို သဘောတူပါသည်။
+If you have an account with us, you will receive an email with instructions on how to reset your password.	ကျွန်ုပ်တို့ထံတွင် အကောင့်ရှိပါက စကားဝှက် ပြန်လည်သတ်မှတ်နည်းကို အီးမေးလ်ဖြင့် ရရှိပါမည်။
+If you've lost your phone, turn two-factor authentication off and on again from your profile to connect a new authenticator app.	ဖုန်းပျောက်သွားပါက ပရိုဖိုင်တွင် နှစ်ဆင့် အထောက်အထားစစ်ဆေးမှုကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။ ထို့နောက် အထောက်အထားစစ်ဆေးရေးအက်ပ်အသစ်ကို ချိတ်ဆက်နိုင်ပါသည်။
+Instant Stripe payouts	Stripe မှ ငွေချက်ချင်း လွှဲပေးခြင်း
+Join {0}	{0} တွင် ပါဝင်ရန်
+Lost access?	အကောင့်ဝင်၍ မရတော့ဘူးလား။
+Multiple ticket types	လက်မှတ်အမျိုးအစား အများအပြား
+New Password	စကားဝှက်အသစ်
+Not now, log out	ယခုမလုပ်သေးပါ၊ အကောင့်မှထွက်ရန်
+Password must be a minimum  of 8 characters	စကားဝှက်သည် အနည်းဆုံး စာလုံး ၈ လုံး ရှိရပါမည်။
+Password must be at least 8 characters	စကားဝှက်သည် အနည်းဆုံး စာလုံး ၈ လုံး ရှိရပါမည်။
+Passwords are not the same	စကားဝှက်နှစ်ခု မတူပါ။
+Please check your email and password and try again	အီးမေးလ်နှင့် စကားဝှက်ကို စစ်ဆေးပြီး ထပ်စမ်းပါ။
+Please check your email is valid	အီးမေးလ်လိပ်စာ မှန်ကန်ကြောင်း စစ်ဆေးပါ။
+Promo codes	လျှော့ဈေးကုဒ်များ
+QR code check-in	QR ကုဒ်ဖြင့် ဝင်ရောက်ကြောင်း အတည်ပြုခြင်း
+Real-time analytics	ချက်ချင်း အပ်ဒိတ်ဖြစ်သည့် စာရင်းအင်းများ
+Receive product updates from {0}.	{0} မှ ထုတ်ကုန်ဆိုင်ရာ သတင်းအသစ်များ လက်ခံရန်။
+Recovery code	ပြန်လည်ရယူရေးကုဒ်
+Recurring events	အကြိမ်ကြိမ် ကျင်းပသည့်ပွဲများ
+Resetting...	ပြန်လည်သတ်မှတ်နေပါသည်…
+Review security settings	လုံခြုံရေး ဆက်တင်များကို စစ်ဆေးရန်
+Secure your account	အကောင့်ကို လုံခြုံအောင် လုပ်ပါ
+Select timezone	အချိန်ဇုန် ရွေးပါ
+Send	ပေးပို့ရန်
+Send reset link	ပြန်လည်သတ်မှတ်ရန်လင့်ခ် ပေးပို့ပါ
+Sending...	ပေးပို့နေပါသည်…
+Sign in through your organization's identity provider instead of using a password.	စကားဝှက်သုံးမည့်အစား သင့်အဖွဲ့အစည်း၏ အကောင့်ဝင်စနစ်ဖြင့် ဝင်ပါ။
+Sign in through your organization's identity provider to join {0}.	{0} တွင် ပါဝင်ရန် သင့်အဖွဲ့အစည်း၏ အကောင့်ဝင်စနစ်ဖြင့် ဝင်ပါ။
+Sign in to {0}	{0} သို့ အကောင့်ဝင်ရန်
+Sign in to join	ပါဝင်ရန် အကောင့်ဝင်ပါ
+Sign in with password	စကားဝှက်ဖြင့် ဝင်ရန်
+Sign in with SSO	SSO ဖြင့် ဝင်ရန်
+Sign out, then sign in as {0} to accept this invitation.	ဤဖိတ်ကြားချက်ကို လက်ခံရန် အကောင့်မှထွက်ပြီး {0} အကောင့်ဖြင့် ဝင်ပါ။
+Sign-in was cancelled. Choose another way to sign in, or try again.	အကောင့်ဝင်ခြင်းကို ပယ်ဖျက်လိုက်ပါသည်။ အခြားနည်းဖြင့် ဝင်ပါ သို့မဟုတ် ထပ်စမ်းပါ။
+Signing in	အကောင့်ဝင်နေပါသည်
+Something went wrong	တစ်စုံတစ်ခု မှားယွင်းသွားပါသည်
+Something went wrong, please try again, or contact support if the problem persists	တစ်စုံတစ်ခု မှားယွင်းသွားပါသည်။ ထပ်စမ်းပါ။ ပြဿနာ ဆက်ဖြစ်နေပါက ကူညီရေးအဖွဲ့ကို ဆက်သွယ်ပါ။
+Something went wrong. Please try again.	တစ်စုံတစ်ခု မှားယွင်းသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်စမ်းပါ။
+Team collaboration	အဖွဲ့လိုက် ပူးပေါင်းလုပ်ဆောင်မှု
+That was your last recovery code. Generate a new set now so you don't get locked out.	၎င်းသည် နောက်ဆုံး ပြန်လည်ရယူရေးကုဒ် ဖြစ်ပါသည်။ အကောင့် ပြန်ဝင်နိုင်ရန် ကုဒ်အသစ်များ ယခု ထုတ်ယူပါ။
+This account has been suspended. Contact support if you think this is a mistake.	ဤအကောင့်ကို ဆိုင်းငံ့ထားပါသည်။ မှားယွင်းသည်ဟု ယူဆပါက ကူညီရေးအဖွဲ့ကို ဆက်သွယ်ပါ။
+This invitation was sent to <0>{0}</0>.	ဤဖိတ်ကြားချက်ကို <0>{0}</0> သို့ ပေးပို့ထားပါသည်။
+This reset password link is invalid or expired.	စကားဝှက် ပြန်လည်သတ်မှတ်ရန်လင့်ခ် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါသည်။
+Too many attempts. Please wait a minute and try again.	ကြိုးစားမှု အကြိမ်ရေ များလွန်းပါသည်။ တစ်မိနစ်စောင့်ပြီး ထပ်စမ်းပါ။
+Trust this device for 30 days	ဤစက်ပစ္စည်းကို ရက် ၃၀ ယုံကြည်ရန်
+Try another email	အခြားအီးမေးလ်ဖြင့် စမ်းကြည့်ပါ
+Two-factor authentication	နှစ်ဆင့် အထောက်အထားစစ်ဆေးမှု
+Use a recovery code	ပြန်လည်ရယူရေးကုဒ် သုံးရန်
+Use a recovery code instead	ပြန်လည်ရယူရေးကုဒ်ဖြင့် ဝင်ရန်
+Use your authenticator app instead	အထောက်အထားစစ်ဆေးရေးအက်ပ်ဖြင့် ဝင်ရန်
+Verify	စစ်ဆေးအတည်ပြုရန်
+Verify recovery code	ပြန်လည်ရယူရေးကုဒ်ကို စစ်ဆေးအတည်ပြုရန်
+Webhook integrations	Webhook ချိတ်ဆက်မှုများ
+Welcome aboard! Sign in to continue.	ကြိုဆိုပါတယ်။ ဆက်လုပ်ရန် အကောင့်ဝင်ပါ။
+Working...	လုပ်ဆောင်နေပါသည်…
+You already have an account. Sign in and we'll bring you back here to join the team.	သင့်တွင် အကောင့်ရှိပြီးသား ဖြစ်ပါသည်။ အကောင့်ဝင်ပြီးလျှင် အဖွဲ့တွင် ပါဝင်နိုင်ရန် ဤနေရာသို့ ပြန်ခေါ်လာပါမည်။
+You belong to more than one account. Choose where you'd like to go.	သင့်တွင် အကောင့်တစ်ခုထက်ပို၍ ရှိပါသည်။ သွားလိုသော အကောင့်ကို ရွေးပါ။
+You must agree to the terms and conditions	စည်းကမ်းသတ်မှတ်ချက်များကို သဘောတူရပါမည်။
+{0} due after you place your order	မှာယူပြီးနောက် {0} ပေးချေရပါမည်
+{days} days	{days} ရက်
+{hours} hours	{hours} နာရီ
+{name} has asked you to pay for their order	{name} က ၎င်း၏ မှာယူမှုအတွက် ငွေပေးချေပေးရန် တောင်းဆိုထားပါသည်။
+1 day	၁ ရက်
+1 hour	၁ နာရီ
+Almost there! We're just waiting for your payment to be processed. This should only take a few seconds.	ပြီးခါနီးပါပြီ။ ငွေပေးချေမှု အတည်ပြုချက်ကို စောင့်နေပါသည်။ စက္ကန့်အနည်းငယ်သာ ကြာပါမည်။
+Anyone with this link can see the payment details for this order, so only share it with the person paying.	ဤလင့်ခ်ရှိသူတိုင်း မှာယူမှု၏ ငွေပေးချေမှု အချက်အလက်ကို မြင်နိုင်သဖြင့် ငွေပေးချေမည့်သူကိုသာ မျှဝေပါ။
+Are you sure you want to leave?	ဤစာမျက်နှာမှ ထွက်လိုသည်မှာ သေချာပါသလား။
+Awaiting payment	ငွေပေးချေမှု စောင့်ဆိုင်းနေသည်
+Back to event page	ပွဲစာမျက်နှာသို့ ပြန်သွားရန်
+By continuing, you agree to the <0>{0} Terms of Service</0>	ဆက်လုပ်ခြင်းဖြင့် <0>{0} ၏ ဝန်ဆောင်မှုစည်းကမ်းများ</0> ကို သဘောတူပါသည်။
+Check out this event!	ဤပွဲကို ဝင်ကြည့်ပါ။
+Checkout · step {stepNumber} of {stepCount}	မှာယူမှု အတည်ပြုခြင်း · အဆင့် {stepNumber}/{stepCount}
+Complete Payment	ငွေပေးချေမှု အပြီးသတ်ရန်
+Copied	ကူးယူပြီးပါပြီ
+Copy link	လင့်ခ် ကူးယူရန်
+Create payment link	ငွေပေးချေရန်လင့်ခ် ဖန်တီးရန်
+Done	ပြီးပါပြီ
+Downloading Invoice	ငွေတောင်းခံလွှာ ဒေါင်းလုဒ်လုပ်နေပါသည်
+Email it	အီးမေးလ်ဖြင့် ပို့ရန်
+Failed to abandon order. Please try again.	မှာယူမှုကို စွန့်လွှတ်၍မရပါ။ ထပ်စမ်းပါ။
+Failed to download invoice. Please try again.	ငွေတောင်းခံလွှာ ဒေါင်းလုဒ်လုပ်၍ မရပါ။ ထပ်စမ်းပါ။
+How paying later works	နောက်မှ ပေးချေနိုင်သည့် နည်းလမ်း
+Invoice downloaded successfully	ငွေတောင်းခံလွှာ ဒေါင်းလုဒ်ပြီးပါပြီ။
+Next: how to pay	နောက်တစ်ဆင့် - ငွေပေးချေနည်း
+Next: review your order	နောက်တစ်ဆင့် - မှာယူမှု စစ်ဆေးရန်
+No payment methods are currently available. Please contact the event organizer for assistance.	လက်ရှိတွင် အသုံးပြုနိုင်သည့် ငွေပေးချေနည်း မရှိပါ။ ပွဲစီစဉ်သူထံ အကူအညီ တောင်းပါ။
+No, keep me here	မထွက်ပါ၊ ဤနေရာတွင် ဆက်နေမည်
+Offline payment failed. Please try again or contact the event organizer.	အော့ဖ်လိုင်း ငွေပေးချေမှု မအောင်မြင်ပါ။ ထပ်စမ်းပါ သို့မဟုတ် ပွဲစီစဉ်သူကို ဆက်သွယ်ပါ။
+Order complete	မှာယူမှု ပြီးပါပြီ
+Pay	ငွေပေးချေရန်
+Pay by	နောက်ဆုံး ပေးချေရမည့်အချိန်
+Pay by {0}	{0} မတိုင်မီ ပေးချေပါ
+Pay for this order	ဤမှာယူမှုအတွက် ငွေပေးချေရန်
+Pay later	နောက်မှ ပေးချေရန်
+Pay now	ယခု ပေးချေရန်
+Payment details: {0}	ငွေပေးချေမှု အချက်အလက် - {0}
+Payment link	ငွေပေးချေရန်လင့်ခ်
+Payment link created	ငွေပေးချေရန်လင့်ခ် ဖန်တီးပြီးပါပြီ
+Payment method	ငွေပေးချေနည်း
+Payment request	ငွေပေးချေရန် တောင်းဆိုချက်
+Payment request: {0}	ငွေပေးချေရန် တောင်းဆိုချက် - {0}
+Payments not available	ငွေပေးချေမှု မပြုလုပ်နိုင်ပါ
+Place order	မှာယူရန်
+Place your order. Your places are held and your tickets are issued, marked as unpaid.	မှာယူမှု ပြုလုပ်ပါ။ သင့်နေရာများကို ခေတ္တသိမ်းထားပေးပြီး ငွေမပေးချေရသေးကြောင်း မှတ်သားထားသည့် လက်မှတ်များကို ထုတ်ပေးပါမည်။
+Please pay {amount} for my registration for {0} by {payBy}. You can see the order and pay here:	{0} အတွက် ကျွန်ုပ် စာရင်းသွင်းထားသည့် ငွေ {amount} ကို {payBy} မတိုင်မီ ပေးချေပေးပါ။ မှာယူမှုကို ကြည့်ပြီး ဤနေရာတွင် ပေးချေနိုင်ပါသည်:
+Please pay {amount} for my registration for {0}. The payment details and reference are here:	{0} အတွက် ကျွန်ုပ် စာရင်းသွင်းထားသည့် ငွေ {amount} ကို ပေးချေပေးပါ။ ငွေပေးချေမှု အချက်အလက်နှင့် ရည်ညွှန်းနံပါတ်ကို ဤနေရာတွင် ကြည့်နိုင်ပါသည်:
+Please restart the checkout process.	မှာယူမှု အတည်ပြုသည့် အဆင့်များကို ပြန်စပါ။
+Please return to the event page to start over.	ပြန်စရန် ပွဲစာမျက်နှာသို့ ပြန်သွားပါ။
+Please wait while we prepare your invoice...	ငွေတောင်းခံလွှာ ပြင်ဆင်နေစဉ် ခေတ္တစောင့်ပါ…
+Print Tickets	လက်မှတ်များ ပုံနှိပ်ရန်
+Return to Event	ပွဲသို့ ပြန်သွားရန်
+Return to Event Page	ပွဲစာမျက်နှာသို့ ပြန်သွားရန်
+Review the order, then choose how to pay	မှာယူမှုကို စစ်ဆေးပြီး ငွေပေးချေနည်းကို ရွေးပါ။
+Send a payment link	ငွေပေးချေရန်လင့်ခ် ပေးပို့ပါ
+Share	မျှဝေရန်
+Share link	လင့်ခ် မျှဝေရန်
+Share the payment details	ငွေပေးချေမှု အချက်အလက် မျှဝေရန်
+Someone else paying? Send them a payment link	အခြားသူက ပေးချေမည်လား။ ငွေပေးချေရန်လင့်ခ် ပေးပို့ပါ။
+Someone else paying? Share the payment details	အခြားသူက ပေးချေမည်လား။ ငွေပေးချေမှု အချက်အလက်ကို မျှဝေပါ။
+Stripe payments are not enabled for this event.	ဤပွဲအတွက် Stripe ငွေပေးချေမှုကို ဖွင့်ထားခြင်း မရှိပါ။
+The amount due is {amount}. Please pay by {0}, after which the places are released. Once you pay, the confirmation is emailed to {1}.	ပေးချေရမည့်ငွေမှာ {amount} ဖြစ်ပါသည်။ နေရာများ ပြန်လည်လွတ်မသွားမီ {0} အမီ ပေးချေပါ။ ပေးချေပြီးလျှင် အတည်ပြုစာကို {1} သို့ အီးမေးလ်ဖြင့် ပို့ပါမည်။
+The order was not paid in time, so the places are no longer held. Let {0} know so they can register again.	သတ်မှတ်ချိန်အတွင်း ငွေမပေးချေသဖြင့် နေရာများ ပြန်လည်လွတ်သွားပါပြီ။ ထပ်မံစာရင်းသွင်းနိုင်ရန် {0} ကို အကြောင်းကြားပါ။
+The order was not paid in time, so the places are no longer held. Let the person who registered know so they can register again.	သတ်မှတ်ချိန်အတွင်း ငွေမပေးချေသဖြင့် နေရာများ ပြန်လည်လွတ်သွားပါပြီ။ ထပ်မံစာရင်းသွင်းနိုင်ရန် စာရင်းသွင်းထားသူကို အကြောင်းကြားပါ။
+The order was not paid in time, so your places have been released. Return to the event page to start a new order.	သတ်မှတ်ချိန်အတွင်း ငွေမပေးချေသဖြင့် သင့်နေရာများ ပြန်လည်လွတ်သွားပါပြီ။ မှာယူမှုအသစ် စတင်ရန် ပွဲစာမျက်နှာသို့ ပြန်သွားပါ။
+The organizer confirms your order once your payment arrives.	ငွေပေးချေမှု ရရှိသည်နှင့် ပွဲစီစဉ်သူက မှာယူမှုကို အတည်ပြုပါမည်။
+This payment link has expired	ဤငွေပေးချေရန်လင့်ခ် သက်တမ်းကုန်သွားပါပြီ။
+Time left	ကျန်အချိန်
+Use this if someone else, such as your finance team, is paying for your order.	ဘဏ္ဍာရေးအဖွဲ့ကဲ့သို့ အခြားသူက သင့်မှာယူမှုအတွက် ငွေပေးချေမည်ဆိုပါက ဤရွေးချယ်မှုကို သုံးပါ။
+We could not process your payment. Please try again or contact support.	သင့်ငွေပေးချေမှုကို ဆောင်ရွက်၍ မရပါ။ ထပ်စမ်းပါ သို့မဟုတ် ကူညီရေးအဖွဲ့ကို ဆက်သွယ်ပါ။
+We couldn't create a payment link. Please try again.	ငွေပေးချေရန်လင့်ခ် ဖန်တီး၍ မရပါ။ ထပ်စမ်းပါ။
+We were unable to confirm your payment. Please try again or contact support.	သင့်ငွေပေးချေမှုကို အတည်ပြု၍ မရပါ။ ထပ်စမ်းပါ သို့မဟုတ် ကူညီရေးအဖွဲ့ကို ဆက်သွယ်ပါ။
+We'll email you the link too, and send your order confirmation as soon as they complete checkout.	သင့်ထံလည်း လင့်ခ်ကို အီးမေးလ်ဖြင့် ပို့ပါမည်။ ငွေပေးချေသူ ဆောင်ရွက်ပြီးသည်နှင့် မှာယူမှု အတည်ပြုစာကို ပို့ပါမည်။
+We're processing your order. Please wait...	သင့်မှာယူမှုကို ဆောင်ရွက်နေပါသည်။ ခေတ္တစောင့်ပါ…
+We've also emailed this link to {0}. Anyone with the link can view and pay for this order, so only share it with the person paying. It stops working on {payBy}.	ဤလင့်ခ်ကို {0} ထံ အီးမေးလ်ဖြင့်လည်း ပေးပို့ပြီးပါပြီ။ လင့်ခ်ရှိသူတိုင်း မှာယူမှုကို ကြည့်ပြီး ငွေပေးချေနိုင်သဖြင့် ငွေပေးမည့်သူကိုသာ မျှဝေပါ။ လင့်ခ်သည် {payBy} တွင် သက်တမ်းကုန်ပါမည်။
+Yes, cancel my order	ဟုတ်ကဲ့၊ မှာယူမှုကို ပယ်ဖျက်ပါ
+You have run out of time to complete your order.	မှာယူမှုကို အပြီးသတ်ရန် အချိန်ကုန်သွားပါပြီ။
+You'll see how to pay and the amount due on the next screen, and we'll email them to you.	ငွေပေးချေနည်းနှင့် ပေးချေရမည့်ငွေကို နောက်စာမျက်နှာတွင် ကြည့်နိုင်ပါသည်။ အီးမေးလ်ဖြင့်လည်း ပေးပို့ပါမည်။
+You'll see how to pay and the amount due on the next screen.	ငွေပေးချေနည်းနှင့် ပေးချေရမည့်ငွေကို နောက်စာမျက်နှာတွင် ကြည့်နိုင်ပါသည်။
+You've been asked to pay for this order	ဤမှာယူမှုအတွက် ငွေပေးချေရန် သင့်ကို တောင်းဆိုထားပါသည်။
+Your current order will be lost.	လက်ရှိ မှာယူမှု ပျောက်သွားပါမည်။
+Your order has been cancelled.	သင့်မှာယူမှုကို ပယ်ဖျက်ပြီးပါပြီ။
+Your payment link has expired	သင်၏ ငွေပေးချေရန်လင့်ခ် သက်တမ်းကုန်သွားပါပြီ။
+Your payment link is ready	သင်၏ ငွေပေးချေရန်လင့်ခ် အသင့်ဖြစ်ပါပြီ။
+Your places are held for up to {0} while you wait for payment. If nobody pays in time, they are released.	ငွေပေးချေမှုကို စောင့်ဆိုင်းစဉ် သင့်နေရာများကို {0} အထိ သိမ်းထားပေးပါသည်။ အချိန်မီ မည်သူမျှ မပေးချေပါက နေရာများ ပြန်လည်လွတ်သွားပါမည်။
+Your places are held until {0}. Whoever has the link can pay, or you can still pay yourself below.	သင့်နေရာများကို {0} အထိ သိမ်းထားပေးပါသည်။ လင့်ခ်ရှိသူက ပေးချေနိုင်ပြီး အောက်တွင် သင်ကိုယ်တိုင်လည်း ပေးချေနိုင်ပါသည်။
+{diffHr}h ago	လွန်ခဲ့သော {diffHr} နာရီ
+{diffMin}m ago	လွန်ခဲ့သော {diffMin} မိနစ်
+{diffSec}s ago	လွန်ခဲ့သော {diffSec} စက္ကန့်
+All	အားလုံး
+Already in	ဝင်ရောက်ပြီး
+Awaiting	စောင့်ဆိုင်းနေသည်
+Awaiting pay	ငွေပေးချေမှု စောင့်နေသည်
+Camera	ကင်မရာ
+Can't check in	ဝင်ရောက်ကြောင်း အတည်ပြု၍ မရပါ
+Cancelled	ပယ်ဖျက်ပြီး
+Check in	ဝင်ရောက်ကြောင်း အတည်ပြုရန်
+Check out	ထွက်ခွာကြောင်း မှတ်ရန်
+Check-in list has expired	ဝင်ရောက်သူစာရင်း သက်တမ်းကုန်သွားပါပြီ
+Check-in list info	ဝင်ရောက်သူစာရင်း အချက်အလက်
+Check-in list is not active	ဝင်ရောက်သူစာရင်း အသုံးပြု၍ မရသေးပါ
+Check-in list not found	ဝင်ရောက်သူစာရင်း ရှာမတွေ့ပါ
+Check-in navigation	ဝင်ရောက်မှု မီနူး
+Check-in progress	ဝင်ရောက်မှု တိုးတက်မှု
+Checked in	ဝင်ရောက်ကြောင်း အတည်ပြုပြီး
+Clear search	ရှာဖွေမှု ရှင်းရန်
+Create a new check-in list for an active session, or contact the organizer if you think this is a mistake.	ကျင်းပနေသည့် အစီအစဉ်အတွက် ဝင်ရောက်သူစာရင်းအသစ် ဖန်တီးပါ။ မှားယွင်းနေသည်ဟု ယူဆပါက ပွဲစီစဉ်သူကို ဆက်သွယ်ပါ။
+Failed	မအောင်မြင်ပါ
+Filter attendees	တက်ရောက်သူများ စစ်ထုတ်ရန်
+just now	ယခုလေးတင်
+No attendees to show	ပြသရန် တက်ရောက်သူ မရှိပါ
+Offline	အင်တာနက် ချိတ်ဆက်ထားခြင်း မရှိပါ
+Recent check-ins	မကြာသေးမီက ဝင်ရောက်ထားသူများ
+Remaining	ကျန်ရှိသည်
+Scan	စကင်ဖတ်ရန်
+Scan a ticket to check in an attendee	တက်ရောက်သူ ဝင်ရောက်ကြောင်း အတည်ပြုရန် လက်မှတ်ကို စကင်ဖတ်ပါ။
+Scanned tickets will appear here	စကင်ဖတ်ပြီးသော လက်မှတ်များကို ဤနေရာတွင် ပြပါမည်။
+Scanner mode	စကင်ဖတ်သည့် ပုံစံ
+Search attendees	တက်ရောက်သူများ ရှာရန်
+Search by name, order #, ticket # or email	အမည်၊ မှာယူမှုအမှတ်၊ လက်မှတ်အမှတ် သို့မဟုတ် အီးမေးလ်ဖြင့် ရှာပါ။
+Session cancelled	ပွဲအစီအစဉ် ပယ်ဖျက်ပြီး
+Stats	စာရင်းအင်းများ
+Tap this screen to resume scanning	စကင်ပြန်ဖတ်ရန် ဤမျက်နှာပြင်ကို တို့ပါ။
+The check-in list you are looking for does not exist.	သင်ရှာနေသည့် ဝင်ရောက်သူစာရင်း မရှိပါ။
+This check-in list has expired and is no longer available for check-ins.	ဤဝင်ရောက်သူစာရင်း သက်တမ်းကုန်သွားပြီး ဝင်ရောက်ကြောင်း အတည်ပြု၍ မရတော့ပါ။
+This check-in list is not yet active and is not available for check-ins.	ဤဝင်ရောက်သူစာရင်း မဖွင့်ရသေးသဖြင့် ဝင်ရောက်ကြောင်း အတည်ပြု၍ မရသေးပါ။
+This check-in list is scoped to a session that has been cancelled, so it can no longer be used for check-ins.	ဤစာရင်းနှင့် သက်ဆိုင်သည့် ပွဲအစီအစဉ် ပယ်ဖျက်ပြီးဖြစ်၍ ဝင်ရောက်ကြောင်း အတည်ပြုရာတွင် သုံး၍ မရတော့ပါ။
+Try a different search term or filter	အခြား ရှာဖွေရေးစကားလုံး သို့မဟုတ် စစ်ထုတ်နည်းကို စမ်းပါ။
+Turn sound off	အသံပိတ်ရန်
+Turn sound on	အသံဖွင့်ရန်
+USB scanner listening	USB စကင်ဖတ်စက် အဆင်သင့်ဖြစ်ပါသည်
+USB scanner paused	USB စကင်ဖတ်စက် ခေတ္တရပ်ထားပါသည်
+View details for {0} {1}	{0} {1} ၏ အသေးစိတ်အချက်အလက် ကြည့်ရန်
+Waiting for scan…	စကင်ဖတ်ရန် စောင့်နေပါသည်…
+Too many login attempts. Please try again in :seconds seconds.	အကောင့်ဝင်ရန် ကြိုးစားမှု များလွန်းပါသည်။ :seconds စက္ကန့် ကြာပြီးမှ ထပ်စမ်းပါ။
+We have emailed your password reset link.	စကားဝှက် ပြန်လည်သတ်မှတ်ရန်လင့်ခ်ကို အီးမေးလ်ဖြင့် ပေးပို့ပြီးပါပြီ။
+Please wait before retrying.	ခေတ္တစောင့်ပြီးမှ ထပ်စမ်းပါ။
+This password reset token is invalid.	စကားဝှက် ပြန်လည်သတ်မှတ်ရေး တိုကင် မမှန်ကန်ပါ။
+We can't find a user with that email address.	ထိုအီးမေးလ်လိပ်စာနှင့် ဆက်စပ်သည့် အသုံးပြုသူကို ရှာမတွေ့ပါ။
+&laquo; Previous	&laquo; ယခင်
+Next &raquo;	ရှေ့သို့ &raquo;
