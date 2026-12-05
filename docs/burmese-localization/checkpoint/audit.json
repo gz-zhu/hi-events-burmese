@@ -1,32 +1,15 @@
 {
+  "source_ids": 6578,
   "submitted": {
     "backend.my": 1631,
     "operations.my": 1224,
     "public.my": 1550,
-    "shared-final.my": 150,
+    "shared-final.my": 200,
     "shared-middle.my": 500,
     "shared-tail.my": 673,
     "shared.my": 800
   },
-  "invalid": [
-    [
-      "b0395",
-      "placeholder or structured token mismatch",
-      "Enter the issuer URL, starting with https://.",
-      "https:// ဖြင့် စသော issuer URL ကို ထည့်ပါ။"
-    ],
-    [
-      "p0918",
-      "placeholder or structured token mismatch",
-      "Search by name, email, or order #...",
-      "အမည်၊ အီးမေးလ် သို့မဟုတ် မှာယူမှုအမှတ် # ဖြင့် ရှာရန်…"
-    ],
-    [
-      "s1995",
-      "placeholder or structured token mismatch",
-      "Enter the issuer URL, starting with https://.",
-      "https:// ဖြင့် စသော ထုတ်ပေးသူ URL ကို ဖြည့်ပါ။"
-    ]
-  ],
-  "available": 6375
+  "missing": [],
+  "invalid": [],
+  "available": 6427
 }

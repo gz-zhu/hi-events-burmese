@@ -11,6 +11,7 @@ const normalise = (locale: string | null): string | null => {
         return null;
     }
     const lower = locale.toLowerCase();
+    if (lower === "my-mm" || lower === "my_mm") return "my";
     return availableLocales.includes(lower) ? lower : null;
 };
 

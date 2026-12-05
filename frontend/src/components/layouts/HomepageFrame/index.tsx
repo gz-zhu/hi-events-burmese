@@ -8,6 +8,7 @@ import {removeTransparency} from "../../../utilites/colorHelper.ts";
 import {ensureHomepageFontLoaded} from "../../../utilites/fontLoader.ts";
 import {getConfig} from "../../../utilites/config.ts";
 import {PoweredByFooter} from "../../common/PoweredByFooter";
+import {LanguageSwitcher} from "../../common/LanguageSwitcher";
 import {CookieSettingsLink} from "../../common/CookieSettingsLink";
 import classes from "./HomepageFrame.module.scss";
 
@@ -68,6 +69,7 @@ const HomepageFooter = ({source, footerRef, brandingRemoved}: { source: string, 
                 {t`Terms of Service`}
             </Anchor>
             <CookieSettingsLink className={classes.footerLink}/>
+            <LanguageSwitcher/>
         </div>
     </footer>
 );

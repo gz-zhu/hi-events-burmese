@@ -7,17 +7,30 @@
 @php /** @var \HiEvents\DomainObjects\InvoiceDomainObject $invoice */ @endphp
 @php
     $isPaid = $invoice->getStatus() === InvoiceStatus::PAID->name;
+    $isBurmese = app()->getLocale() === 'my';
     $isVoid = $invoice->getStatus() === InvoiceStatus::VOID->name;
 @endphp
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $eventSettings->getInvoiceLabel() ?? __('Invoice') }} #{{ $invoice->getInvoiceNumber() }}</title>
     <style>
         @if($embedCjkFont)
+        @if($isBurmese)
+        @font-face {
+            font-family: 'Noto Sans Myanmar';
+            src: url('{{ resource_path('fonts/NotoSansMyanmar-Regular.ttf') }}') format('truetype');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'Noto Sans Myanmar';
+            src: url('{{ resource_path('fonts/NotoSansMyanmar-Bold.ttf') }}') format('truetype');
+            font-weight: bold;
+        }
+        @endif
         @font-face {
             font-family: 'Noto Sans SC';
             src: url('{{ resource_path('fonts/NotoSansSC-Regular.ttf') }}') format('truetype');
@@ -40,7 +53,7 @@
         }
 
         body {
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             font-size: 12px;
             line-height: 1.5;
             color: #1a1a1a;
@@ -57,7 +70,7 @@
         }
 
         .logo-title {
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             font-size: 28px;
             font-weight: 700;
             color: #1a1a1a;
@@ -66,7 +79,7 @@
         }
 
         .header-event-name {
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             font-size: 12px;
             color: #666;
             margin: 0;
@@ -88,7 +101,7 @@
             padding: 4px 14px;
             margin-top: 6px;
             border-radius: 4px;
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             font-size: 11px;
             font-weight: bold;
             letter-spacing: 0.5px;
@@ -126,7 +139,7 @@
         }
 
         .info-label {
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             color: #888;
             font-size: 10px;
             font-weight: bold;
@@ -137,7 +150,7 @@
         }
 
         .info-value {
-            font-family: 'DejaVu Sans', 'Noto Sans SC', sans-serif;
+            font-family: @if($isBurmese) 'Noto Sans Myanmar', @endif 'DejaVu Sans', 'Noto Sans SC', sans-serif;
             font-size: 13px;
             font-weight: bold;
         }

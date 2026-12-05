@@ -31,6 +31,7 @@ enum Locale: string
     case KO = 'ko';
     case JA = 'ja';
     case CS = 'cs';
+    case MY = 'my';
 
     public static function getSupportedLocales(): array
     {

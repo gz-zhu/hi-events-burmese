@@ -2,7 +2,7 @@ import React, {FC, PropsWithChildren, useEffect} from "react";
 import {MantineProvider, v8CssVariablesResolver} from "@mantine/core";
 import {Notifications} from "@mantine/notifications";
 import {i18n} from "@lingui/core";
-import {I18nProvider} from "@lingui/react";
+import {I18nProvider, useLingui} from "@lingui/react";
 import {ModalsProvider} from "@mantine/modals";
 import {DatesProvider} from "@mantine/dates";
 import {toDayjsLocale} from "./locales.ts";
@@ -25,10 +25,14 @@ import {getConfig} from "./utilites/config.ts";
 import {CookieConsentBanner} from "./components/common/CookieConsentBanner";
 import {isConsentBannerEnabled} from "./utilites/cookieConsent";
 
+const LocalizedDates = ({children}: PropsWithChildren) => {
+    const {i18n} = useLingui();
+    return <DatesProvider settings={{locale: toDayjsLocale(i18n.locale)}}>{children}</DatesProvider>;
+};
+
 export const App: FC<
     PropsWithChildren<{
         queryClient: QueryClient;
-        locale: string;
         themeColors: ThemeColors;
         helmetContext?: any;
         dehydratedState?: DehydratedState;
@@ -64,14 +68,14 @@ export const App: FC<
                 theme={{
                     colors: props.themeColors,
                     primaryColor: "primary",
-                    fontFamily: "Outfit, sans-serif",
+                    fontFamily: "Outfit, Noto Sans Myanmar, sans-serif",
                     primaryShade: 8,
                     defaultRadius: "sm",
                 }}
             >
                 <HelmetProvider context={props.helmetContext}>
                     <I18nProvider i18n={i18n}>
-                        <DatesProvider settings={{locale: toDayjsLocale(props.locale)}}>
+                        <LocalizedDates>
                         <QueryClientProvider client={props.queryClient}>
                             <HydrationBoundary state={props.dehydratedState}>
                                 <StartupChecks/>
@@ -90,7 +94,7 @@ export const App: FC<
                                 {isConsentBannerEnabled() && <CookieConsentBanner/>}
                             </HydrationBoundary>
                         </QueryClientProvider>
-                        </DatesProvider>
+                        </LocalizedDates>
                     </I18nProvider>
                 </HelmetProvider>
             </MantineProvider>

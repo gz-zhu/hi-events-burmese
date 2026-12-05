@@ -1,6 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{{ app()->getLocale() }}">
 <head>
     <title>{{ config('app.name') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -8,6 +8,13 @@
     <meta name="color-scheme" content="light">
     <meta name="supported-color-schemes" content="light">
     <style>
+        @if(app()->getLocale() === 'my')
+            .content-cell, .content-cell p, .content-cell a, .content-cell h1, .content-cell h2, .footer {
+                font-family: 'Noto Sans Myanmar', 'Myanmar Text', 'Padauk', sans-serif;
+                line-height: 1.65;
+            }
+        @endif
+
         @media only screen and (max-width: 640px) {
             .inner-body {
                 border-radius: 0 !important;

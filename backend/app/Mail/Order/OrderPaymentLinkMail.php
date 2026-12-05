@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Helper\Currency;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
 use HiEvents\Mail\Concerns\ProvidesEventContent;
@@ -51,9 +52,11 @@ class OrderPaymentLinkMail extends BaseMail implements ContainsEventContent
                 'eventSettings' => $this->eventSettings,
                 'paymentLinkUrl' => $this->paymentLinkUrl,
                 'amountDue' => Currency::format($this->order->getTotalGross(), $this->order->getCurrency()),
-                'payByFormatted' => Carbon::parse($this->order->getReservedUntil(), 'UTC')
-                    ->setTimezone($this->event->getTimezone())
-                    ->isoFormat('dddd, MMMM D · h:mm A z'),
+                'payByFormatted' => DateHelper::formatIsoForLocale(
+                    Carbon::parse($this->order->getReservedUntil(), 'UTC')->setTimezone($this->event->getTimezone()),
+                    'dddd, MMMM D · h:mm A z',
+                    includeTimezone: true,
+                ),
             ]
         );
     }

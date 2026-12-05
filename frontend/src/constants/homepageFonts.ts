@@ -54,7 +54,7 @@ export const getHomepageFont = (value: string | null | undefined): HomepageFontD
 
 export const buildHomepageFontStack = (value: string | null | undefined): string => {
     const font = getHomepageFont(value);
-    return `'${font.value}', ${font.stack}`;
+    return `'${font.value}', 'Noto Sans Myanmar', ${font.stack}`;
 };
 
 export const buildHomepageFontUrl = (value: string | null | undefined): string => {

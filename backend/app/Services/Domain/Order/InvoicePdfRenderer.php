@@ -9,10 +9,13 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use Illuminate\Support\Traits\Localizable;
 use Psr\Log\LoggerInterface;
 
 class InvoicePdfRenderer
 {
+    use Localizable;
+
     public function __construct(
         private readonly LoggerInterface $logger,
     ) {}
@@ -24,14 +27,14 @@ class InvoicePdfRenderer
         EventSettingDomainObject $eventSettings,
         InvoiceDomainObject $invoice,
     ): DomPdf {
-        return Pdf::loadView('invoice', [
+        return $this->withLocale($order->getLocale() === 'my' ? 'my' : null, fn (): DomPdf => Pdf::loadView('invoice', [
             'order' => $order,
             'event' => $event,
             'organizer' => $organizer,
             'eventSettings' => $eventSettings,
             'invoice' => $invoice,
             'embedCjkFont' => $this->fontCacheIsWritable(),
-        ])->setOption('isFontSubsettingEnabled', true);
+        ])->setOption('isFontSubsettingEnabled', true));
     }
 
     private function fontCacheIsWritable(): bool

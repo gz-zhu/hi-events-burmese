@@ -22,6 +22,7 @@ const config: LinguiConfig = {
         "el", // Greek
         "ja", // Japanese
         "ko", // Korean
+        "my",
         // "id", // Indonesian
         "zh-hk", // Cantonese Chinese (Hong Kong)
         "cs", // Czech

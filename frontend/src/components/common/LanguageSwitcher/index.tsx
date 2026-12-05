@@ -3,9 +3,11 @@ import {availableLocales, dynamicActivateLocale, getClientLocale, getLocaleName,
 import {t} from "@lingui/macro";
 import {IconWorld} from "@tabler/icons-react";
 import {useLingui} from "@lingui/react";
+import {resolveClientEmbedLocale} from "../../../utilites/embedLocale.ts";
+import {WIDGET_PARAM} from "../../../utilites/widgetConfig.ts";
 
-export const LanguageSwitcher = () => {
-    useLingui();
+export const LanguageSwitcher = ({checkout = false}: {checkout?: boolean}) => {
+    const {i18n} = useLingui();
 
     return (
         <>
@@ -13,19 +15,27 @@ export const LanguageSwitcher = () => {
                 leftSection={<IconWorld size={15} color={'#ccc'}/>}
                 width={180}
                 size={'xs'}
-                required
+                aria-label={t`Language`}
+                allowDeselect={false}
                 data={availableLocales.map(locale => ({
                     value: locale,
                     label: getLocaleName(locale as SupportedLocales),
                 }))}
-                defaultValue={getClientLocale()}
+                value={i18n.locale || getClientLocale()}
                 placeholder={t`English`}
                 onChange={(value) => {
                     if (!value) return;
                     document.cookie = `locale=${value};path=/;max-age=31536000`;
-                    dynamicActivateLocale(value).finally(() => {
-                        window.location.href = window.location.pathname + window.location.search;
-                    });
+                    const url = new URL(window.location.href);
+                    if (checkout) {
+                        if (resolveClientEmbedLocale()) {
+                            url.searchParams.set(WIDGET_PARAM.locale, value);
+                            window.history.replaceState(window.history.state, "", url);
+                        }
+                        void dynamicActivateLocale(value);
+                    } else {
+                        window.location.assign(url);
+                    }
                 }}
             />
         </>

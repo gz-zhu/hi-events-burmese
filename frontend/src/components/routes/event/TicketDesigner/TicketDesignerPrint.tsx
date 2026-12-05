@@ -27,7 +27,10 @@ const TicketDesignerPrint = () => {
 
     useEffect(() => {
         if (event && user && settings && isSettled) {
-            setTimeout(() => window?.print(), 500);
+            const timeout = window.setTimeout(() => {
+                void document.fonts.ready.then(() => window.print());
+            }, 500);
+            return () => window.clearTimeout(timeout);
         }
     }, [event, user, settings, isSettled]);
 

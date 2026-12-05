@@ -1,6 +1,6 @@
 @use "../../../styles/mixins";
 
-$font-body:  'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-body:  'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Myanmar', sans-serif;
 $content-max-width: 700px;
 $header-row-padding-inline: 24px;
 
@@ -178,4 +178,10 @@ $header-row-padding-inline: 24px;
       color: var(--checkout-text-tertiary);
     }
   }
+}
+
+.languageSwitcher {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
 }

@@ -11,6 +11,7 @@ import {dynamicActivateLocale, getSupportedLocale, toIntlLocale} from "./locales
 import {embedLocaleForPath} from "./utilites/embedLocale.ts";
 import {SsrRequestContext, setSsrRequestContextProvider} from "./utilites/ssrRequestContext.ts";
 import {generateThemeColors} from "./utilites/themeColors.ts";
+import {getMeQueryOptions} from "./queries/useGetMe.ts";
 import {prefetchInstanceInfo} from "./ee/licensing/queries/prefetchInstanceInfo.ts";
 
 const themeColors = generateThemeColors();
@@ -19,7 +20,7 @@ const requestContext = new AsyncLocalStorage<SsrRequestContext>();
 
 setSsrRequestContextProvider(() => requestContext.getStore());
 
-const getLocale = (req: express.Request): string => {
+const getLocale = async (req: express.Request): Promise<string> => {
     const url = new URL(req.originalUrl || req.url, 'http://localhost');
     const embedLocale = embedLocaleForPath(url.pathname, url.search, requestContext.getStore()?.widgetLocale);
     if (embedLocale) {
@@ -28,6 +29,12 @@ const getLocale = (req: express.Request): string => {
 
     if (req.cookies.locale) {
         return getSupportedLocale(req.cookies.locale);
+    }
+
+    const context = requestContext.getStore();
+    if (context?.authToken) {
+        const user = await context.queryClient.fetchQuery(getMeQueryOptions()).catch(() => undefined);
+        if (user?.locale) return getSupportedLocale(user.locale);
     }
 
     const acceptLanguage = req.headers['accept-language'];
@@ -68,6 +75,8 @@ export async function render(params: RenderParams) {
 
 async function renderWithinContext(params: RenderParams, ssrContext: SsrRequestContext) {
     const {queryClient} = ssrContext;
+    const requestLocale = await getLocale(params.req);
+    ssrContext.locale = requestLocale;
     await prefetchInstanceInfo(queryClient);
 
     const helmetContext = {};
@@ -80,7 +89,7 @@ async function renderWithinContext(params: RenderParams, ssrContext: SsrRequestC
         throw context;
     }
 
-    const locale = await dynamicActivateLocale(getLocale(params.req));
+    const locale = await dynamicActivateLocale(ssrContext.widgetLocale ? await getLocale(params.req) : requestLocale);
     ssrContext.locale = locale;
 
     const routerWithContext = createStaticRouter(dataRoutes, context);
@@ -91,7 +100,6 @@ async function renderWithinContext(params: RenderParams, ssrContext: SsrRequestC
         <App
             queryClient={queryClient}
             helmetContext={helmetContext}
-            locale={locale}
             themeColors={themeColors}
             ssrStyled={stylesheets.length > 0}
         >
@@ -109,6 +117,7 @@ async function renderWithinContext(params: RenderParams, ssrContext: SsrRequestC
         dehydratedState,
         helmetContext,
         themeColors,
+        locale,
         htmlLang: toIntlLocale(locale) ?? locale,
         statusCode: context.statusCode,
         renderErrors: Object.values(context.errors ?? {}),

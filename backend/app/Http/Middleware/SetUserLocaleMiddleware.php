@@ -16,13 +16,19 @@ class SetUserLocaleMiddleware
     public function handle(Request $request, Closure $next)
     {
         $this->setLocale($request);
-        App::setFallbackLocale(config('app.locale'));
 
         return $next($request);
     }
 
     protected function setLocale(Request $request): void
     {
+        $locale = $this->localeService->resolve($request->header('X-HiEvents-Locale'));
+        if ($locale !== null) {
+            App::setLocale($locale);
+
+            return;
+        }
+
         if ($this->setLocaleFromCookie($request)) {
             return;
         }
@@ -48,9 +54,8 @@ class SetUserLocaleMiddleware
     protected function setLocaleFromUser(): bool
     {
         if (Auth::check()) {
-            /** @var UserDomainObject $user */
             $user = UserDomainObject::hydrateFromModel(Auth::user());
-            App::setLocale($user->getLocale());
+            App::setLocale($this->localeService->getLocaleOrDefault($user->getLocale()));
 
             return true;
         }

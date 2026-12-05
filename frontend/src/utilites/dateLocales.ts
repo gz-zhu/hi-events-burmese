@@ -294,6 +294,20 @@ export const localeFormats: Record<SupportedLocales, {
         timezone: 'z',
         dateTimePicker: 'YYYY年MM月DD日 HH:mm'
     },
+    my: {
+        fullDateTime: 'YYYY MMMM D၊ dddd HH:mm',
+        shortDateTime: 'D MMM YYYY HH:mm',
+        shortDate: 'D/M/YYYY',
+        chartDate: 'D MMM',
+        weekdayDate: 'D MMM၊ ddd',
+        dayMonthTime: 'D MMM၊ HH:mm',
+        monthShort: 'MMM',
+        dayOfMonth: 'D',
+        dayName: 'D MMMM၊ dddd',
+        timeOnly: 'HH:mm',
+        timezone: 'z',
+        dateTimePicker: 'D/M/YYYY HH:mm'
+    },
     'cs': {
         fullDateTime: 'ddd D. MMM YYYY HH:mm',
         shortDateTime: 'D. MMM YYYY HH:mm',

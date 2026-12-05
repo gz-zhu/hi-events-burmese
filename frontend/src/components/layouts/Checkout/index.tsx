@@ -21,6 +21,7 @@ import {showError, showInfo} from "../../../utilites/notifications.tsx";
 import {dateToBrowserTz, formatDateWithLocale, isDateInFuture, utcDateToEpochMs} from "../../../utilites/dates.ts";
 import {isSsr} from "../../../utilites/helpers.ts";
 import {claimOrderCompletionReport, getCheckoutSessionIdentifier, isCheckoutSessionStored} from "../../../utilites/checkoutSession.ts";
+import {LanguageSwitcher} from "../../common/LanguageSwitcher";
 import {PoweredByFooter} from "../../common/PoweredByFooter";
 import {detectMode} from "../../../utilites/themeUtils.ts";
 import {CheckoutThemeProvider} from "./CheckoutThemeProvider.tsx";
@@ -470,6 +471,9 @@ const Checkout = () => {
                         )}
                     </header>
                     <Outlet/>
+                    <div className={classes.languageSwitcher}>
+                        <LanguageSwitcher checkout/>
+                    </div>
                     {isModal && currentStep !== 'summary' && (
                         <>
                             <PoweredByFooter style={{marginTop: '12px', paddingBottom: '16px'}} brandingRemoved={!publicEvent || publicEvent.organizer?.branding_removed}/>

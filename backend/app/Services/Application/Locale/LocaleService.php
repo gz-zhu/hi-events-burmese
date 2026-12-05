@@ -13,13 +13,20 @@ class LocaleService
 
     public function getLocaleOrDefault(?string $locale): string
     {
-        $supportedLocales = Locale::getSupportedLocales();
+        return $this->resolve($locale) ?? $this->config->get('app.fallback_locale');
+    }
 
-        if (in_array($locale, $supportedLocales, true)) {
-            return $locale;
+    public function resolve(?string $locale): ?string
+    {
+        $normalizedLocale = strtolower(str_replace('_', '-', trim($locale ?? '')));
+        if ($normalizedLocale === '') {
+            return null;
         }
 
-        $normalizedLocale = str_replace('_', '-', $locale);
+        $supportedLocales = Locale::getSupportedLocales();
+        if (in_array($normalizedLocale, $supportedLocales, true)) {
+            return $normalizedLocale;
+        }
         $baseLanguage = explode('-', $normalizedLocale)[0];
 
         foreach ($supportedLocales as $supportedLocale) {
@@ -28,6 +35,6 @@ class LocaleService
             }
         }
 
-        return $this->config->get('app.locale');
+        return null;
     }
 }

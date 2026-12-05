@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import os
 import re
+import unicodedata
 import sys
 
 import polib
@@ -11,11 +12,10 @@ import polib
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "docs/burmese-localization/checkpoint"
 MANUAL = dict(line.split('\t', 1) for line in (WORK / 'manual.tsv').read_text().splitlines())
-MY_CHARS = re.compile(r'[\u1000-\u109f\uaa60-\uaa7f\ua9e0-\ua9ff]')
 KEEP = re.compile(
     r'\{\{[^}]*\}\}|\{%.*?%\}|'
     r'</?[0-9]+>|</?[A-Za-z][^<>]*>|'
-    r'https?://[^\s<>{}\])]+|'
+    r'https?://[A-Za-z0-9][^\s<>{}\])]*|'
     r'(?<![a-zA-Z0-9]):[A-Za-z_][A-Za-z0-9_]*|'
     r'%(?:\d+\$)?[sd]|(?<!&)#[A-Z0-9]+|#(?=\s)|'
     r'&[a-zA-Z0-9#]+;|'
@@ -83,57 +83,71 @@ def original_bank():
     php = json.loads((WORK / 'groups.json').read_text())
     return frontend, sorted(known), php
 
-def parts_from(tree):
-    for value in tree.values():
-        if isinstance(value,dict):
-            yield from parts_from(value)
-        elif isinstance(value,str) and value:
-            yield value
-
-PH_PATTERN = re.compile(r'\{\{[^}]*\}\}|\{%.*?%\}|(?<![A-Za-z0-9]):[A-Za-z_][A-Za-z0-9_]*|%(?:\d+\$)?[sd]|</?[0-9]+>|</?[A-Za-z][^<>]*>|&[a-zA-Z0-9#]+;|https?://[^\s<>{}\])]+')
+PH_PATTERN = re.compile(r'\{\{[^}]*\}\}|\{%.*?%\}|(?<![A-Za-z0-9]):[A-Za-z_][A-Za-z0-9_]*|%(?:\d+\$)?[sd]|</?[0-9]+>|</?[A-Za-z][^<>]*>|&[a-zA-Z0-9#]+;|https?://[A-Za-z0-9][^\s<>{}\])]*')
 
 def integrity(source, target):
     def tokens(text):
-        protected = Counter(PH_PATTERN.findall(text))
+        protected = Counter(token.rstrip('.,;!?') if token.startswith(('http://', 'https://')) else token for token in PH_PATTERN.findall(text))
+        if ICU.search(text):
+            protected['# in ICU'] = text.count('#')
         for keep, bit in pieces(text):
             if not keep:
                 continue
-            if re.match(r"^\{[^\{]+\}$", bit) or ICU.match(bit[1:]) or bit.endswith('{') or bit.strip() in ('#','}'):
+            if re.match(r"^\{[^\{]+\}$", bit) or ICU.match(bit[1:]) or bit.endswith('{') or bit.strip() == '}':
                 protected[bit.strip()] += 1
         return protected
     return tokens(source) == tokens(target) and source.count('|') == target.count('|')
 
-def read_batches():
+def read_batches(require_complete=False):
     by_id = {}
-    for group in ('public','operations','backend','shared'):
-        for line in (WORK/'batches'/f'{group}.jsonl').read_text().splitlines():
+    for group in ('public', 'operations', 'backend', 'shared'):
+        manifest = WORK / 'batches' / f'{group}.jsonl'
+        for line in manifest.read_text(encoding='utf-8').splitlines():
             key, source, refs = json.loads(line)
-            by_id[key]=(source, refs)
-    results={}; invalid=[]; supplied=Counter()
-    for output in sorted((WORK/'batches').glob('*.my.jsonl')):
-        for line in output.read_text().splitlines():
+            if key in by_id:
+                raise ValueError(f'Duplicate source ID {key}')
+            by_id[key] = (source, refs)
+
+    results = {}
+    seen = set()
+    invalid = []
+    submitted = Counter()
+    for output in sorted((WORK / 'batches').glob('*.my.jsonl')):
+        for row_number, line in enumerate(output.read_text(encoding='utf-8').splitlines(), 1):
             try:
                 key, value = json.loads(line)
-            except ValueError:
+                if not isinstance(key, str) or not isinstance(value, str):
+                    raise ValueError('Invalid row types')
+            except (TypeError, ValueError):
+                invalid.append((output.name, f'invalid JSONL row {row_number}'))
                 continue
-            if key not in by_id or not isinstance(value,str) or not value.strip():
-                invalid.append((key,'invalid row'))
+            if key not in by_id or key in seen or not value.strip():
+                invalid.append((key, 'unknown, duplicate or empty translation'))
                 continue
-            source,refs=by_id[key]
-            supplied[output.stem]+=1
-            if not integrity(source,value):
-                invalid.append((key,'placeholder or structured token mismatch',source,value))
+            seen.add(key)
+            source, refs = by_id[key]
+            submitted[output.stem] += 1
+            if not integrity(source, value):
+                invalid.append((key, 'placeholder or structured token mismatch', source, value))
                 continue
-            results[source] = value
-    (WORK/'audit.json').write_text(json.dumps({'submitted':supplied,'invalid':invalid,'available':len(results)},ensure_ascii=False,indent=2))
+            if '\\uFFFD' in value or any(c in value for c in ('\\x00', '\\x0b', '\\x0c')):
+                invalid.append((key, 'invalid Unicode character'))
+                continue
+            results[source] = unicodedata.normalize('NFC', value)
+
+    missing = sorted(by_id.keys() - seen)
+    audit = {'source_ids': len(by_id), 'submitted': submitted, 'missing': missing, 'invalid': invalid, 'available': len(results)}
+    (WORK / 'audit.json').write_text(json.dumps(audit, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if require_complete and (missing or invalid):
+        raise SystemExit(f'Invalid translation batches: {len(missing)} missing, {len(invalid)} rejected')
     return results
 
 def pipeline(args):
     frontend, backend, groups = original_bank()
     if not args.write:
-        read_batches()
+        read_batches(args.require_complete)
         return
-    reviewed_batches = read_batches()
+    reviewed_batches = read_batches(args.require_complete)
     def translate(text):
         manual = MANUAL.get(text)
         if manual is not None and integrity(text, manual):
@@ -219,8 +233,11 @@ def pipeline(args):
     for group,tree in groups.items():
         (phpdir/group).write_text('<?php\n\nreturn '+php_array(tree)+';\n')
     (WORK/'counts.json').write_text(json.dumps({'total':counts,'modules':modules},ensure_ascii=False,indent=2))
-    print(dict(counts),flush=True)
+    print(dict(counts), flush=True)
+    if args.require_complete and any('fallback' in status for status in counts):
+        raise SystemExit('English fallback entries remain; see checkpoint/counts.json')
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--write', action='store_true')
+parser.add_argument('--require-complete', action='store_true')
 pipeline(parser.parse_args())

@@ -24,9 +24,10 @@ export type SupportedLocales =
     | "ko"
     | "ja"
     | "fi"
-    | "cs";
+    | "cs"
+    | "my";
 
-export const availableLocales = ["en", "de", "fr", "it", "nl", "pt", "es", "zh-cn", "zh-hk", "pt-br", "vi", "tr", "hu", "pl", "se", "sk", "el", "ko", "ja", "fi", "cs"];
+export const availableLocales = ["en", "de", "fr", "it", "nl", "pt", "es", "zh-cn", "zh-hk", "pt-br", "vi", "tr", "hu", "pl", "se", "sk", "el", "ko", "ja", "fi", "cs", "my"];
 
 export const localeToFlagEmojiMap: Record<SupportedLocales, string> = {
     en: '🇬🇧',
@@ -50,6 +51,7 @@ export const localeToFlagEmojiMap: Record<SupportedLocales, string> = {
     ja: '🇯🇵',
     fi: '🇫🇮',
     cs: '🇨🇿',
+    my: '🇲🇲',
 };
 
 export const getLocaleName = (locale: SupportedLocales): string => {
@@ -96,30 +98,37 @@ export const getLocaleName = (locale: SupportedLocales): string => {
             return t`Finnish`;
         case "cs":
             return t`Czech`;
+        case "my":
+            return "မြန်မာဘာသာ";
         default:
             return locale;
     }
 };
 
-export const getClientLocale = () => {
+export const getLocaleCookie = (): string | undefined => {
+    if (typeof document === "undefined") return undefined;
+
+    return document.cookie
+        .split(";")
+        .map(cookie => cookie.trim())
+        .find(cookie => cookie.startsWith("locale="))
+        ?.slice("locale=".length);
+};
+
+export const getClientLocale = (): string => {
     if (typeof window !== "undefined") {
         const embedLocale = resolveClientEmbedLocale();
         if (embedLocale) {
             return embedLocale;
         }
 
-        const storedLocale = document
-            .cookie
-            .split(";")
-            .map((c) => c.trim())
-            .find((c) => c.startsWith("locale="))
-            ?.split("=")[1];
+        const storedLocale = getLocaleCookie();
 
         if (storedLocale) {
             return getSupportedLocale(storedLocale);
         }
 
-        return getSupportedLocale(window.navigator.language);
+        return i18n.locale || window.__SSR_LOCALE__ || getSupportedLocale(window.navigator.language);
     }
 
     return getSsrRequestContext()?.locale ?? "en";
@@ -127,6 +136,7 @@ export const getClientLocale = () => {
 
 const intlLocaleOverrides: Partial<Record<SupportedLocales, string>> = {
     se: "sv",
+    my: "my-MM",
 };
 
 export const toIntlLocale = (locale: string | null | undefined): string | undefined => {
@@ -137,10 +147,10 @@ export const toIntlLocale = (locale: string | null | undefined): string | undefi
     return intlLocaleOverrides[locale as SupportedLocales] ?? locale;
 };
 
-export const toDayjsLocale = (locale: string): string => toIntlLocale(locale) ?? locale;
+export const toDayjsLocale = (locale: string): string => locale === "my" ? locale : toIntlLocale(locale) ?? locale;
 
 const localeForLanguage = (language: string): string | undefined => Object.entries(intlLocaleOverrides)
-    .find(([, intlLocale]) => intlLocale === language)?.[0];
+    .find(([, intlLocale]) => intlLocale.toLowerCase() === language)?.[0];
 
 const dayjsLocaleLoaders: Partial<Record<SupportedLocales, () => Promise<unknown>>> = {
     de: () => import("dayjs/locale/de"),
@@ -163,6 +173,7 @@ const dayjsLocaleLoaders: Partial<Record<SupportedLocales, () => Promise<unknown
     ja: () => import("dayjs/locale/ja"),
     fi: () => import("dayjs/locale/fi"),
     cs: () => import("dayjs/locale/cs"),
+    my: () => import("dayjs/locale/my"),
 };
 
 export async function dynamicActivateLocale(locale: string): Promise<string> {
@@ -178,13 +189,16 @@ export async function dynamicActivateLocale(locale: string): Promise<string> {
             document.documentElement.lang = toIntlLocale(locale) ?? locale;
         }
     } catch (error) {
-        console.error("Error loading locale:", error);
+        if (locale !== "en") return dynamicActivateLocale("en");
+        throw error;
     }
     return locale;
 }
 
 export const getSupportedLocale = (userLocale: string) => {
-    const normalizedLocale = userLocale.toLowerCase();
+    const normalizedLocale = userLocale.trim().toLowerCase().replaceAll("_", "-");
+
+    if (!normalizedLocale) return "en";
 
     if (availableLocales.includes(normalizedLocale)) {
         return normalizedLocale;

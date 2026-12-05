@@ -202,7 +202,7 @@ Sitemap: ${frontendUrl}/sitemap.xml
                 render = (await dynamicImport(path.join(__dirname, "./dist/server/entry.server.js"))).render;
             }
 
-            const { appHtml, dehydratedState, helmetContext, themeColors, htmlLang, statusCode, renderErrors, stylesheets } = await render(
+            const { appHtml, dehydratedState, helmetContext, themeColors, locale, htmlLang, statusCode, renderErrors, stylesheets } = await render(
                 {
                     req,
                     res,
@@ -256,7 +256,7 @@ Sitemap: ${frontendUrl}/sitemap.xml
                 .replace("</head>", () => `${stylesheetLinks}</head>`)
                 .replace("<!--head-snippets-->", () => headSnippets.join("\n"))
                 .replace("<!--app-html-->", () => appHtml)
-                .replace("<!--dehydrated-state-->", () => `<script>window.__REHYDRATED_STATE__ = ${stringifiedState};window.__THEME_COLORS__ = ${stringifiedThemeColors};window.__SSR_STYLED__ = ${stylesheets.length > 0}</script>`)
+                .replace("<!--dehydrated-state-->", () => `<script>window.__REHYDRATED_STATE__ = ${stringifiedState};window.__THEME_COLORS__ = ${stringifiedThemeColors};window.__SSR_LOCALE__ = ${JSON.stringify(locale)};window.__SSR_STYLED__ = ${stylesheets.length > 0}</script>`)
                 .replace("<!--environment-variables-->", () => envVariablesHtml)
                 .replace(/<!--render-helmet-->.*?<!--\/render-helmet-->/s, () => helmetHtml);
 

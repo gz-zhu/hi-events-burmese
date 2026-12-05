@@ -1,11 +1,9 @@
 {
   "total": {
-    "frontend translated": 5174,
+    "frontend translated": 5227,
     "frontend invariant": 53,
-    "frontend fallback": 53,
-    "JSON translated": 1544,
+    "JSON translated": 1545,
     "JSON invariant": 6,
-    "JSON fallback": 1,
     "PHP translated": 147,
     "PHP invariant": 1
   },
@@ -51,13 +49,11 @@
       "translated": 218
     },
     "src/ee/sso/components": {
-      "translated": 129,
-      "fallback": 1,
+      "translated": 130,
       "invariant": 2
     },
     "src/components/modals/ProductPurchasesModal": {
-      "translated": 12,
-      "fallback": 1
+      "translated": 13
     },
     "src/components/common/ProductsTable": {
       "translated": 64
@@ -96,8 +92,7 @@
       "translated": 4
     },
     "src/components/layouts/CheckIn": {
-      "translated": 72,
-      "fallback": 1,
+      "translated": 73,
       "invariant": 1
     },
     "src/components/layouts/OrganizerHomepage": {
@@ -127,8 +122,7 @@
       "translated": 147
     },
     "src/components/modals/DuplicateEventModal": {
-      "fallback": 27,
-      "translated": 6
+      "translated": 33
     },
     "src/components/common/Currency": {
       "translated": 6
@@ -248,7 +242,7 @@
       "translated": 17
     },
     "src/components/modals/EditAffiliateModal": {
-      "fallback": 2
+      "translated": 2
     },
     "src/utilites/lineup.ts": {
       "translated": 5
@@ -395,8 +389,7 @@
       "translated": 5
     },
     "src/components/modals/EditUserModal": {
-      "fallback": 6,
-      "translated": 3
+      "translated": 9
     },
     "src/components/layouts/EventContentWidget": {
       "translated": 3
@@ -507,10 +500,10 @@
       "translated": 3
     },
     "src/components/modals/EditCapacityAssignmentModal": {
-      "fallback": 2
+      "translated": 2
     },
     "src/components/modals/EditTaxOrFeeModal": {
-      "fallback": 4
+      "translated": 4
     },
     "src/components/modals/EditProductModal": {
       "translated": 2
@@ -519,13 +512,13 @@
       "translated": 2
     },
     "src/components/modals/EditPromoCodeModal": {
-      "fallback": 2
+      "translated": 2
     },
     "src/components/modals/EditQuestionModal": {
-      "fallback": 2
+      "translated": 2
     },
     "src/components/modals/EditOrganizerWebhookModal": {
-      "fallback": 3
+      "translated": 3
     },
     "src/components/common/OrderDetails": {
       "translated": 7
@@ -543,7 +536,7 @@
       "translated": 8
     },
     "src/components/modals/EditCheckInListModal": {
-      "fallback": 2
+      "translated": 2
     },
     "src/components/common/ImpersonationBanner": {
       "translated": 4

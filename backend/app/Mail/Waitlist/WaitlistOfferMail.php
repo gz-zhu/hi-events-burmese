@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\WaitlistEntryDomainObject;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Helper\Url;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
@@ -75,7 +76,7 @@ class WaitlistOfferMail extends BaseMail implements ContainsEventContent
             return null;
         }
 
-        return Carbon::parse($expiresAt)->isoFormat('MMMM D, YYYY [at] h:mm A (z)');
+        return DateHelper::formatIsoForLocale(Carbon::parse($expiresAt), 'MMMM D, YYYY [at] h:mm A (z)', includeTimezone: true);
     }
 
     private function formatOccurrenceDate(): ?string
@@ -84,9 +85,9 @@ class WaitlistOfferMail extends BaseMail implements ContainsEventContent
             return null;
         }
 
-        return Carbon::parse($this->occurrence->getStartDate(), 'UTC')
-            ->setTimezone($this->event->getTimezone())
-            ->isoFormat('dddd, MMMM D · h:mm A');
+        $date = Carbon::parse($this->occurrence->getStartDate(), 'UTC')->setTimezone($this->event->getTimezone());
+
+        return DateHelper::formatIsoForLocale($date, 'dddd, MMMM D · h:mm A');
     }
 
     private function buildProductName(): ?string

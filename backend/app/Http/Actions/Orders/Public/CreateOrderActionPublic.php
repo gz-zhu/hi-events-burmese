@@ -62,7 +62,8 @@ class CreateOrderActionPublic extends BaseAction
                 'widget_id' => $request->input('widget_id'),
                 'products' => ProductOrderDetailsDTO::collectionFromArray($validatedData['products']),
                 'session_identifier' => $sessionId,
-                'order_locale' => $this->localeService->getLocaleOrDefault($request->getPreferredLanguage()),
+                'order_locale' => $this->localeService->resolve($request->header('X-HiEvents-Locale'))
+                    ?? $this->localeService->getLocaleOrDefault($request->getPreferredLanguage()),
             ])
         );
 

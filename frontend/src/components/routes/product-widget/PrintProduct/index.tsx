@@ -16,7 +16,10 @@ const PrintProduct = () => {
 
     useEffect(() => {
         if (attendee && event) {
-            setTimeout(() => window?.print(), 500);
+            const timeout = window.setTimeout(() => {
+                void document.fonts.ready.then(() => window.print());
+            }, 500);
+            return () => window.clearTimeout(timeout);
         }
     }, [attendee, event]);
 

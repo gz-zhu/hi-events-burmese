@@ -5,7 +5,7 @@ import {RouterProvider} from "react-router/dom";
 import {router} from "./router";
 import {App} from "./App";
 import {queryClient} from "./utilites/queryClient";
-import {dynamicActivateLocale, getClientLocale, getSupportedLocale,} from "./locales.ts";
+import {dynamicActivateLocale, getClientLocale} from "./locales.ts";
 import type {ThemeColors} from "./utilites/themeColors.ts";
 import type {DehydratedState} from "@tanstack/react-query";
 
@@ -14,15 +14,14 @@ declare global {
         __REHYDRATED_STATE__?: DehydratedState;
         __THEME_COLORS__?: ThemeColors;
         __SSR_STYLED__?: boolean;
+        __SSR_LOCALE__?: string;
     }
 }
 
 const dehydratedState = window.__REHYDRATED_STATE__;
 
 async function initClientApp() {
-    const rawLocale = getClientLocale();
-    const locale = getSupportedLocale(rawLocale);
-    await dynamicActivateLocale(locale);
+    await dynamicActivateLocale(window.__SSR_LOCALE__ ?? getClientLocale());
     const themeColors = window.__THEME_COLORS__
         ?? (await import("./utilites/themeColors.ts")).generateThemeColors();
 
@@ -41,7 +40,7 @@ async function initClientApp() {
 
     hydrateRoot(
         document.getElementById("app") as HTMLElement,
-        <App queryClient={queryClient} locale={rawLocale} themeColors={themeColors} dehydratedState={dehydratedState} ssrStyled={window.__SSR_STYLED__}>
+        <App queryClient={queryClient} themeColors={themeColors} dehydratedState={dehydratedState} ssrStyled={window.__SSR_STYLED__}>
             <RouterProvider router={browserRouter}/>
         </App>
     );
