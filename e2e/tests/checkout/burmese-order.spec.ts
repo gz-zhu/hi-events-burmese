@@ -1,6 +1,7 @@
 import {expect, test} from '../../fixtures';
-import {createCompletedOrder, createLiveEventWithProduct} from '../../api/factory';
+import {createCompletedOrder, createLiveEventWithProduct, createSoldOutEvent} from '../../api/factory';
 import {API_BASE_URL} from '../../utils/env';
+import {uniqueEmail} from '../../utils/unique';
 
 test.use({locale: 'my-MM'});
 
@@ -52,4 +53,20 @@ test('a Burmese free order preserves JPY, Tokyo time, ticket email and check-in'
     } finally {
         await request.dispose();
     }
+});
+
+
+test('a Burmese waitlist request keeps its language for confirmation email', async ({api, account, publicApi, mailpit}) => {
+    const event = await createSoldOutEvent(api, publicApi, account.organizerId, {waitlist: true});
+    const email = uniqueEmail('burmese-waitlist');
+    const response = await publicApi.post('public/events/' + event.eventId + '/waitlist', {
+        headers: {'X-HiEvents-Locale': 'my-MM', 'Accept-Language': 'ja-JP'},
+        data: {product_price_id: event.priceId, email, first_name: 'မေသက်'},
+    });
+    expect(response.ok()).toBeTruthy();
+
+    const summary = await mailpit.waitForMessage(email);
+    const message = await mailpit.getMessage(summary.ID);
+    expect(message.Subject).toMatch(/[\u1000-\u109f]/);
+    expect(message.HTML).toContain('lang="my"');
 });
