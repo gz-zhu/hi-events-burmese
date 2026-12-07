@@ -1,3 +1,4 @@
+import { authCookieName } from "../../utils/env";
 import { test, expect } from '../../fixtures';
 import { openAnonymousPage, TwoFactorPage } from '../../pages/two-factor.page';
 import { TeamPage } from '../../pages/team.page';
@@ -78,7 +79,7 @@ test.describe('two-factor authentication', () => {
     await twoFactor.enterLoginCode(await nextTotpCode(secret), { trustDevice: true });
     await twoFactor.expectDashboard();
 
-    await page.context().clearCookies({ name: 'token' });
+    await page.context().clearCookies({ name: authCookieName() });
     await twoFactor.signInWithPassword(freshAccount.email, freshAccount.password);
     await twoFactor.expectDashboard();
 
@@ -90,7 +91,7 @@ test.describe('two-factor authentication', () => {
     await page.getByRole('button', { name: 'Confirm' }).click();
     await expect(device).toHaveCount(0);
 
-    await page.context().clearCookies({ name: 'token' });
+    await page.context().clearCookies({ name: authCookieName() });
     await twoFactor.signInWithPassword(freshAccount.email, freshAccount.password);
     await twoFactor.expectChallenge();
     await page.context().close();

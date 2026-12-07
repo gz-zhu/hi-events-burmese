@@ -1,12 +1,12 @@
 import type { Browser, BrowserContextOptions, Page } from '@playwright/test';
-import { BASE_URL, cookieDomain } from '../utils/env';
+import { authCookieName, BASE_URL, cookieDomain } from '../utils/env';
 import { grantedConsentCookie } from '../utils/consent';
 
 export function buildStorageState(token: string): BrowserContextOptions['storageState'] {
   return {
     cookies: [
       {
-        name: 'token',
+        name: authCookieName(),
         value: token,
         domain: cookieDomain(),
         path: '/',

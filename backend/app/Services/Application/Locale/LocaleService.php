@@ -16,25 +16,44 @@ class LocaleService
         return $this->resolve($locale) ?? $this->config->get('app.fallback_locale');
     }
 
-    public function resolve(?string $locale): ?string
+    public function resolvePreferred(array $locales): ?string
     {
-        $normalizedLocale = strtolower(str_replace('_', '-', trim($locale ?? '')));
-        if ($normalizedLocale === '') {
-            return null;
-        }
-
-        $supportedLocales = Locale::getSupportedLocales();
-        if (in_array($normalizedLocale, $supportedLocales, true)) {
-            return $normalizedLocale;
-        }
-        $baseLanguage = explode('-', $normalizedLocale)[0];
-
-        foreach ($supportedLocales as $supportedLocale) {
-            if (str_starts_with($supportedLocale, $baseLanguage)) {
-                return $supportedLocale;
+        foreach ($locales as $locale) {
+            $supported = $this->resolve($locale);
+            if ($supported !== null) {
+                return $supported;
             }
         }
 
         return null;
+    }
+
+    public function resolve(?string $locale): ?string
+    {
+        $normalized = strtolower(str_replace('_', '-', trim($locale ?? '')));
+        if (! preg_match('/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/', $normalized)) {
+            return null;
+        }
+
+        $supported = Locale::getSupportedLocales();
+        if (in_array($normalized, $supported, true)) {
+            return $normalized;
+        }
+
+        $subtags = explode('-', $normalized);
+        $language = array_shift($subtags);
+        if ($language === 'zh') {
+            if (in_array('hans', $subtags, true)) {
+                return 'zh-cn';
+            }
+
+            return in_array('hant', $subtags, true) || array_intersect($subtags, ['tw', 'hk', 'mo'])
+                ? 'zh-hk'
+                : 'zh-cn';
+        }
+
+        $language = $language === 'sv' ? 'se' : $language;
+
+        return in_array($language, $supported, true) ? $language : null;
     }
 }

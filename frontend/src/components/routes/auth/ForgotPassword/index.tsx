@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Button, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {useMutation} from "@tanstack/react-query";
@@ -10,6 +11,7 @@ import {IconArrowLeft, IconCheck} from "@tabler/icons-react";
 import {Callout} from "../../../common/Callout";
 
 export const ForgotPassword = () => {
+    useLingui();
     const form = useForm({
         initialValues: {
             email: '',

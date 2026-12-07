@@ -13,3 +13,8 @@ export const cookieDomain = (): string => new URL(BASE_URL).hostname;
 
 const frontendPort = new URL(BASE_URL).port;
 export const LOCALE_COOKIE_NAME = process.env.E2E_LOCALE_COOKIE_NAME ?? (frontendPort ? `locale_${frontendPort}` : 'locale');
+
+export const authCookieName = (baseURL = BASE_URL): string => {
+  const { hostname, port } = new URL(baseURL);
+  return port && ['localhost', '127.0.0.1', '[::1]'].includes(hostname) ? `token_${port}` : 'token';
+};

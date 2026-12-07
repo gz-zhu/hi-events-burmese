@@ -6,6 +6,7 @@ namespace HiEvents\Http\Actions\Auth;
 
 use HiEvents\Exceptions\CodedAccessException;
 use HiEvents\Exceptions\UnauthorizedException;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Http\Request\Auth\LoginRequest;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Resources\Auth\TwoFactorChallengeResource;
@@ -30,7 +31,7 @@ class LoginAction extends BaseAuthAction
                 email: strtolower($request->validated('email')),
                 password: $request->validated('password'),
                 accountId: (int) $request->validated('account_id'),
-                trustedDeviceToken: $request->cookie(TrustedDeviceService::COOKIE_NAME),
+                trustedDeviceToken: $request->cookie(FrontendCookie::name(TrustedDeviceService::COOKIE_NAME, loopbackOnly: true)),
             ));
         } catch (CodedAccessException $e) {
             return $this->jsonResponse([

@@ -13,6 +13,7 @@ use HiEvents\Enterprise\BoxOffice\Services\Domain\BoxOfficeSessionService;
 use HiEvents\Enterprise\Licensing\LicenceService;
 use HiEvents\Enterprise\Seating\Services\Domain\EventSeatMapLookupService;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatedProductLookupService;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Models\Event;
 use HiEvents\Models\Organizer;
 use HiEvents\Models\Profile;
@@ -87,10 +88,18 @@ class AppServiceProvider extends ServiceProvider
     {
         $parser = $this->app->make('tymon.jwt.parser');
 
-        $parser->setChain(array_values(array_filter(
+        $chain = array_values(array_filter(
             $parser->getChain(),
             static fn ($source) => $source instanceof AuthHeaders || $source instanceof Cookies,
-        )));
+        ));
+
+        foreach ($chain as $source) {
+            if ($source instanceof Cookies) {
+                $source->setKey(FrontendCookie::auth());
+            }
+        }
+
+        $parser->setChain($chain);
     }
 
     private function bindDoctrineConnection(): void

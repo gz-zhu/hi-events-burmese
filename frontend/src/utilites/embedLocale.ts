@@ -1,19 +1,10 @@
-import {availableLocales} from "../locales.ts";
+import {resolveLocale} from "./localeResolution.ts";
 import {getEmbedMode} from "./iframeResize.ts";
 import {WIDGET_PARAM} from "./widgetConfig.ts";
 
 const EMBED_LOCALE_KEY = 'hievents.embed.locale';
 
 const isEmbedPath = (pathname: string) => pathname.startsWith('/widget/') || pathname.startsWith('/checkout/');
-
-const normalise = (locale: string | null): string | null => {
-    if (!locale) {
-        return null;
-    }
-    const lower = locale.toLowerCase();
-    if (lower === "my-mm" || lower === "my_mm") return "my";
-    return availableLocales.includes(lower) ? lower : null;
-};
 
 export const embedLocaleFromUrl = (pathname: string, search: string): string | null => {
     if (!isEmbedPath(pathname)) {
@@ -24,11 +15,11 @@ export const embedLocaleFromUrl = (pathname: string, search: string): string | n
     if (requested === 'en' && params.get(WIDGET_PARAM.widgetVersion) === '1.0') {
         return null;
     }
-    return normalise(requested);
+    return resolveLocale(requested) ?? null;
 };
 
 export const embedLocaleForPath = (pathname: string, search: string, savedWidgetLocale?: string | null): string | null =>
-    embedLocaleFromUrl(pathname, search) ?? (pathname.startsWith('/widget/') ? normalise(savedWidgetLocale ?? null) : null);
+    embedLocaleFromUrl(pathname, search) ?? (pathname.startsWith('/widget/') ? resolveLocale(savedWidgetLocale) ?? null : null);
 
 const hydratedSavedWidgetLocale = (): string | null => {
     const loaderData = (window as unknown as { __staticRouterHydrationData?: { loaderData?: Record<string, unknown> } })
@@ -50,7 +41,7 @@ export const resolveClientEmbedLocale = (): string | null => {
             return fromUrl;
         }
         if (pathname.startsWith('/checkout/') && getEmbedMode() === 'modal') {
-            return normalise(window.sessionStorage.getItem(EMBED_LOCALE_KEY));
+            return resolveLocale(window.sessionStorage.getItem(EMBED_LOCALE_KEY)) ?? null;
         }
     } catch {
         return fromUrl;

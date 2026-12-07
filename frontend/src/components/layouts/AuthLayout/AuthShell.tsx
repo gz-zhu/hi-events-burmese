@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {ReactNode, useCallback, useRef} from "react";
 import classNames from "classnames";
 import classes from "./Auth.module.scss";
@@ -28,6 +29,7 @@ const getTickerFeatures = () => [
 ];
 
 const FeaturePanel = () => {
+    useLingui();
     const tickerFeatures = getTickerFeatures();
     const tickerLoop = [...tickerFeatures, ...tickerFeatures];
 
@@ -128,6 +130,7 @@ interface AuthShellProps {
 }
 
 export const AuthShell = ({children, isStatic = false}: AuthShellProps) => {
+    useLingui();
     const clickCountRef = useRef(0);
     const clickTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 

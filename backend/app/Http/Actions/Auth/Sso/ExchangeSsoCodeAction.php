@@ -5,6 +5,7 @@ namespace HiEvents\Http\Actions\Auth\Sso;
 use HiEvents\DomainObjects\Enums\SsoIntent;
 use HiEvents\Exceptions\SsoException;
 use HiEvents\Exceptions\UnauthorizedException;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Http\Request\Auth\Sso\ExchangeSsoCodeRequest;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Services\Application\Handlers\Auth\Sso\DTO\ExchangeSsoCodeDTO;
@@ -30,7 +31,7 @@ class ExchangeSsoCodeAction extends BaseSsoAction
                     code: $request->validated('code'),
                     state: $request->validated('state'),
                     binding: $request->validated('binding'),
-                    trustedDeviceToken: $request->cookie(TrustedDeviceService::COOKIE_NAME),
+                    trustedDeviceToken: $request->cookie(FrontendCookie::name(TrustedDeviceService::COOKIE_NAME, loopbackOnly: true)),
                 ),
                 [SsoIntent::LOGIN, SsoIntent::SIGNUP, SsoIntent::INVITE],
             );

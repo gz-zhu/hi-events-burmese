@@ -1,12 +1,11 @@
 import {expect, test} from '../../fixtures';
 import {createCompletedOrder, createLiveEventWithProduct, createSoldOutEvent} from '../../api/factory';
-import {API_BASE_URL, LOCALE_COOKIE_NAME} from '../../utils/env';
+import {API_BASE_URL, BASE_URL} from '../../utils/env';
 import {uniqueEmail} from '../../utils/unique';
 
 test.use({locale: 'my-MM'});
 
 test('a Burmese free order preserves JPY, Tokyo time, ticket email and check-in', async ({account, api, page, playwright, mailpit}) => {
-    await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'my', url: new URL(API_BASE_URL).origin}]);
     const event = await createLiveEventWithProduct(api, {
         organizerId: account.organizerId,
         title: 'တိုကျို မြန်မာဂီတည',
@@ -70,4 +69,24 @@ test('a Burmese waitlist request keeps its language for confirmation email', asy
     const message = await mailpit.getMessage(summary.ID);
     expect(message.Subject).toMatch(/[\u1000-\u109f]/);
     expect(message.HTML).toContain('lang="my"');
+});
+
+
+test('L10N-021 public visitor language and organizer language are independent', async ({ authedPage, api, account }) => {
+    const event = await createLiveEventWithProduct(api, {organizerId: account.organizerId});
+    await authedPage.goto('/settings/profile');
+    await expect(authedPage.locator('html')).toHaveAttribute('lang', 'en');
+    await authedPage.goto('/event/' + event.eventId + '/' + event.slug);
+    await expect(authedPage.locator('html')).toHaveAttribute('lang', 'my-MM');
+    const picker = authedPage.getByRole('combobox').first();
+    await picker.click();
+    await expect(authedPage.getByRole('option')).toHaveCount(22);
+    await authedPage.getByRole('option').nth(8).click();
+    await expect(authedPage.locator('html')).toHaveAttribute('lang', 'zh-hk');
+    await authedPage.reload();
+    await expect(authedPage.locator('html')).toHaveAttribute('lang', 'zh-hk');
+    const me = await authedPage.request.get(BASE_URL + '/api/users/me');
+    expect((await me.json()).data.locale).toBe('en');
+    await authedPage.goto('/settings/profile');
+    await expect(authedPage.locator('html')).toHaveAttribute('lang', 'en');
 });

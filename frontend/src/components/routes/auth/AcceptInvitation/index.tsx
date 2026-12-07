@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Anchor, Button, Checkbox, Loader, PasswordInput, Select, TextInput} from "@mantine/core";
 import {t, Trans} from "@lingui/macro";
 import {timezones} from "../../../../../data/timezones.ts";
@@ -23,6 +24,7 @@ const detectedTimezone = () => typeof window !== 'undefined'
     : 'UTC';
 
 const AcceptInvitation = () => {
+    useLingui();
     const navigate = useNavigate();
     const {token} = useParams();
     const invitationPath = `/auth/accept-invitation/${token}`;

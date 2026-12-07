@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Button, Checkbox, PasswordInput, SimpleGrid, TextInput} from "@mantine/core";
 import {hasLength, isEmail, matchesField, useForm} from "@mantine/form";
 import {RegisterAccountRequest} from "../../../../types.ts";
@@ -6,7 +7,7 @@ import {useRegisterAccount} from "../../../../mutations/useRegisterAccount.ts";
 import {NavLink, useLocation, useNavigate} from "react-router";
 import {t, Trans} from "@lingui/macro";
 import classes from "./Register.module.scss";
-import {getClientLocale} from "../../../../locales.ts";
+import {getClientLocale, getSupportedLocale} from "../../../../locales.ts";
 import {useEffect, useState} from "react";
 import {getUserCurrency} from "../../../../utilites/currency.ts";
 import {getConfig} from "../../../../utilites/config.ts";
@@ -17,6 +18,7 @@ import {SsoSection, useSsoOptions} from "../../../common/SsoButtons/SsoSection.t
 
 
 export const Register = () => {
+    useLingui();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -31,7 +33,6 @@ export const Register = () => {
             timezone: typeof window !== 'undefined'
                 ? Intl.DateTimeFormat().resolvedOptions().timeZone
                 : 'UTC',
-            locale: getClientLocale(),
             invite_token: '',
             currency_code: getUserCurrency(),
             marketing_opt_in: false,
@@ -50,10 +51,11 @@ export const Register = () => {
     const {passwordLoginEnabled, registrationEnabled} = useSsoOptions();
     const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
-    const registerUser = (data: RegisterAccountRequest) => {
+    const registerUser = (data: Omit<RegisterAccountRequest, "locale">) => {
         const utmData = getStoredUtmData();
         const registrationData = {
             ...data,
+            locale: getSupportedLocale(getClientLocale()),
             ...(utmData ?? {}),
             ...(turnstileToken ? {turnstile_token: turnstileToken} : {}),
         };

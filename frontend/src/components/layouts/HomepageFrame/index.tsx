@@ -69,7 +69,7 @@ const HomepageFooter = ({source, footerRef, brandingRemoved}: { source: string, 
                 {t`Terms of Service`}
             </Anchor>
             <CookieSettingsLink className={classes.footerLink}/>
-            <LanguageSwitcher/>
+            <LanguageSwitcher publicPage/>
         </div>
     </footer>
 );

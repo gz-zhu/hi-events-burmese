@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Loader, UnstyledButton} from "@mantine/core";
 import {t, Trans} from "@lingui/macro";
 import {IconLogout, IconShieldLock} from "@tabler/icons-react";
@@ -11,6 +12,7 @@ import {TwoFactorSetupFlow} from "../../../common/TwoFactor/TwoFactorSetupFlow.t
 import classes from "./RequiredTwoFactorSetup.module.scss";
 
 const RequiredTwoFactorSetup = () => {
+    useLingui();
     const me = useGetMe();
     const account = useGetAccount();
     const setupStarted = useRef(false);

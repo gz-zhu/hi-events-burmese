@@ -4,6 +4,7 @@ namespace HiEvents\Http\Middleware;
 
 use Closure;
 use HiEvents\DomainObjects\Enums\SsoErrorCode;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Enterprise\Sso\Services\Domain\SsoEnforcementService;
 use HiEvents\Models\User;
 use HiEvents\Services\Domain\Auth\AuthUserService;
@@ -91,7 +92,7 @@ class EnsureTokenNotRevoked
 
     private function carriesToken(Request $request): bool
     {
-        return $request->bearerToken() !== null || $request->cookies->has('token');
+        return $request->bearerToken() !== null || $request->cookies->has(FrontendCookie::auth());
     }
 
     private function routeRequiresAuthentication(Request $request): bool

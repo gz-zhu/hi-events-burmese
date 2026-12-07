@@ -10,7 +10,8 @@ import {useResendEmailConfirmation} from "../../../../mutations/useResendEmailCo
 import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler.tsx";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {timezones} from "../../../../../data/timezones.ts";
-import {saveLocaleCookie, availableLocales, getLocaleName, localeToFlagEmojiMap, SupportedLocales} from "../../../../locales.ts";
+import {availableLocales, getClientLocale, getSupportedLocale, getLocaleName, localeToFlagEmojiMap, SupportedLocales} from "../../../../locales.ts";
+import {resolveLocale} from "../../../../utilites/localeResolution.ts";
 import {getConfig} from "../../../../utilites/config.ts";
 import {Callout} from "../../../common/Callout";
 import {ConfirmIdentityModal} from "../../../common/ConfirmIdentity/ConfirmIdentityModal.tsx";
@@ -61,7 +62,7 @@ const Profile = () => {
             last_name: me.last_name ?? '',
             email: me.email ?? '',
             timezone: me.timezone ?? '',
-            locale: me.locale ?? '',
+            locale: resolveLocale(me.locale) ?? getSupportedLocale(getClientLocale()),
             marketing_opt_in: !!me.marketing_opted_in_at,
             notify_new_orders: !!me.notify_new_orders,
         };
@@ -95,7 +96,6 @@ const Profile = () => {
                 showSuccess(t`Profile updated successfully`);
 
                 if (localeChanged) {
-                    saveLocaleCookie(values.locale);
                     window.location.reload();
                 }
             },

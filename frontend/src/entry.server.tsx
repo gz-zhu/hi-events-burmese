@@ -7,7 +7,9 @@ import {dehydrate, QueryClient} from "@tanstack/react-query";
 import {router} from "./router";
 import {App} from "./App";
 import {createStaticHandler, createStaticRouter, StaticRouterProvider} from "react-router";
-import {defaultLocale, dynamicActivateLocale, getLocaleCookieName, getSupportedLocale, toIntlLocale} from "./locales.ts";
+import {defaultLocale, dynamicActivateLocale, getLocaleCookieName, toIntlLocale} from "./locales.ts";
+import {getAuthCookieName} from "./utilites/frontendCookie.ts";
+import {isPublicLocalePath, resolveAcceptLanguage, resolveLocale} from "./utilites/localeResolution.ts";
 import {embedLocaleForPath} from "./utilites/embedLocale.ts";
 import {SsrRequestContext, setSsrRequestContextProvider} from "./utilites/ssrRequestContext.ts";
 import {generateThemeColors} from "./utilites/themeColors.ts";
@@ -27,18 +29,19 @@ const getLocale = async (req: express.Request): Promise<string> => {
         return embedLocale;
     }
 
-    const storedLocale = req.cookies[getLocaleCookieName()];
-    if (storedLocale) {
-        return getSupportedLocale(storedLocale);
-    }
-
+    const publicPage = isPublicLocalePath(url.pathname);
     const context = requestContext.getStore();
-    if (context?.authToken) {
+    const preferredLocale = resolveLocale(req.cookies[getLocaleCookieName(publicPage)])
+        ?? resolveAcceptLanguage(req.headers['accept-language'])
+        ?? defaultLocale;
+
+    if (context?.authToken && !publicPage) {
+        context.locale = preferredLocale;
         const user = await context.queryClient.fetchQuery(getMeQueryOptions()).catch(() => undefined);
-        if (user?.locale) return getSupportedLocale(user.locale);
+        return resolveLocale(user?.locale) ?? preferredLocale;
     }
 
-    return defaultLocale;
+    return preferredLocale;
 }
 
 interface RenderParams {
@@ -65,7 +68,7 @@ export async function render(params: RenderParams) {
 
     const context: SsrRequestContext = {
         queryClient,
-        authToken: params.req.cookies?.token || undefined,
+        authToken: params.req.cookies?.[getAuthCookieName()] || undefined,
         backendHeaders: params.backendHeaders ?? {},
         licenceSimulation: params.licenceSimulation,
     };

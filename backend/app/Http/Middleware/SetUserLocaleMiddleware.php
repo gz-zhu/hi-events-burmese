@@ -3,11 +3,12 @@
 namespace HiEvents\Http\Middleware;
 
 use Closure;
-use HiEvents\DomainObjects\UserDomainObject;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Services\Application\Locale\LocaleService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\AcceptHeader;
 
 class SetUserLocaleMiddleware
 {
@@ -15,56 +16,23 @@ class SetUserLocaleMiddleware
 
     public function handle(Request $request, Closure $next)
     {
-        $this->setLocale($request);
+        $publicRequest = $request->is('api/public/*');
+        $cookie = FrontendCookie::name($publicRequest ? 'public_locale' : 'locale');
+        $locale = $this->localeService->resolve($request->header('X-HiEvents-Locale'))
+            ?? ($publicRequest ? null : $this->localeService->resolve(Auth::user()?->locale))
+            ?? $this->localeService->resolve($request->cookie($cookie))
+            ?? $this->localeFromAcceptLanguage($request)
+            ?? config('app.locale');
+        App::setLocale($locale);
 
         return $next($request);
     }
 
-    protected function setLocale(Request $request): void
+    private function localeFromAcceptLanguage(Request $request): ?string
     {
-        $locale = $this->localeService->resolve($request->header('X-HiEvents-Locale'));
-        if ($locale !== null) {
-            App::setLocale($locale);
+        $choices = AcceptHeader::fromString($request->header('Accept-Language', ''))->all();
+        $allowed = array_filter($choices, static fn ($choice) => $choice->getQuality() > 0 && $choice->getQuality() <= 1);
 
-            return;
-        }
-
-        if ($this->setLocaleFromCookie($request)) {
-            return;
-        }
-
-        if ($this->setLocaleFromUser()) {
-            return;
-        }
-
-        App::setLocale(config('app.locale'));
-    }
-
-    protected function setLocaleFromCookie(Request $request): bool
-    {
-        $frontend = parse_url(config('app.frontend_url'));
-        $port = $frontend['port'] ?? null;
-        $defaultPort = ($frontend['scheme'] ?? null) === 'https' ? 443 : 80;
-        $cookie = $port !== null && $port !== $defaultPort ? "locale_{$port}" : 'locale';
-
-        if ($locale = $request->cookie($cookie)) {
-            App::setLocale($this->localeService->getLocaleOrDefault($locale));
-
-            return true;
-        }
-
-        return false;
-    }
-
-    protected function setLocaleFromUser(): bool
-    {
-        if (Auth::check()) {
-            $user = UserDomainObject::hydrateFromModel(Auth::user());
-            App::setLocale($this->localeService->getLocaleOrDefault($user->getLocale()));
-
-            return true;
-        }
-
-        return false;
+        return $this->localeService->resolvePreferred(array_keys($allowed));
     }
 }

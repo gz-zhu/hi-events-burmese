@@ -3,6 +3,7 @@
 namespace HiEvents\Resources\User\TwoFactor;
 
 use HiEvents\DomainObjects\UserTrustedDeviceDomainObject;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Resources\BaseResource;
 use HiEvents\Services\Domain\Auth\TwoFactor\TrustedDeviceService;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ class TrustedDeviceResource extends BaseResource
 {
     public function toArray(Request $request): array
     {
-        $cookie = $request->cookie(TrustedDeviceService::COOKIE_NAME);
+        $cookie = $request->cookie(FrontendCookie::name(TrustedDeviceService::COOKIE_NAME, loopbackOnly: true));
 
         return [
             'id' => $this->getId(),

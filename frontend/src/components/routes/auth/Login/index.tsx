@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Button, Collapse, PasswordInput, TextInput, UnstyledButton} from "@mantine/core";
 import {NavLink, useLocation} from "react-router";
 import {useMutation} from "@tanstack/react-query";
@@ -19,6 +20,7 @@ import {Callout} from "../../../common/Callout";
 import {getConfig} from "../../../../utilites/config.ts";
 
 const Login = () => {
+    useLingui();
     const location = useLocation();
     const form = useForm({
         initialValues: {

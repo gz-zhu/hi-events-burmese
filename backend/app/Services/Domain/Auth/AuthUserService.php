@@ -5,6 +5,7 @@ namespace HiEvents\Services\Domain\Auth;
 use HiEvents\DomainObjects\Enums\ApiKeyAccess;
 use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\UserDomainObject;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Models\User;
 use HiEvents\Repository\Interfaces\AccountUserRepositoryInterface;
 use Illuminate\Auth\AuthManager;
@@ -106,7 +107,7 @@ class AuthUserService
         $request->headers->remove('Authorization');
         $request->server->remove('HTTP_AUTHORIZATION');
         $request->server->remove('REDIRECT_HTTP_AUTHORIZATION');
-        $request->cookies->remove('token');
+        $request->cookies->remove(FrontendCookie::auth());
         app('tymon.jwt')->unsetToken();
         $this->authManager->guard('api')->forgetUser();
     }

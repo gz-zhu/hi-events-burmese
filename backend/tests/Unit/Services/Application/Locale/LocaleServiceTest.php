@@ -26,6 +26,23 @@ class LocaleServiceTest extends TestCase
         self::assertSame('pt-br', $service->resolve('pt_BR'));
     }
 
+    public function test_browser_locale_selection_skips_unsupported_tags_and_distinguishes_chinese_scripts(): void
+    {
+        $service = new LocaleService(new Repository(['app' => ['fallback_locale' => 'en']]));
+
+        foreach (['zh', 'zh-CN', 'zh-SG', 'zh-Hans-HK'] as $tag) {
+            self::assertSame('zh-cn', $service->resolve($tag));
+        }
+
+        foreach (['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant'] as $tag) {
+            self::assertSame('zh-hk', $service->resolve($tag));
+        }
+
+        self::assertSame('se', $service->resolve('sv-SE'));
+        self::assertSame('my', $service->resolvePreferred(['zz-ZZ', 'my-MM', 'en-US']));
+        self::assertNull($service->resolvePreferred(['m', 'xx-YY', '*']));
+    }
+
     public function test_it_retains_an_english_fallback_after_activating_burmese(): void
     {
         $service = new LocaleService(new Repository(['app' => ['locale' => 'my', 'fallback_locale' => 'en']]));

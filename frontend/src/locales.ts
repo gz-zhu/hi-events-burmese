@@ -1,34 +1,11 @@
 import {i18n} from "@lingui/core";
 import {t} from "@lingui/macro";
 import {resolveClientEmbedLocale} from "./utilites/embedLocale.ts";
-import {getConfig} from "./utilites/config.ts";
+import {getFrontendCookieName} from "./utilites/frontendCookie.ts";
+import {defaultLocale, isPublicLocalePath, resolveLocale, resolvePreferredLocale, type SupportedLocales} from "./utilites/localeResolution.ts";
 import {getSsrRequestContext} from "./utilites/ssrRequestContext.ts";
 
-export type SupportedLocales =
-    "en"
-    | "de"
-    | "fr"
-    | "it"
-    | "nl"
-    | "pt"
-    | "es"
-    | "zh-cn"
-    | "pt-br"
-    | "vi"
-    | "zh-hk"
-    | "tr"
-    | "hu"
-    | "pl"
-    | "se"
-    | "sk"
-    | "el"
-    | "ko"
-    | "ja"
-    | "fi"
-    | "cs"
-    | "my";
-
-export const availableLocales = ["en", "de", "fr", "it", "nl", "pt", "es", "zh-cn", "zh-hk", "pt-br", "vi", "tr", "hu", "pl", "se", "sk", "el", "ko", "ja", "fi", "cs", "my"];
+export {availableLocales, defaultLocale, type SupportedLocales} from "./utilites/localeResolution.ts";
 
 export const localeToFlagEmojiMap: Record<SupportedLocales, string> = {
     en: '🇬🇧',
@@ -106,47 +83,35 @@ export const getLocaleName = (locale: SupportedLocales): string => {
     }
 };
 
-export const defaultLocale = "en";
-export const getLocaleCookieName = () => {
-    const url = getConfig("VITE_FRONTEND_URL");
-    if (!url) return "locale";
+export const getLocaleCookieName = (publicPage = false) => getFrontendCookieName(publicPage ? "public_locale" : "locale");
 
-    const {port} = new URL(url);
-    return port ? `locale_${port}` : "locale";
+export const saveLocaleCookie = (locale: SupportedLocales, publicPage = false) => {
+    document.cookie = `${getLocaleCookieName(publicPage)}=${locale};path=/;max-age=31536000;SameSite=Lax`;
 };
 
-export const saveLocaleCookie = (locale: string) => {
-    document.cookie = `${getLocaleCookieName()}=${getSupportedLocale(locale)};path=/;max-age=31536000;SameSite=Lax`;
-};
-
-export const getLocaleCookie = (): string | undefined => {
+export const getLocaleCookie = (publicPage = false): SupportedLocales | undefined => {
     if (typeof document === "undefined") return undefined;
 
-    const prefix = getLocaleCookieName() + "=";
-    return document.cookie
+    const prefix = getLocaleCookieName(publicPage) + "=";
+    return resolveLocale(document.cookie
         .split(";")
         .map(cookie => cookie.trim())
         .find(cookie => cookie.startsWith(prefix))
-        ?.slice(prefix.length);
+        ?.slice(prefix.length));
 };
 
 export const getClientLocale = (): string => {
     if (typeof window !== "undefined") {
         const embedLocale = resolveClientEmbedLocale();
-        if (embedLocale) {
-            return embedLocale;
-        }
-
-        const storedLocale = getLocaleCookie();
-
-        if (storedLocale) {
-            return getSupportedLocale(storedLocale);
-        }
-
-        return i18n.locale || window.__SSR_LOCALE__ || defaultLocale;
+        return embedLocale
+            ?? (i18n.locale || window.__SSR_LOCALE__)
+            ?? getLocaleCookie(isPublicLocalePath(window.location.pathname))
+            ?? resolvePreferredLocale(window.navigator.languages)
+            ?? resolveLocale(window.navigator.language)
+            ?? defaultLocale;
     }
 
-    return getSsrRequestContext()?.locale ?? "en";
+    return getSsrRequestContext()?.locale ?? defaultLocale;
 };
 
 const intlLocaleOverrides: Partial<Record<SupportedLocales, string>> = {
@@ -163,9 +128,6 @@ export const toIntlLocale = (locale: string | null | undefined): string | undefi
 };
 
 export const toDayjsLocale = (locale: string): string => locale === "my" ? locale : toIntlLocale(locale) ?? locale;
-
-const localeForLanguage = (language: string): string | undefined => Object.entries(intlLocaleOverrides)
-    .find(([, intlLocale]) => intlLocale.toLowerCase() === language)?.[0];
 
 const dayjsLocaleLoaders: Partial<Record<SupportedLocales, () => Promise<unknown>>> = {
     de: () => import("dayjs/locale/de"),
@@ -191,44 +153,42 @@ const dayjsLocaleLoaders: Partial<Record<SupportedLocales, () => Promise<unknown
     my: () => import("dayjs/locale/my"),
 };
 
-export async function dynamicActivateLocale(locale: string): Promise<string> {
-    locale = availableLocales.includes(locale) ? locale : "en";
-    try {
-        const [module] = await Promise.all([
-            import(`./locales/${locale}.po`),
-            dayjsLocaleLoaders[locale as SupportedLocales]?.().catch((error) => console.error("Error loading dayjs locale:", error)),
+let clientActivation = 0;
+
+export async function dynamicActivateLocale(
+    requestedLocale: string,
+    onActivate?: (locale: SupportedLocales) => void,
+): Promise<string> {
+    const client = typeof document !== "undefined";
+    const activation = client ? ++clientActivation : 0;
+    let locale = getSupportedLocale(requestedLocale);
+    const loadCatalog = async (target: SupportedLocales) => {
+        const [catalog] = await Promise.all([
+            import(`./locales/${target}.po`),
+            dayjsLocaleLoaders[target]?.().catch((error) => console.error("Error loading dayjs locale:", error)),
         ]);
-        i18n.load(locale, module.messages);
-        i18n.activate(locale);
-        if (typeof document !== "undefined") {
-            document.documentElement.lang = toIntlLocale(locale) ?? locale;
-        }
+        return catalog.messages;
+    };
+
+    let messages;
+    try {
+        messages = await loadCatalog(locale);
     } catch (error) {
-        if (locale !== "en") return dynamicActivateLocale("en");
-        throw error;
+        if (locale === defaultLocale || onActivate) throw error;
+        locale = defaultLocale;
+        messages = await loadCatalog(locale);
     }
+
+    if (client && activation !== clientActivation) return i18n.locale;
+
+    i18n.load(locale, messages);
+    if (client) {
+        onActivate?.(locale);
+        document.documentElement.lang = toIntlLocale(locale) ?? locale;
+        i18n.activate(locale);
+    }
+
     return locale;
 }
 
-export const getSupportedLocale = (userLocale: string) => {
-    const normalizedLocale = userLocale.trim().toLowerCase().replaceAll("_", "-");
-
-    if (!normalizedLocale) return "en";
-
-    if (availableLocales.includes(normalizedLocale)) {
-        return normalizedLocale;
-    }
-
-    const mainLanguage = normalizedLocale.split('-')[0];
-    const aliasedLocale = localeForLanguage(mainLanguage);
-    if (aliasedLocale) {
-        return aliasedLocale;
-    }
-
-    const mainLocale = availableLocales.find(locale => locale.startsWith(mainLanguage));
-    if (mainLocale) {
-        return mainLocale;
-    }
-
-    return "en";
-};
+export const getSupportedLocale = (locale: string) => resolveLocale(locale) ?? defaultLocale;

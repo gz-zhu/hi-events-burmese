@@ -1,3 +1,4 @@
+import {useLingui} from "@lingui/react";
 import {Button, LoadingOverlay, PasswordInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {NavLink, useNavigate, useParams} from "react-router";
@@ -11,6 +12,7 @@ import {t} from "@lingui/macro";
 import classes from "./ResetPassword.module.scss";
 
 export const ResetPassword = () => {
+    useLingui();
     const form = useForm({
         initialValues: {
             password: '',

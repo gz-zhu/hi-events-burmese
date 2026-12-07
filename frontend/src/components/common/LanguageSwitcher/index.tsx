@@ -4,9 +4,11 @@ import {t} from "@lingui/macro";
 import {IconWorld} from "@tabler/icons-react";
 import {useLingui} from "@lingui/react";
 import {resolveClientEmbedLocale} from "../../../utilites/embedLocale.ts";
+import {resolveLocale} from "../../../utilites/localeResolution.ts";
+import {showError} from "../../../utilites/notifications.tsx";
 import {WIDGET_PARAM} from "../../../utilites/widgetConfig.ts";
 
-export const LanguageSwitcher = ({checkout = false}: {checkout?: boolean}) => {
+export const LanguageSwitcher = ({checkout = false, publicPage = checkout}: {checkout?: boolean; publicPage?: boolean}) => {
     const {i18n} = useLingui();
 
     return (
@@ -24,18 +26,21 @@ export const LanguageSwitcher = ({checkout = false}: {checkout?: boolean}) => {
                 value={i18n.locale || getClientLocale()}
                 placeholder={t`English`}
                 onChange={(value) => {
-                    if (!value) return;
-                    saveLocaleCookie(value);
-                    const url = new URL(window.location.href);
-                    if (checkout) {
-                        if (resolveClientEmbedLocale()) {
-                            url.searchParams.set(WIDGET_PARAM.locale, value);
+                    const locale = resolveLocale(value);
+                    if (!locale) return;
+
+                    void dynamicActivateLocale(locale, (activated) => {
+                        saveLocaleCookie(activated, publicPage);
+                        if (publicPage && !checkout) {
+                            window.location.reload();
+                            return;
+                        }
+                        if (checkout && resolveClientEmbedLocale()) {
+                            const url = new URL(window.location.href);
+                            url.searchParams.set(WIDGET_PARAM.locale, activated);
                             window.history.replaceState(window.history.state, "", url);
                         }
-                        void dynamicActivateLocale(value);
-                    } else {
-                        window.location.assign(url);
-                    }
+                    }).catch(() => showError(t`Something went wrong. Please try again.`));
                 }}
             />
         </>

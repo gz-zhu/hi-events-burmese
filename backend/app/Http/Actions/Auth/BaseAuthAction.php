@@ -4,6 +4,7 @@ namespace HiEvents\Http\Actions\Auth;
 
 use HiEvents\DomainObjects\UserDomainObject;
 use HiEvents\Helper\AuthCookieSameSite;
+use HiEvents\Helper\FrontendCookie;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Resources\Auth\AuthenticatedResponseResource;
 use HiEvents\Services\Application\Handlers\Auth\DTO\AuthenticatedResponseDTO;
@@ -19,7 +20,7 @@ abstract class BaseAuthAction extends BaseAction
     protected function getAuthCookie(string $token): SymfonyCookie
     {
         return Cookie::make(
-            name: 'token',
+            name: FrontendCookie::auth(),
             value: $token,
             secure: true,
             sameSite: AuthCookieSameSite::forRequest(request()),
@@ -46,7 +47,7 @@ abstract class BaseAuthAction extends BaseAction
         }
 
         $response->withCookie(Cookie::make(
-            name: TrustedDeviceService::COOKIE_NAME,
+            name: FrontendCookie::name(TrustedDeviceService::COOKIE_NAME, loopbackOnly: true),
             value: $trustedDeviceToken,
             minutes: TrustedDeviceService::TRUST_DAYS * 24 * 60,
             secure: true,
