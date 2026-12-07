@@ -23,3 +23,7 @@
 - 在獨立 Docker project 以固定來源提交建置並驗證 hi-events-burmese:2.2.0-local，建立獨立 compose.burmese.yml。
 - 核對建置上下文排除 .env 檔、Git 資料及本機依賴目錄。測試用金鑰、正式金鑰、正式訂單及資料庫備份均留在各自授權的環境。
 - 全面母語人工審校屬非阻塞品質改善。正式營運審查仍獨立追蹤緬甸語發票視覺、支付驗證及關鍵文案複核。
+
+## Portable deployment handoff
+
+[使用者手冊](USER_GUIDE.md) · [三種安裝方式](../../localization-kit/burmese/INSTALL.md) · [相容性](../../localization-kit/burmese/COMPATIBILITY.md) · [手動移植](../../localization-kit/burmese/MANUAL_INSTALL.md) · [圖片儲存](IMAGE_STORAGE.md) · [客製化](../../localization-kit/burmese/CUSTOMIZATION.md) · [更新](../../localization-kit/burmese/UPDATE.md) · [回滾](../../localization-kit/burmese/ROLLBACK.md)
