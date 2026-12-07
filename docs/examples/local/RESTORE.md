@@ -1,6 +1,6 @@
 # Example database and Storage backup/restore
 
-This example assumes the docs-only local Compose layout and source project . First check Compose service and volume names. Use a protected working directory and shell with , encrypt files before transfer, and keep the original environment settings in a separate protected archive. Keep a consistent write window for database and files.
+This example assumes the docs-only local Compose layout and source project `burmese-demo`. First check Compose service and volume names. Use a protected working directory and shell with `umask 077`, encrypt files before transfer, and keep the original environment settings in a separate protected archive. Keep a consistent write window for database and files.
 
 ~~~bash
 project=burmese-demo
@@ -13,7 +13,7 @@ docker run --rm --network none -v "${project}_appstorage:/source:ro" --entrypoin
 (cd "$backup" && sha256sum database.dump storage.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
 ~~~
 
-For restoration, copy the local Compose example into an isolated directory. Use the original secret values and a new project name and free ports. Obtain the source app image and confirm its ID. Make a new Storage volume and declare it as external in  beside .
+For restoration, copy the local Compose example into an isolated directory. Use the original secret values and a new project name and free ports. Obtain the source app image and confirm its ID. Make a new Storage volume and declare it as external in `restore-storage.yml` beside `compose.yml`.
 
 ~~~yaml
 volumes:
@@ -24,11 +24,13 @@ volumes:
 
 ~~~bash
 target=doc-isolated-restore
+backup="$HOME/ticket-backup"
+(cd "$backup" && sha256sum -c SHA256SUMS)
 export DOC_RESTORE_VOLUME="${target}_storage"
 docker volume create "$DOC_RESTORE_VOLUME"
 dc() { docker compose -p "$target" -f compose.yml -f restore-storage.yml "$@"; }
 dc up -d --wait postgres redis mailpit
-dc exec -T postgres sh -ec 'test "$(psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atqc "select count(*) from pg_tables where schemaname=$$public$$")" = 0'
+dc exec -T postgres sh -ec 'test "$(psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atqc "select count(*) from pg_tables where schemaname=current_schema()")" = 0'
 dc exec -T postgres sh -ec 'pg_restore --no-owner --exit-on-error -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$backup/database.dump"
 docker run --rm -i --network none -v "$DOC_RESTORE_VOLUME:/target" --entrypoint sh postgres:17-alpine -ec 'test -z "$(ls -A /target)"; tar -C /target -xzf -' < "$backup/storage.tar.gz"
 dc up -d --no-build --wait --wait-timeout 300 all-in-one
