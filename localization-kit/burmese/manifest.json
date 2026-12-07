@@ -2,7 +2,7 @@
   "format": 1,
   "upstream_version": "v2.2.0",
   "upstream_revision": "6ec8a7915d9e4eb00c12475849ec2e481760226a",
-  "source_revision": "4b56e9d80fdea03fc9c681f0b81003b1decc2207",
+  "source_revision": "6813a571c2184f3d669a5361e0431a140c54f679",
   "status": "Cloud-Pending",
   "patch": "patches/hi-events-burmese-v2.2.0.patch",
   "excluded_dependency_updates": [
@@ -152,6 +152,11 @@
       "source_sha256": "f2a8539779e5093b4689de09e57cae8f0f085e5e5650e47b4599321187ac6b34"
     },
     {
+      "path": "e2e/tests/branding/neutral-brand.spec.ts",
+      "category": "test",
+      "source_sha256": "d173ee04864f2d3b77170c6c5f5d11e82393e44147c8a97095d061d02228287d"
+    },
+    {
       "path": "e2e/tests/checkout/burmese-order.spec.ts",
       "category": "test",
       "source_sha256": "7781667a38b13d76a6e47899c0a6c3bf75ef672955bd21988615875c3bc95718"
@@ -184,7 +189,7 @@
     {
       "path": "e2e/tests/storage/local-public-images.spec.ts",
       "category": "test",
-      "source_sha256": "c0af5069ac8e4783eb8352978cef23f59411029947d42a7de3101aa2caa88c96"
+      "source_sha256": "edd7577c578c96eedaa3f9580c1ca97dc334dae5224f7811424547259b88b767"
     },
     {
       "path": "e2e/utils/env.ts",
