@@ -1,5 +1,5 @@
 import {Select} from "@mantine/core";
-import {availableLocales, dynamicActivateLocale, getClientLocale, getLocaleName, SupportedLocales} from "../../../locales.ts";
+import {availableLocales, dynamicActivateLocale, getClientLocale, getLocaleName, saveLocaleCookie, SupportedLocales} from "../../../locales.ts";
 import {t} from "@lingui/macro";
 import {IconWorld} from "@tabler/icons-react";
 import {useLingui} from "@lingui/react";
@@ -25,7 +25,7 @@ export const LanguageSwitcher = ({checkout = false}: {checkout?: boolean}) => {
                 placeholder={t`English`}
                 onChange={(value) => {
                     if (!value) return;
-                    document.cookie = `locale=${value};path=/;max-age=31536000`;
+                    saveLocaleCookie(value);
                     const url = new URL(window.location.href);
                     if (checkout) {
                         if (resolveClientEmbedLocale()) {

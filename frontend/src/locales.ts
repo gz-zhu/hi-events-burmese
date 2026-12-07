@@ -1,6 +1,7 @@
 import {i18n} from "@lingui/core";
 import {t} from "@lingui/macro";
 import {resolveClientEmbedLocale} from "./utilites/embedLocale.ts";
+import {getConfig} from "./utilites/config.ts";
 import {getSsrRequestContext} from "./utilites/ssrRequestContext.ts";
 
 export type SupportedLocales =
@@ -105,14 +106,28 @@ export const getLocaleName = (locale: SupportedLocales): string => {
     }
 };
 
+export const defaultLocale = "en";
+export const getLocaleCookieName = () => {
+    const url = getConfig("VITE_FRONTEND_URL");
+    if (!url) return "locale";
+
+    const {port} = new URL(url);
+    return port ? `locale_${port}` : "locale";
+};
+
+export const saveLocaleCookie = (locale: string) => {
+    document.cookie = `${getLocaleCookieName()}=${getSupportedLocale(locale)};path=/;max-age=31536000;SameSite=Lax`;
+};
+
 export const getLocaleCookie = (): string | undefined => {
     if (typeof document === "undefined") return undefined;
 
+    const prefix = getLocaleCookieName() + "=";
     return document.cookie
         .split(";")
         .map(cookie => cookie.trim())
-        .find(cookie => cookie.startsWith("locale="))
-        ?.slice("locale=".length);
+        .find(cookie => cookie.startsWith(prefix))
+        ?.slice(prefix.length);
 };
 
 export const getClientLocale = (): string => {
@@ -128,7 +143,7 @@ export const getClientLocale = (): string => {
             return getSupportedLocale(storedLocale);
         }
 
-        return i18n.locale || window.__SSR_LOCALE__ || getSupportedLocale(window.navigator.language);
+        return i18n.locale || window.__SSR_LOCALE__ || defaultLocale;
     }
 
     return getSsrRequestContext()?.locale ?? "en";

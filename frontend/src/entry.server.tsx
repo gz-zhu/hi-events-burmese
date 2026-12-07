@@ -7,7 +7,7 @@ import {dehydrate, QueryClient} from "@tanstack/react-query";
 import {router} from "./router";
 import {App} from "./App";
 import {createStaticHandler, createStaticRouter, StaticRouterProvider} from "react-router";
-import {dynamicActivateLocale, getSupportedLocale, toIntlLocale} from "./locales.ts";
+import {defaultLocale, dynamicActivateLocale, getLocaleCookieName, getSupportedLocale, toIntlLocale} from "./locales.ts";
 import {embedLocaleForPath} from "./utilites/embedLocale.ts";
 import {SsrRequestContext, setSsrRequestContextProvider} from "./utilites/ssrRequestContext.ts";
 import {generateThemeColors} from "./utilites/themeColors.ts";
@@ -27,8 +27,9 @@ const getLocale = async (req: express.Request): Promise<string> => {
         return embedLocale;
     }
 
-    if (req.cookies.locale) {
-        return getSupportedLocale(req.cookies.locale);
+    const storedLocale = req.cookies[getLocaleCookieName()];
+    if (storedLocale) {
+        return getSupportedLocale(storedLocale);
     }
 
     const context = requestContext.getStore();
@@ -37,8 +38,7 @@ const getLocale = async (req: express.Request): Promise<string> => {
         if (user?.locale) return getSupportedLocale(user.locale);
     }
 
-    const acceptLanguage = req.headers['accept-language'];
-    return acceptLanguage ? getSupportedLocale(acceptLanguage.split(',')[0].split(';')[0].trim()) : 'en';
+    return defaultLocale;
 }
 
 interface RenderParams {

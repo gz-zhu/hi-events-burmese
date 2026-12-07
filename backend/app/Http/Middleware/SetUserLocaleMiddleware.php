@@ -37,12 +37,17 @@ class SetUserLocaleMiddleware
             return;
         }
 
-        $this->setLocaleFromAcceptLanguage($request);
+        App::setLocale(config('app.locale'));
     }
 
     protected function setLocaleFromCookie(Request $request): bool
     {
-        if ($locale = $request->cookie('locale')) {
+        $frontend = parse_url(config('app.frontend_url'));
+        $port = $frontend['port'] ?? null;
+        $defaultPort = ($frontend['scheme'] ?? null) === 'https' ? 443 : 80;
+        $cookie = $port !== null && $port !== $defaultPort ? "locale_{$port}" : 'locale';
+
+        if ($locale = $request->cookie($cookie)) {
             App::setLocale($this->localeService->getLocaleOrDefault($locale));
 
             return true;
@@ -56,17 +61,6 @@ class SetUserLocaleMiddleware
         if (Auth::check()) {
             $user = UserDomainObject::hydrateFromModel(Auth::user());
             App::setLocale($this->localeService->getLocaleOrDefault($user->getLocale()));
-
-            return true;
-        }
-
-        return false;
-    }
-
-    protected function setLocaleFromAcceptLanguage(Request $request): bool
-    {
-        if ($request->hasHeader('Accept-Language')) {
-            App::setLocale($this->localeService->getLocaleOrDefault($request->getPreferredLanguage()));
 
             return true;
         }

@@ -1,3 +1,4 @@
+import {LOCALE_COOKIE_NAME} from '../../utils/env';
 import {expect, test} from '../../fixtures';
 import type {Page} from '@playwright/test';
 import {createLiveEventWithProduct, type SeededEvent} from '../../api/factory';
@@ -41,11 +42,12 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
   test.describe('German browser', () => {
     test.use({locale: 'de-DE'});
 
-    test('the event page is rendered in German on the server and hydrates cleanly', async ({page, request, api, account}) => {
+    test('the event page is rendered in German on the server and hydrates cleanly', async ({page, request, api, account, baseURL}) => {
       const event = await createPaidEvent(api, account.organizerId);
       const path = `/event/${event.eventId}/${event.slug}`;
 
-      const html = await (await request.get(path, {headers: {'Accept-Language': 'de-DE,de;q=0.9'}})).text();
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'de', url: baseURL!}]);
+      const html = await (await request.get(path, {headers: {Cookie: `${LOCALE_COOKIE_NAME}=de`}})).text();
       expect(html).toMatch(/[\s>]21:00</);
       expect(html).not.toContain('9:00 PM');
 
@@ -55,11 +57,12 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
       await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     });
 
-    test('the ticket widget formats prices in German on the server and hydrates cleanly', async ({page, request, api, account}) => {
+    test('the ticket widget formats prices in German on the server and hydrates cleanly', async ({page, request, api, account, baseURL}) => {
       const event = await createPaidEvent(api, account.organizerId);
       const path = `/widget/${event.eventId}`;
 
-      const html = await (await request.get(path, {headers: {'Accept-Language': 'de-DE,de;q=0.9'}})).text();
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'de', url: baseURL!}]);
+      const html = await (await request.get(path, {headers: {Cookie: `${LOCALE_COOKIE_NAME}=de`}})).text();
       expect(html).toMatch(/\d+,\d{2}\s\$/);
 
       const errors = hydrationErrorsOn(page);
@@ -71,12 +74,13 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
   test.describe('Swedish browser', () => {
     test.use({locale: 'sv-SE'});
 
-    test('the event page is rendered in Swedish on the server and hydrates cleanly', async ({page, request, api, account}) => {
+    test('the event page is rendered in Swedish on the server and hydrates cleanly', async ({page, request, api, account, baseURL}) => {
       const startDate = nineInTheEveningUtc();
       const event = await createPaidEvent(api, account.organizerId, startDate);
       const path = `/event/${event.eventId}/${event.slug}`;
 
-      const html = await (await request.get(path, {headers: {'Accept-Language': 'sv-SE,sv;q=0.9'}})).text();
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'se', url: baseURL!}]);
+      const html = await (await request.get(path, {headers: {Cookie: `${LOCALE_COOKIE_NAME}=se`}})).text();
       expect(html).toContain('<html lang="sv"');
       expect(html).toContain(`>${monthOf(startDate, SWEDISH_MONTHS)}<`);
       expect(html).toMatch(/[\s>]21:00</);
@@ -107,11 +111,11 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
       const event = await createPaidEvent(api, account.organizerId);
       const path = `/event/${event.eventId}/${event.slug}`;
 
-      const html = await (await request.get(path, {headers: {'Accept-Language': 'en-US', Cookie: 'locale=fr'}})).text();
+      const html = await (await request.get(path, {headers: {'Accept-Language': 'en-US', Cookie: `${LOCALE_COOKIE_NAME}=fr`}})).text();
       expect(html).toMatch(/[\s>]21:00</);
       expect(html).not.toContain('9:00 PM');
 
-      await page.context().addCookies([{name: 'locale', value: 'fr', url: baseURL!}]);
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'fr', url: baseURL!}]);
       const errors = hydrationErrorsOn(page);
       await page.goto(path);
       await expectCleanHydration(page, errors);
@@ -119,7 +123,7 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
     });
 
     test('a Swedish language cookie tags the page with the sv language code', async ({page, baseURL}) => {
-      await page.context().addCookies([{name: 'locale', value: 'se', url: baseURL!}]);
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'se', url: baseURL!}]);
       const errors = hydrationErrorsOn(page);
       await page.goto('/auth/login');
       await expectCleanHydration(page, errors);
@@ -131,10 +135,10 @@ test.describe('server-rendered dates and prices follow the visitor locale', () =
       const event = await createPaidEvent(api, account.organizerId, startDate);
       const path = `/event/${event.eventId}/${event.slug}`;
 
-      const html = await (await request.get(path, {headers: {'Accept-Language': 'en-US', Cookie: 'locale=pl'}})).text();
+      const html = await (await request.get(path, {headers: {'Accept-Language': 'en-US', Cookie: `${LOCALE_COOKIE_NAME}=pl`}})).text();
       expect(html).toContain(`>${monthOf(startDate, POLISH_MONTHS)}<`);
 
-      await page.context().addCookies([{name: 'locale', value: 'pl', url: baseURL!}]);
+      await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'pl', url: baseURL!}]);
       const errors = hydrationErrorsOn(page);
       await page.goto(path);
       await expectCleanHydration(page, errors);
