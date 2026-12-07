@@ -63,7 +63,7 @@ docker build --pull=false -f Dockerfile.burmese --build-arg "BURMESE_SOURCE_REVI
 
 ### 改動位置與 MIME
 
-- `frontend/public/custom-brand/` 保存建置會收錄的圖示。範例腳本將真正的 ICO 同步至 `frontend/public/favicon.ico`，並讓 `docker/all-in-one/nginx/nginx.conf` 的根路徑 favicon 精確指向編譯後的圖示。
+- `frontend/public/custom-brand/` 保存建置會收錄的圖示。範例腳本將真正的 ICO 同步至 `frontend/public/favicon.ico`，並讓 `docker/all-in-one/nginx/nginx.conf` 的根路徑 favicon 精確指向編譯後的圖示，並指定 `image/x-icon`。
 - `frontend/index.html` 保留唯一一組品牌宣告。Apple Touch 和 Manifest 是靜態 head 項目。初始 favicon 位於 `<!--render-helmet-->` 區塊，SSR 用 Helmet 輸出取代整個區塊。若直接編輯，移除舊官方 favicon、Apple Touch、manifest 宣告，避免互相競爭。
 - `frontend/src/App.tsx` 讓 Helmet 宣告 `rel="icon"` 與相容的 `rel="shortcut icon"`。同步設定 `frontend/index.html` 讓靜態 fallback 使用同一圖示。若主要使用自己的 SVG，將 SVG 放在 `frontend/public/custom-brand/`、在 Compose 設定 `VITE_APP_FAVICON: /custom-brand/mark.svg?v=<內容版本>`，同步更新 fallback 的 href 與 type。ICO 選用 `image/x-icon` 或與伺服器一致的 `image/vnd.microsoft.icon`。
 - `frontend/public/custom-brand/site.webmanifest` 的 icons 陣列使用實際 URL、尺寸和 MIME，例如 `{"src":"/custom-brand/icon-192.png?v=sha256前12碼","sizes":"192x192","type":"image/png"}`。Nginx 載入 `/etc/nginx/mime.types`。如果靜態伺服器未宣告 `.webmanifest` MIME，將它映射為 `application/manifest+json`。

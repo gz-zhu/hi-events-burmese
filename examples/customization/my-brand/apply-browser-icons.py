@@ -21,7 +21,7 @@ original_app = app.read_text(encoding="utf-8")
 nginx_config = nginx.read_text(encoding="utf-8")
 root_icon = re.compile(r"(^[ \t]*)location = /favicon\.ico \{ access_log off; log_not_found off; \}", re.M)
 nginx_config, changed = root_icon.subn(
-    r"\1location = /favicon.ico { alias /app/frontend/dist/client/favicon.ico; access_log off; log_not_found off; }",
+    r"\1location = /favicon.ico { alias /app/frontend/dist/client/favicon.ico; types { image/x-icon ico; } access_log off; log_not_found off; }",
     nginx_config,
     count=1,
 )
