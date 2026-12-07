@@ -1,0 +1,380 @@
+{
+  "format": 1,
+  "upstream_version": "v2.2.0",
+  "upstream_revision": "6ec8a7915d9e4eb00c12475849ec2e481760226a",
+  "source_revision": "4b56e9d80fdea03fc9c681f0b81003b1decc2207",
+  "status": "Cloud-Pending",
+  "patch": "patches/hi-events-burmese-v2.2.0.patch",
+  "excluded_dependency_updates": [
+    "backend/composer.lock",
+    "frontend/package.json",
+    "frontend/yarn.lock"
+  ],
+  "files": [
+    {
+      "path": "Dockerfile.burmese",
+      "category": "deployment",
+      "source_sha256": "06ac350402d365dcd64db6a2d3ffa2961d9d6a27634844652fdd8428f55a5c16"
+    },
+    {
+      "path": "backend/app/Helper/DateHelper.php",
+      "category": "runtime integration",
+      "source_sha256": "10661326e3a25e542c76da542c55a8426cead375a71bb6f1a010f2d50a1e14d9"
+    },
+    {
+      "path": "backend/app/Http/Actions/Orders/Public/CreateOrderActionPublic.php",
+      "category": "runtime integration",
+      "source_sha256": "e3242f18d6036973f4c9ce7fb2872f286830cb45115ee77dfbbcc06205f2d1b2"
+    },
+    {
+      "path": "backend/app/Http/Actions/Waitlist/Public/CreateWaitlistEntryActionPublic.php",
+      "category": "runtime integration",
+      "source_sha256": "d0535fe6f0f5ac3200c8e2cbbf457ad350aa2c2d0fea1827d5eb37d2604b3530"
+    },
+    {
+      "path": "backend/app/Http/Middleware/SetUserLocaleMiddleware.php",
+      "category": "runtime integration",
+      "source_sha256": "d168efe81795b049ee7440b2f7f45e2856e2007b1f602a13c002ac16e6fb4968"
+    },
+    {
+      "path": "backend/app/Locale.php",
+      "category": "locale registry",
+      "source_sha256": "d2bc61391fe94f36adf340873052773580c1da1f2c3e19115c932e7a239f16d6"
+    },
+    {
+      "path": "backend/app/Mail/Order/OrderPaymentLinkMail.php",
+      "category": "runtime integration",
+      "source_sha256": "5d9bda568e7f4b7e92310e7ef551b0f7f9f9142bdd2e184b3471194363407ced"
+    },
+    {
+      "path": "backend/app/Mail/Waitlist/WaitlistConfirmationMail.php",
+      "category": "runtime integration",
+      "source_sha256": "91b549828e72ba099571bbd68586726582a26f2e27e317b02e34688d78e143fe"
+    },
+    {
+      "path": "backend/app/Mail/Waitlist/WaitlistOfferExpiredMail.php",
+      "category": "runtime integration",
+      "source_sha256": "99354ab56c5937443e71a7a0020afcb25cad42ed1927c3c2cb9b904a63542d80"
+    },
+    {
+      "path": "backend/app/Mail/Waitlist/WaitlistOfferMail.php",
+      "category": "runtime integration",
+      "source_sha256": "ad1ae447de1c8323c6764c5b26d6d2c4b62bc72209093559b6453fde9bcdf91e"
+    },
+    {
+      "path": "backend/app/Services/Application/Locale/LocaleService.php",
+      "category": "runtime integration",
+      "source_sha256": "13a4bd2e455850ef653b8b76a53c45654dca285ee0668afec7d9270f88e9b82e"
+    },
+    {
+      "path": "backend/app/Services/Domain/Order/InvoicePdfRenderer.php",
+      "category": "runtime integration",
+      "source_sha256": "50b17a52b16cf572650cdc8367e08ffa8deff9d64964dcfd811b11478f75e140"
+    },
+    {
+      "path": "backend/lang/my.json",
+      "category": "catalog",
+      "source_sha256": "64cee30b5dddb7bf28cdb9b7c588300f93ccb155d1aee83103ea70e47ff84ea9"
+    },
+    {
+      "path": "backend/lang/my/auth.php",
+      "category": "catalog",
+      "source_sha256": "846baf85bfed9b4b3b361d7e1e2deb3e6bb23784545a570d503970afbd81e3fb"
+    },
+    {
+      "path": "backend/lang/my/pagination.php",
+      "category": "catalog",
+      "source_sha256": "be0857a24878dce232717b24eaa93503aa6788ce4fd65b6896c2876dc17081f4"
+    },
+    {
+      "path": "backend/lang/my/passwords.php",
+      "category": "catalog",
+      "source_sha256": "f7641a9408241621c37e1dbfeffda3e1a8299fee10764be27ce22b7aeb77fff9"
+    },
+    {
+      "path": "backend/lang/my/validation.php",
+      "category": "catalog",
+      "source_sha256": "a9166e6c59b2b60a6ef7bd3922dbfe8794bfc816cc75dde6e30716c0467ce1ec"
+    },
+    {
+      "path": "backend/resources/api-reference/openapi.json",
+      "category": "runtime integration",
+      "source_sha256": "a3025215019e5fdcab81275671d51de0524e90a23458839c7a421aff8fc45965"
+    },
+    {
+      "path": "backend/resources/fonts/NotoSansMyanmar-Bold.ttf",
+      "category": "font",
+      "source_sha256": "77c85df200b234c097ced309767e10b1e51709dcb40f6733002885c7bbfd745e"
+    },
+    {
+      "path": "backend/resources/fonts/NotoSansMyanmar-OFL.txt",
+      "category": "font",
+      "source_sha256": "c000d317288b00ee3c2bb72f30c57367df29fd9dc31c83bf6e362e21e9178680"
+    },
+    {
+      "path": "backend/resources/fonts/NotoSansMyanmar-Regular.ttf",
+      "category": "font",
+      "source_sha256": "54bdc2a25deb55e98d33db82a44257d251da39e7f787a463e05fb2c40d4bfb69"
+    },
+    {
+      "path": "backend/resources/views/emails/orders/attendee-ticket.blade.php",
+      "category": "runtime integration",
+      "source_sha256": "a9cfbca7f8f528980186e9596e554f5df6141f415d266625fc06d59848e29795"
+    },
+    {
+      "path": "backend/resources/views/emails/orders/summary.blade.php",
+      "category": "runtime integration",
+      "source_sha256": "89ccd27b1f961513c0e2b40554257016b161bdebd5c7977f54f3a8ea1ff61625"
+    },
+    {
+      "path": "backend/resources/views/invoice.blade.php",
+      "category": "runtime integration",
+      "source_sha256": "6c530519d9b1dbd8179e1a325d6ad9655338293720481a31f79ae1f22d3248cf"
+    },
+    {
+      "path": "backend/resources/views/vendor/mail/html/layout.blade.php",
+      "category": "runtime integration",
+      "source_sha256": "2d96ee41453db4ca5035854f9fe551addd46ec9114f02380858b40cb31a5ae22"
+    },
+    {
+      "path": "backend/tests/Unit/Services/Application/Locale/LocaleServiceTest.php",
+      "category": "runtime integration",
+      "source_sha256": "2e2eb8cb26f259624b4599b13128f908443c90f0eca9fa8672ff57d420e81000"
+    },
+    {
+      "path": "docker/all-in-one/compose.burmese-local.yml",
+      "category": "deployment",
+      "source_sha256": "13c2da68dee7080b3f521147d6dadaa3339b09bbdcc826abc87e1e7ec57f3f21"
+    },
+    {
+      "path": "docker/all-in-one/nginx/nginx.conf",
+      "category": "deployment",
+      "source_sha256": "f2a8539779e5093b4689de09e57cae8f0f085e5e5650e47b4599321187ac6b34"
+    },
+    {
+      "path": "e2e/tests/checkout/burmese-order.spec.ts",
+      "category": "test",
+      "source_sha256": "7781667a38b13d76a6e47899c0a6c3bf75ef672955bd21988615875c3bc95718"
+    },
+    {
+      "path": "e2e/tests/events/event-creation.spec.ts",
+      "category": "test",
+      "source_sha256": "ee10a901a722278b04630d379dc121873c6bf6033196eea3efb0d30c603912cd"
+    },
+    {
+      "path": "e2e/tests/ssr/burmese-locale.spec.ts",
+      "category": "test",
+      "source_sha256": "8828624131461b08f0f31022ac1df97e2cdf5ed4be0da7bc9cb7bad1032e1c38"
+    },
+    {
+      "path": "e2e/tests/ssr/html-lang.spec.ts",
+      "category": "test",
+      "source_sha256": "3900824fd59fd9ec025cb6939fbec219de048d35af9c77203b790579bd7fdd01"
+    },
+    {
+      "path": "e2e/tests/ssr/server-translations.spec.ts",
+      "category": "test",
+      "source_sha256": "aa09538563e68c8fccfaa0e31ea4952092210592b5fa8176e12b254d9c49a251"
+    },
+    {
+      "path": "e2e/tests/ssr/ssr-locale-hydration.spec.ts",
+      "category": "test",
+      "source_sha256": "64a60342060c21a86d487f441e747dfe556b7d0b30cd702fa1adb0548a433a6d"
+    },
+    {
+      "path": "e2e/tests/storage/local-public-images.spec.ts",
+      "category": "test",
+      "source_sha256": "c0af5069ac8e4783eb8352978cef23f59411029947d42a7de3101aa2caa88c96"
+    },
+    {
+      "path": "e2e/utils/env.ts",
+      "category": "test",
+      "source_sha256": "3adcd44fe232cfe81410c28144b1a3820daecb3dce4f66555d603d41e4aaac69"
+    },
+    {
+      "path": "frontend/lingui.config.ts",
+      "category": "locale registry",
+      "source_sha256": "0aabbc1535f77f4ba0a889ac2080e2bb14787ad3b47d1214650b9fb739819dd7"
+    },
+    {
+      "path": "frontend/public/fonts/NotoSansMyanmar-Bold.ttf",
+      "category": "font",
+      "source_sha256": "77c85df200b234c097ced309767e10b1e51709dcb40f6733002885c7bbfd745e"
+    },
+    {
+      "path": "frontend/public/fonts/NotoSansMyanmar-OFL.txt",
+      "category": "font",
+      "source_sha256": "c000d317288b00ee3c2bb72f30c57367df29fd9dc31c83bf6e362e21e9178680"
+    },
+    {
+      "path": "frontend/public/fonts/NotoSansMyanmar-Regular.ttf",
+      "category": "font",
+      "source_sha256": "54bdc2a25deb55e98d33db82a44257d251da39e7f787a463e05fb2c40d4bfb69"
+    },
+    {
+      "path": "frontend/server.js",
+      "category": "runtime integration",
+      "source_sha256": "067cf6410d81124dbf5370b99ad8fca67d164a842d4e2336f321365bd825a45b"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "category": "runtime integration",
+      "source_sha256": "14d5a67f4d8e73ab0ce87768c2d5aec66bfebaa6daa4b7981565b4c69bacea81"
+    },
+    {
+      "path": "frontend/src/StartupChecks.tsx",
+      "category": "runtime integration",
+      "source_sha256": "6d602fd8810fa16b5bee3092f3505e19479fb47e1f5bc0eeb5d5a7e14843de0a"
+    },
+    {
+      "path": "frontend/src/api/ssrRequestHeaders.ts",
+      "category": "runtime integration",
+      "source_sha256": "271052271300b240ef21421cd029eadd62ce15148b686d3470e929998be01b3c"
+    },
+    {
+      "path": "frontend/src/components/common/HomepageInfoMessage/HomepageInfoMessage.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "a85a636c91ab25f8aac2c5da833101eee8017111f3b51f34c7c52520bbbbbfb1"
+    },
+    {
+      "path": "frontend/src/components/common/LanguageSwitcher/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "a38af882ba2ff417051091b6ea48a4e22cac59de127e588a4760fa1244c2fcac"
+    },
+    {
+      "path": "frontend/src/components/common/ProgressStepper/ProgressStepper.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "e314fc5605887ef6a2adebae994082f5c4d0fc9fbcddbc6f0174b2f7391c2f00"
+    },
+    {
+      "path": "frontend/src/components/layouts/Checkout/Checkout.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "838785b134aada0635cd7c9572c97d3d8438e8628f78aa335740ef6bf51e1d02"
+    },
+    {
+      "path": "frontend/src/components/layouts/Checkout/CheckoutStepTitle/CheckoutStepTitle.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "7a285dea185baedac9803bdd17625ba6b06733eb6f252e4ff1e34ac2b64176b1"
+    },
+    {
+      "path": "frontend/src/components/layouts/Checkout/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "1d18d9b1979f0dc8715fb5f001d92ed349ab72461b0f2706da701e43b7066538"
+    },
+    {
+      "path": "frontend/src/components/layouts/EventHomepage/Lineup/Lineup.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "fb8d5ce1e8d8ca413aa73e33afa01d717f95a180e35ae8f65536eb193355e0fe"
+    },
+    {
+      "path": "frontend/src/components/layouts/HomepageFrame/_homepage.scss",
+      "category": "runtime integration",
+      "source_sha256": "c385d59348c64d66a4ad07816a66e5629412ebef5ffe1de61a7f12e040dac4c1"
+    },
+    {
+      "path": "frontend/src/components/layouts/HomepageFrame/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "d61290d6dcb1b51c3dac879fd65b9bcb93d2f951b21f1237631e62ad3126a69f"
+    },
+    {
+      "path": "frontend/src/components/routes/event/TicketDesigner/TicketDesignerPrint.tsx",
+      "category": "runtime integration",
+      "source_sha256": "03f50d4e2f93734a85c1156eb49b9a9698ada71ffe60582e0efce36bb8d7d75c"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/AttendeeProductAndInformation/AttendeeProductAndInformation.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "9cb9e2b41a93a767bfecb7ea594aac7e0be5cca6ec48f5a9755a8af0bd33b939"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/CollectInformation/CollectInformation.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "b89257266e94a134e3e626ef0a5b282614880cebf143f26f9888886279a4bbbc"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/OrderSummaryAndProducts/OrderSummaryAndProducts.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "5fd77320a99524638463d172d2c274e23abe5098bdf2f596a6e7e3aa0db67b1e"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/Payment/Payment.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "a97f16b7af8ffb295c95bdc1a635725b2ae3082c39aeff36f69ce6f1e084f725"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/PrintOrder/PrintOrder.module.scss",
+      "category": "runtime integration",
+      "source_sha256": "2e110c02a66c491f9a2600ec37466c7830cac979b9fe3b8582adc39d8dcfe450"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/PrintOrder/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "7957acd11df3e48e7de4f8894d7e5e445496d53246f4415800c6533d621dfe24"
+    },
+    {
+      "path": "frontend/src/components/routes/product-widget/PrintProduct/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "22cf061e005e2739863a4ac419c43981e9410da25c309e63a00fbe950af03328"
+    },
+    {
+      "path": "frontend/src/components/routes/settings/Profile/index.tsx",
+      "category": "runtime integration",
+      "source_sha256": "e5d7abfab5bcd1697cade697e9a572f68ae55045d55ce083e54a3a03ec0ded3a"
+    },
+    {
+      "path": "frontend/src/components/widget/useWidgetRuntime.ts",
+      "category": "runtime integration",
+      "source_sha256": "8ea3082aba47f5dcd00295f3d737d837000a35c199f299b37d0f81b5f99c8a27"
+    },
+    {
+      "path": "frontend/src/constants/homepageFonts.ts",
+      "category": "runtime integration",
+      "source_sha256": "86bf491ded98271026d9edc21af6e21129b45aedd1fd554651d7ca5faa46ab80"
+    },
+    {
+      "path": "frontend/src/entry.client.tsx",
+      "category": "runtime integration",
+      "source_sha256": "29ef18f0901b9ad0d3174242785e69b916f8d824ec752a4e78973fb246b2cfde"
+    },
+    {
+      "path": "frontend/src/entry.server.tsx",
+      "category": "runtime integration",
+      "source_sha256": "2719644963c990afd825cc923ec98b118c0c352231b79286eb5995f842256f70"
+    },
+    {
+      "path": "frontend/src/locales.ts",
+      "category": "locale registry",
+      "source_sha256": "1b72c63baf295625f78dd15dbbf9e687a3df395d52e256e0e9f70e14883b423f"
+    },
+    {
+      "path": "frontend/src/locales/my.js",
+      "category": "catalog",
+      "source_sha256": "8b65ed66bccd073dd8e0af8aa994d1b9d483552c5aa81ec7e12430b81b0e29e4"
+    },
+    {
+      "path": "frontend/src/locales/my.po",
+      "category": "catalog",
+      "source_sha256": "5ce9c87bcd22d8b4471f30c30c9c5f26764a9c85c9e6bf44cbe5a498ccee9887"
+    },
+    {
+      "path": "frontend/src/queries/useGetMe.ts",
+      "category": "runtime integration",
+      "source_sha256": "0cc4cf764d0a864ab1c2a282858d964159a37cddd8144124ead2b60d82459356"
+    },
+    {
+      "path": "frontend/src/styles/global.scss",
+      "category": "runtime integration",
+      "source_sha256": "9c9242470cc992401df3f4aa4699cf64c23a22bc00d1806466861e66c0d9054c"
+    },
+    {
+      "path": "frontend/src/utilites/dateLocales.ts",
+      "category": "runtime integration",
+      "source_sha256": "02402be3cbb2edbea753a339cf1349bc3ba24ec641d345d167036bca35cff970"
+    },
+    {
+      "path": "frontend/src/utilites/embedLocale.ts",
+      "category": "runtime integration",
+      "source_sha256": "702d774ded81a595221e2d82ecf6bf7a4778354659a205ee4f0a4f59f0ae59b8"
+    }
+  ]
+}
