@@ -55,6 +55,9 @@ def export(repo, revision, output):
         if path in ('manifest.json', 'SHA256SUMS'):
             continue
         files[path] = source_file(repo, sha, name)
+    for name in git(repo, 'ls-tree', '-r', '--name-only', sha, '--',
+                    'examples/customization/my-brand').decode().splitlines():
+        files[name] = source_file(repo, sha, name)
     for name, dest in LICENCES.items():
         files['LICENSES/' + dest] = source_file(repo, sha, name)
     inventory = []
