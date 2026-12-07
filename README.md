@@ -4,6 +4,8 @@
 
 # Hi.Events
 
+[မြန်မာဘာသာ — Burmese Edition](README.my.md) · [Documentation index](DOCUMENTATION_INDEX.md)
+
 ### Open-source event ticketing and management platform
 
 Sell tickets online for conferences, nightlife events, concerts, club nights, workshops, and festivals.<br>

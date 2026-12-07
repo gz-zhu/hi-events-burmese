@@ -1,0 +1,11 @@
+# 05 · ငွေပေးချေမှု၊ အီးမေးလ်နှင့် ကုန်ကျစရိတ်
+
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+
+**အခမဲ့လက်မှတ်** ရွေးပြီး mail နှင့် check-in အစမ်းကို အရင်လုပ်ပါ။ **Offline Payment** ရှိလျှင် event ၏ payment setting မှ ခွင့်ပြုပြီး buyer ထံ ပေးချေရမည့်ညွှန်ကြားချက်၊ စောင့်ဆိုင်းအခြေအနေနှင့် မှတ်တမ်း ပြသပါ။ ငွေဝင်မှု တကယ်စစ်ပြီးမှ Confirm payment လုပ်ပါ။ မဝင်သေးသော order ကို paid မမှတ်ပါနှင့်။
+
+Stripe test အတွက် သီးခြား staging site, test account နှင့် test keys သုံးပါ။ Publishable key ကို browser config `VITE_STRIPE_PUBLISHABLE_KEY` ထဲ၊ secret key နှင့် webhook secret ကို server secret store ထဲသာ ထည့်ပါ။ Self-hosted စနစ်၏ `STRIPE_PUBLIC_KEY`၊ `STRIPE_SECRET_KEY`၊ `STRIPE_WEBHOOK_SECRET` နှင့် re-create လုပ်ရမည့် service ကို pinned source အတိုင်း စစ်ပါ။ စမ်းသပ် webhook endpoint သည် all-in-one တွင် `/api/public/webhooks/stripe` ဖြစ်သည်။ Stripe dashboard မှ test endpoint ကို ရွေး၍ TLS၊ signature၊ completed/failed payments နှင့် authorized test refund ကို တိုင်ပင်စစ်ပါ။ လက်ရှိစာရွက်စာတမ်းအတွက် အမှန်တကယ် ငွေကောက်ခံခြင်းနှင့် live refund မလုပ်ထားပါ။ Business onboarding၊ supported country၊ currency နှင့် Stripe fees ကို ကိုယ့် Stripe အကောင့်တွင် စစ်ပါ။ [Stripe testing](https://docs.stripe.com/testing) · [Stripe webhooks](https://docs.stripe.com/webhooks)
+
+Mailpit အတွက် app သည် SMTP host `mailpit`၊ အတွင်း port 1025 သုံးသည်။ Browser မှ http://localhost:18123 ဖွင့်ပါ။ Synthetic order တစ်ခုအတွက် subject၊ Unicode စာသား၊ sender၊ ticket link နှင့် QR ကို စစ်ပါ။ Mailpit သည် local capture ဖြစ်သည်။ အပြင်လက်ခံသူထံ ပို့ရန် SMTP provider မှ `MAIL_HOST`၊ `MAIL_PORT`၊ authentication၊ encryption နှင့် sender ကို သတ်မှတ်ပါ။ Verified sending domain၊ SPF၊ DKIM၊ DMARC၊ bounce၊ queue နှင့် spam placement ကို staging မှ ပထမ စမ်းပါ။
+
+Budget တွင် domain၊ VPS/managed DB၊ storage၊ backup retention၊ mail provider၊ ငွေပေးချေမှု fee၊ Docker Desktop နှင့် Enterprise license (လိုအပ်လျှင်) ထည့်တွက်ပါ။ ကုန်ကျစရိတ်သည် provider၊ usage နှင့် နိုင်ငံအလိုက် ကွာသည်။ [Docker Desktop subscription](https://docs.docker.com/subscription-billing/desktop-license/) · [Hi.Events licensing](https://hi.events/licensing)
