@@ -11,12 +11,22 @@ root = Path(sys.argv[1]).resolve()
 frontend = root / "frontend"
 index = frontend / "index.html"
 app = frontend / "src" / "App.tsx"
+nginx = root / "docker" / "all-in-one" / "nginx" / "nginx.conf"
 assets = Path(__file__).resolve().parent / "public"
 mount = frontend / "public" / "custom-brand"
 assets_needed = ("favicon.png", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
 icon_versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:12] for name in assets_needed}
 document = index.read_text(encoding="utf-8")
 original_app = app.read_text(encoding="utf-8")
+nginx_config = nginx.read_text(encoding="utf-8")
+root_icon = re.compile(r"(^[ \t]*)location = /favicon\.ico \{ access_log off; log_not_found off; \}", re.M)
+nginx_config, changed = root_icon.subn(
+    r"\1location = /favicon.ico { alias /app/frontend/dist/client/favicon.ico; access_log off; log_not_found off; }",
+    nginx_config,
+    count=1,
+)
+if changed != 1:
+    sys.exit("The original Nginx root favicon location was not found.")
 icon_line = re.compile(r'<link rel="icon"\s+type="image/svg\+xml"\s+href=\{getConfig\("VITE_APP_FAVICON", "/favicon\.svg"\)\}\s*/>')
 if not icon_line.search(original_app) or '<!-- Favicon -->' not in document or '<!-- Theme colors -->' not in document:
     sys.exit("Use a clean Hi.Events v2.2.0 or Burmese v2.2.0 checkout; the original icon markup was not found.")
@@ -67,4 +77,5 @@ shutil.copyfile(assets / "favicon.ico", frontend / "public" / "favicon.ico")
 manifest_path.write_text(manifest_content, encoding="utf-8", newline="\n")
 index.write_text(document, encoding="utf-8", newline="\n")
 app.write_text(application, encoding="utf-8", newline="\n")
+nginx.write_text(nginx_config, encoding="utf-8", newline="\n")
 print(f"Browser icons installed in {mount}. Build a new custom image with both SSR targets.")
