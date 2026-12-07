@@ -1,5 +1,7 @@
 services:
   all-in-one:
+    image: ${EXAMPLE_EVENTS_IMAGE:-example-events:burmese-v2.2.0-icons}
+    pull_policy: never
     environment:
       APP_NAME: Example Events
       VITE_APP_NAME: Example Events
@@ -7,8 +9,6 @@ services:
       VITE_APP_SECONDARY_COLOR: "#849FAD"
       VITE_APP_LOGO_LIGHT: /custom-brand/wordmark.svg
       VITE_APP_LOGO_DARK: /custom-brand/wordmark.svg
-      VITE_APP_FAVICON: /custom-brand/wordmark.svg
+      VITE_APP_FAVICON: /custom-brand/favicon.png
       APP_EMAIL_LOGO_URL: ${APP_FRONTEND_URL}/custom-brand/wordmark.svg
       APP_EMAIL_LOGO_LINK_URL: ${APP_FRONTEND_URL}
-    volumes:
-      - ./../../examples/customization/my-brand/public:/app/frontend/dist/client/custom-brand:ro
