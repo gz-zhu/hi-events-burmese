@@ -8,7 +8,7 @@ LABEL org.opencontainers.image.revision="${SOURCE_REVISION}" \
 WORKDIR /app/frontend
 COPY frontend/ ./
 RUN --mount=type=bind,target=/build-inputs \
-    --mount=type=cache,id=hievents-portable-yarn,target=/var/cache/hievents-yarn \
+    --mount=type=cache,id=hievents-portable-yarn,target=/var/cache/hievents-yarn,sharing=locked \
     rm -rf node_modules dist \
     && set -- --frozen-lockfile --non-interactive --cache-folder /var/cache/hievents-yarn \
     && if [ -d /build-inputs/.build-cache/yarn ]; then \
@@ -24,12 +24,12 @@ RUN --mount=type=bind,target=/build-inputs \
 WORKDIR /app/backend
 COPY backend/ ./
 RUN --mount=type=bind,target=/build-inputs \
-    --mount=type=cache,id=hievents-portable-composer,target=/var/cache/hievents-composer \
+    --mount=type=cache,id=hievents-portable-composer,target=/var/cache/hievents-composer,sharing=locked \
     rm -rf vendor \
     && if [ -d /build-inputs/.build-cache/composer/files ]; then \
          cp -an /build-inputs/.build-cache/composer/files /var/cache/hievents-composer/; \
        fi \
-    && COMPOSER_CACHE_DIR=/var/cache/hievents-composer composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
+    && COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_CACHE_DIR=/var/cache/hievents-composer composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
     && composer check-platform-reqs --no-dev \
     && install -d -m 775 -o www-data -g www-data /app/backend/storage/app/htmlpurifier
 

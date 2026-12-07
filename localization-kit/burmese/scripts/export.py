@@ -10,7 +10,7 @@ import zipfile
 BASE = '6ec8a7915d9e4eb00c12475849ec2e481760226a'
 KIT = 'localization-kit/burmese'
 LOCKS = {'backend/composer.lock', 'frontend/package.json', 'frontend/yarn.lock'}
-BUILD_PATHS = {'Dockerfile.burmese', 'docker/all-in-one/compose.burmese-local.yml'}
+BUILD_PATHS = {'Dockerfile.burmese', 'docker/all-in-one/compose.burmese-local.yml', 'docker/all-in-one/nginx/nginx.conf'}
 RESOURCE_PREFIXES = ('backend/lang/my', 'frontend/public/fonts/NotoSansMyanmar-', 'backend/resources/fonts/NotoSansMyanmar-')
 RESOURCE_FILES = {'frontend/src/locales/my.po', 'frontend/src/locales/my.js'}
 LICENCES = {'LICENCE': 'Hi.Events-LICENCE', 'frontend/public/fonts/NotoSansMyanmar-OFL.txt': 'NotoSansMyanmar-OFL.txt'}
