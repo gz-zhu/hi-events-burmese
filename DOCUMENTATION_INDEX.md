@@ -15,3 +15,5 @@
 The [portable kit](localization-kit/burmese/README.md), [source baselines](docs/burmese-localization/UPSTREAM_COMPATIBILITY.md), [test evidence](docs/burmese-localization/TEST_REPORT.md) and [known limitations](localization-kit/burmese/KNOWN_ISSUES.md) retain their original roles. A [launching example](docs/examples/local/compose.yml) is available for an independent loopback-only installation.
 
 [Architecture diagrams](DOCUMENTATION_ARCHITECTURE.md) · [Windows launcher](docs/examples/windows/Burmese-8123.ps1) · [Acceptance](DOCUMENTATION_ACCEPTANCE.md)
+
+[Source build](docs/examples/local/SOURCE_BUILD.md) · [Backup/restore commands](docs/examples/local/RESTORE.md)

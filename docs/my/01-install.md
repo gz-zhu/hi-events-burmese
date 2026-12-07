@@ -39,3 +39,5 @@ docker compose -p burmese-demo ps
 ~~~
 
 `/path/to/` သည် ကိုယ့် archive လမ်းကြောင်းဖြင့် အစားထိုးရမည့် နမူနာဖြစ်သည်။ 8123 ရှိပြီးသားစက်တွင် စမ်းသပ်လိုပါက ဥပမာ 8153 နှင့် 18153 ကဲ့သို့ လွတ်နေသော port များကို ရွေးပါ။ Compose ဖိုင်က URL များကို ရွေးထားသည့် port အတိုင်း သတ်မှတ်သည်။ App နှင့် Mailpit ကို ဖွင့်ပြီး စမ်းသပ်အကောင့်၊ Organizer နှင့် ပွဲတစ်ခု လုပ်ပါ။ တရားဝင် upstream ထဲ မြန်မာဘာသာ ထည့်လိုပါက [Kit dry-run၊ install၊ verify](../../localization-kit/burmese/INSTALL.md) ကို လိုက်နာပါ။ ပထမဆုံး တပ်ဆင်မှု၊ နေ့စဉ်ဖွင့်မှုနှင့် update ကို [ထိန်းသိမ်းမှု](06-maintenance.md) တွင် ခွဲထားသည်။
+
+[Source မှ သီးခြား build လုပ်ရန်](../examples/local/SOURCE_BUILD.md)
