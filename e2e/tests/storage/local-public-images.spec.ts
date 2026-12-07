@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {expect, test} from '../../fixtures';
 import {createLiveEventWithProduct} from '../../api/factory';
+import {CheckoutPage} from '../../pages/checkout.page';
 import {API_BASE_URL, BASE_URL} from '../../utils/env';
 
 test('a local disk serves uploaded images and updates the public event after replacement and deletion', async ({freshAccount, playwright, request, page}) => {
@@ -43,6 +44,11 @@ test('a local disk serves uploaded images and updates the public event after rep
     expect(await publicEvent()).not.toContain(original.url);
     await page.goto(`/event/${event.eventId}/${event.slug}`);
     await expect(page.getByText(event.title, {exact: true}).first()).toBeVisible();
+    const checkout = new CheckoutPage(page);
+    await checkout.setFirstProductQuantity(1);
+    await checkout.continueToCheckout();
+    await expect(page.getByLabel(/^First Name/).first()).toBeVisible();
+    await expect(page.getByText(event.productTitle, {exact: true}).first()).toBeVisible();
 
     expect((await authorized.delete(`images/${replacement.id}`)).status()).toBe(204);
     expect(await publicEvent()).not.toContain(replacement.url);

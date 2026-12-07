@@ -11,3 +11,5 @@
 English. Follow installation method A for the full Burmese Edition. Select Myanmar in the language picker or save it in the profile. Create an event and ticket, open the public page, place a test order, and confirm email and check-in. Back up the database, app storage and environment together before updating.
 
 [မြန်မာဘာသာ အမြန်လမ်းညွှန်](QUICK_START_MY.md) · [圖片儲存](IMAGE_STORAGE.md) · [已知限制](../../localization-kit/burmese/KNOWN_ISSUES.md)
+
+[備份、復原與遷移](BACKUP_RESTORE.md) · [更新](../../localization-kit/burmese/UPDATE.md) · [回滾](../../localization-kit/burmese/ROLLBACK.md)

@@ -12,3 +12,11 @@ A portable kit for the exact Hi.Events v2.2.0 commit listed above. The patch inc
 - [已知限制 / Known issues](KNOWN_ISSUES.md)
 
 以已核對的私人 Git 來源分享此套件。保留 `LICENSES/` 和上游的可見 Hi.Events 署名。若分發修改後的版本或提供網路服務，請依原授權提供適用原始碼。
+
+## 從 Git 來源匯出 / Export from a source checkout
+
+Export from a reviewed commit in the private development branch. Installation consumes the generated directory or the extracted ZIP. The repository stores the exporter and reviewed patch source. The export adds the checksum list, binary resources and licence copies.
+
+~~~bash
+bash localization-kit/burmese/scripts/export-burmese-kit.sh --repo "$PWD" --revision HEAD --output "$PWD/../burmese-kit-exports"
+~~~

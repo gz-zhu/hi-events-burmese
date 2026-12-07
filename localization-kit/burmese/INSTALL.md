@@ -60,3 +60,16 @@ docker compose --env-file .env -p current-project -f docker-compose.yml -f compo
 ## English summary
 
 A uses a fresh checkout of the private Burmese repository. B uses the verified patch against the exact upstream commit, with Bash or PowerShell. C rebuilds an app image and replaces only the app service in the existing Compose project after a verified backup. Preserve all original volume names and instance secrets. On another machine, install the same toolchain, import or rebuild the named image and restore the encrypted database, storage and configuration into an isolated project before pointing the site's URL at it. See [manual installation](MANUAL_INSTALL.md), [compatibility](COMPATIBILITY.md) and [rollback](ROLLBACK.md).
+
+### Minimal image override for method C
+
+Place this file beside the existing configuration and use the exact tag from the release inventory. The example value is the validated preview tag.
+
+~~~yaml
+services:
+  all-in-one:
+    image: syuatelier/hi-events:burmese-v2.2.0-portable-preview
+    pull_policy: never
+~~~
+
+Use the original project, database and volumes. Confirm the Docker image ID before the switch. PNG bytes can already be correct in an upstream container returning text/plain. The portable image adds the public Storage MIME mapping, while the CDN value still needs the correct /storage URL for a local disk.
