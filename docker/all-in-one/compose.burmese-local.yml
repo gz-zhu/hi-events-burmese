@@ -1,0 +1,12 @@
+services:
+  all-in-one:
+    build:
+      dockerfile: Dockerfile.burmese
+    image: hi-events-burmese:local
+    ports: !override
+      - "127.0.0.1:8123:80"
+    volumes:
+      - appstorage:/app/backend/storage/app
+
+volumes:
+  appstorage:
