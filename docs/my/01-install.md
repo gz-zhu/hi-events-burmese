@@ -1,6 +1,6 @@
 # 01 · အစမှ စတင်တပ်ဆင်ခြင်း
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 အရင်ဆုံး `C:` တွင် လွတ်နေသည့် နေရာနှင့် CPU virtualization ကို Task Manager → Performance → CPU တွင် စစ်ပါ။ **Settings → System → About** တွင် Windows version၊ စက်အမျိုးအစားနှင့် RAM ကို ကြည့်ပါ။ Windows PowerShell တွင် အောက်ပါ စစ်ဆေးချက်ကို သုံးပါ။
 

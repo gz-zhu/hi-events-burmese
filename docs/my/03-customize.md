@@ -1,6 +1,6 @@
 # 03 · ကိုယ်ပိုင်အမှတ်တံဆိပ်နှင့် ဝက်ဘ်ဆိုက် ချိတ်ဆက်ခြင်း
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 **Level 1** — Organizer profile၊ Homepage Designer နှင့် Ticket Designer မှ logo၊ banner၊ အရောင်နှင့် social links ကို ပြောင်းနိုင်သည်။ မထုတ်ပြန်ရသေးသော ပွဲတွင် ပြင်ပြီး desktop၊ mobile နှင့် အီးမေးလ် preview ကို စစ်ပါ။
 
@@ -22,3 +22,5 @@ curl -fsS -H 'Accept: application/json' -H "Authorization: Bearer $HIEVENTS_API_
 ပထမ command သည် public ဖြစ်သည်။ ဒုတိယ command ကို သီးခြား စမ်းသပ်ခွင့်ပြုချက်ရှိသော key ကို environment ထဲ ထည့်ထားမှ သုံးပါ။ 401/403 တွင် key နှင့် permission ကို စစ်ပါ။ 429 တွင် `Retry-After` ကို လိုက်နာပါ။ အသုံးမပြုတော့သည့် key ကို revoke လုပ်ပါ။ [Hi.Events API](https://hi.events/docs/getting-started/api)
 
 - **Webhook/ERP** — Organizer သို့မဟုတ် event settings မှ သက်ဆိုင်ရာ event type များကို ချိတ်ပါ။ HTTPS receiver က raw body ၏ signature ကို လက်ခံရရှိသော secret ဖြင့် တိုက်စစ်ရမည်။ Duplicate များအတွက် idempotency သတ်မှတ်ပါ။ လက်ခံစာမျက်နှာတွင် PII ကို log မလုပ်ပါနှင့်။ Webhook spec ကို ကိုယ့် version ၏ API Reference မှ ကူးယူပါ။ ပထမဆုံး synthetic order တစ်ခုဖြင့် စမ်းပါ။
+
+[Local widget နမူနာ](../examples/local/widget.html) ကို သီးခြား စမ်းသပ် host ပေါ်တွင်အသုံးပြုပါ။ သတ်မှတ်ထားသည့် public origin နှင့် synthetic ပွဲ ID ကို ကိုက်ညီအောင် ပြောင်းပါ။

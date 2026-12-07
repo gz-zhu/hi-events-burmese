@@ -1,6 +1,6 @@
 # 04 · Localhost၊ LAN၊ Domain နှင့် HTTPS
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 | နည်းလမ်း | သုံးရမည့်အချိန် | အရေးကြီးသော ကန့်သတ်ချက် |
 |---|---|---|

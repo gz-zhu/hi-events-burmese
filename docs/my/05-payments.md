@@ -1,6 +1,6 @@
 # 05 · ငွေပေးချေမှု၊ အီးမေးလ်နှင့် ကုန်ကျစရိတ်
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 **အခမဲ့လက်မှတ်** ရွေးပြီး mail နှင့် check-in အစမ်းကို အရင်လုပ်ပါ။ **Offline Payment** ရှိလျှင် event ၏ payment setting မှ ခွင့်ပြုပြီး buyer ထံ ပေးချေရမည့်ညွှန်ကြားချက်၊ စောင့်ဆိုင်းအခြေအနေနှင့် မှတ်တမ်း ပြသပါ။ ငွေဝင်မှု တကယ်စစ်ပြီးမှ Confirm payment လုပ်ပါ။ မဝင်သေးသော order ကို paid မမှတ်ပါနှင့်။
 

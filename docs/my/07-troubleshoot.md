@@ -1,6 +1,6 @@
 # 07 · ပြဿနာရှာဖွေခြင်း၊ လုံခြုံရေးနှင့် Developer အခြေခံ
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 | လက္ခဏာ | စစ်ဆေးရန်နှင့် ဖြေရှင်းရန် |
 |---|---|

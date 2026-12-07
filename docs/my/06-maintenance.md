@@ -1,6 +1,6 @@
 # 06 · ဖွင့်ခြင်း၊ ရပ်ခြင်း၊ Update နှင့် Restore
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](../../DOCUMENTATION_MATRIX.md)
 
 နေ့စဉ်အသုံးပြုရန် **မူလ Compose directory နှင့် project name ကို ခိုင်မာစွာ မှတ်ထားပါ**။ Docker Desktop Server အသင့်ဖြစ်မှ `docker compose -p burmese-demo start` ကို သုံးပါ။ `docker compose -p burmese-demo ps` နှင့် login HTTP ကို စစ်ပါ။ `docker compose -p burmese-demo stop` သည် container နှင့် volume များကို သိမ်းထားသည်။ Windows ရှိ မူလ Burmese site တွင် 8123 launcher အသုံးပြုနိုင်သည်။ `-Action Status`၊ `-Action Start`၊ `-Action Stop` တို့ကို သီးခြားရွေးပါ။
 

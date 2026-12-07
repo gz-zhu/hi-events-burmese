@@ -1,6 +1,6 @@
 # Hi.Events Burmese Edition — မြန်မာဘာသာ လမ်းညွှန်
 
-> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.0 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](DOCUMENTATION_MATRIX.md)
+> Hi.Events Burmese Edition · upstream v2.2.0 · DOC V1.2 · Windows/WSL 2 · `fc199d92` · 2026-12-08 · [မူကွဲ၊ စမ်းသပ်စနစ်နှင့် ဆက်စပ်လမ်းညွှန်များ](DOCUMENTATION_MATRIX.md)
 
 [English · upstream](README.md) | **မြန်မာဘာသာ** | [အကြောင်းအရာများ](DOCUMENTATION_INDEX.md)
 

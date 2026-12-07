@@ -13,3 +13,5 @@
 | 07 | [ပြဿနာရှာခြင်း၊ လုံခြုံရေး၊ လိုင်စင်နှင့် development](docs/my/07-troubleshoot.md) |
 
 The [portable kit](localization-kit/burmese/README.md), [source baselines](docs/burmese-localization/UPSTREAM_COMPATIBILITY.md), [test evidence](docs/burmese-localization/TEST_REPORT.md) and [known limitations](localization-kit/burmese/KNOWN_ISSUES.md) retain their original roles. A [launching example](docs/examples/local/compose.yml) is available for an independent loopback-only installation.
+
+[Architecture diagrams](DOCUMENTATION_ARCHITECTURE.md) · [Windows launcher](docs/examples/windows/Burmese-8123.ps1) · [Acceptance](DOCUMENTATION_ACCEPTANCE.md)
