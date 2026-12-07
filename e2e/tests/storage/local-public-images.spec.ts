@@ -37,7 +37,7 @@ test('a local disk serves uploaded images and updates the public event after rep
     const publicEvent = async () => {
       const result = await request.get(new URL(`public/events/${event.eventId}`, API_BASE_URL).href);
       expect(result.ok()).toBeTruthy();
-      return JSON.stringify((await result.json()).data.images);
+      return JSON.stringify((await result.json()).data.images ?? []);
     };
     expect(await publicEvent()).toContain(replacement.url);
     expect(await publicEvent()).not.toContain(original.url);

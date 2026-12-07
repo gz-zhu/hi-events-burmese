@@ -1,14 +1,21 @@
 FROM daveearley/hi.events-all-in-one:v2.2.0
 
 ARG SOURCE_REVISION
+ARG IMAGE_TITLE="Hi.Events Burmese Edition"
 LABEL org.opencontainers.image.revision="${SOURCE_REVISION}" \
-      org.opencontainers.image.title="Hi.Events Burmese Edition"
+      org.opencontainers.image.title="${IMAGE_TITLE}"
 
 WORKDIR /app/frontend
 COPY frontend/ ./
-RUN --mount=type=cache,target=/var/cache/hievents-yarn \
+RUN --mount=type=bind,target=/build-inputs \
+    --mount=type=cache,id=hievents-portable-yarn,target=/var/cache/hievents-yarn \
     rm -rf node_modules dist \
-    && yarn install --frozen-lockfile --non-interactive --cache-folder /var/cache/hievents-yarn \
+    && set -- --frozen-lockfile --non-interactive --cache-folder /var/cache/hievents-yarn \
+    && if [ -d /build-inputs/.build-cache/yarn ]; then \
+         echo 'yarn-offline-mirror "/build-inputs/.build-cache/yarn"' > /tmp/hievents.yarnrc; \
+         set -- "$@" --offline --use-yarnrc /tmp/hievents.yarnrc; \
+       fi \
+    && yarn install "$@" \
     && yarn messages:compile \
     && yarn tsc --noEmit \
     && NODE_OPTIONS=--max-old-space-size=6144 yarn build:ssr:client \
@@ -16,8 +23,12 @@ RUN --mount=type=cache,target=/var/cache/hievents-yarn \
 
 WORKDIR /app/backend
 COPY backend/ ./
-RUN --mount=type=cache,target=/var/cache/hievents-composer \
+RUN --mount=type=bind,target=/build-inputs \
+    --mount=type=cache,id=hievents-portable-composer,target=/var/cache/hievents-composer \
     rm -rf vendor \
+    && if [ -d /build-inputs/.build-cache/composer/files ]; then \
+         cp -an /build-inputs/.build-cache/composer/files /var/cache/hievents-composer/; \
+       fi \
     && COMPOSER_CACHE_DIR=/var/cache/hievents-composer composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
     && composer check-platform-reqs --no-dev \
     && install -d -m 775 -o www-data -g www-data /app/backend/storage/app/htmlpurifier
