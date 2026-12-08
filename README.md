@@ -35,6 +35,14 @@ docker compose -p burmese-demo ps
 
 示範限定本機回送介面。應用程式使用 [8123](http://localhost:8123)，Mailpit 測試收件匣使用 [18123](http://localhost:18123)。已有同名專案或連接埠時，請選擇各自的專案、連接埠及新環境。Docker 事故期間現有站點維持停止。安裝指令適用於已具備可用 Docker Engine 的環境。 [Windows 啟動器](docs/examples/windows/Burmese-8123.ps1)
 
+當範例完成首次 `docker compose up` 後，可在 Windows PowerShell 管理該站。如果原始碼位於 WSL，先核對並將啟動器複製至 Windows 的本機工作目錄，再將下列 `-ComposeFile` 改成 WSL 中 Compose 檔案的實際絕對路徑。
+
+~~~powershell
+.\Burmese-8123.ps1 -Action Status -Project burmese-demo -ComposeFile "/home/your-user/hi-events-burmese/docs/examples/local/compose.yml" -WslDistro Ubuntu-24.04 -Port 8123 -MailpitPort 18123
+~~~
+
+請依需求改為 `Start`、`Stop` 或 `Restart`。若是由原始碼建置，請一併傳入實際建出的 `-ExpectedImage`。既有 8123 歷史專案可沿用無參數的 `Status`。
+
 ## 操作與維護
 
 - [緬甸語操作手冊與文件索引](DOCUMENTATION_INDEX.md)

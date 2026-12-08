@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {expect, test} from '../../fixtures';
 import {createLiveEventWithFreeTicket} from '../../api/factory';
 
@@ -8,7 +10,35 @@ test('the neutral brand uses the Burmese localization on its own instance', asyn
   const response = await page.goto('/auth/login');
   expect(await response?.text()).toContain('<html lang="en">');
   await expect(page).toHaveTitle(/Example Events/);
-  await expect(page.locator('link[rel="icon"][href="/custom-brand/wordmark.svg"]')).toHaveCount(1);
+  const favicon = '/custom-brand/favicon.png';
+  const configured = await page.evaluate(() => (
+    window as Window & {hievents?: Record<string, string>}
+  ).hievents?.VITE_APP_FAVICON);
+  expect(configured).toBe(favicon);
+
+  const icon = page.locator(`link[rel="icon"][href*="${favicon}"]`);
+  await expect(icon).toHaveCount(1);
+  const href = await icon.getAttribute('href');
+  expect(href).toBeTruthy();
+  const iconUrl = new URL(href!, page.url());
+  expect(iconUrl.origin).toBe(new URL(page.url()).origin);
+  expect(iconUrl.pathname).toBe(favicon);
+  const asset = readFileSync(new URL('../../../examples/customization/my-brand/public/favicon.png', import.meta.url));
+  const digest = createHash('sha256').update(asset).digest('hex');
+  if (iconUrl.searchParams.has('v')) {
+    expect(iconUrl.searchParams.getAll('v')).toEqual([digest.slice(0, 12)]);
+  }
+  const png = await page.request.get(iconUrl.href);
+  expect(png.ok()).toBe(true);
+  expect(png.headers()['content-type']).toMatch(/^image\/png(?:;|$)/i);
+  expect(createHash('sha256').update(await png.body()).digest('hex')).toBe(digest);
+  const iconWidth = await page.evaluate(async (url) => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image.naturalWidth;
+  }, iconUrl.href);
+  expect(iconWidth).toBeGreaterThan(0);
   await expect(page.locator('img[src="/custom-brand/wordmark.svg"]').first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => {
     const theme = (window as Window & {__THEME_COLORS__?: {primary: string[]}}).__THEME_COLORS__;
