@@ -143,6 +143,19 @@ Copy `.env.example` to `.env` to override defaults. All are optional.
 | `E2E_DB_USER`       | _(per stack)_            | Postgres user for `utils/db.ts`                       |
 | `E2E_DB_NAME`       | _(per stack)_            | Postgres database for `utils/db.ts`                   |
 
+### Local public storage
+
+Run the local image lifecycle spec against the self-hosted local-disk profile
+with `FILESYSTEM_PUBLIC_DISK=public` and a same-origin `/storage` CDN URL.
+
+```bash
+E2E_PUBLIC_STORAGE_DRIVER=public E2E_BASE_URL=http://localhost:8123 \
+  npx playwright test tests/storage/local-public-images.spec.ts
+```
+
+With S3 or MinIO, leave `E2E_PUBLIC_STORAGE_DRIVER` unset or set it to
+`s3-public`. The local-disk spec skips while the rest of the suite runs.
+
 ### Direct database helpers
 
 A few states can't be reached through the API in test time (e.g. a checkout reservation

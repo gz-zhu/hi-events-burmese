@@ -4,6 +4,8 @@ import {createLiveEventWithProduct} from '../../api/factory';
 import {CheckoutPage} from '../../pages/checkout.page';
 import {API_BASE_URL, BASE_URL} from '../../utils/env';
 
+test.skip(process.env.E2E_PUBLIC_STORAGE_DRIVER !== 'public', 'Requires FILESYSTEM_PUBLIC_DISK=public');
+
 test('a local disk serves uploaded images and updates the public event after replacement and deletion', async ({freshAccount, playwright, request, page}) => {
   const {api, organizerId, token} = freshAccount;
   const event = await createLiveEventWithProduct(api, {organizerId});

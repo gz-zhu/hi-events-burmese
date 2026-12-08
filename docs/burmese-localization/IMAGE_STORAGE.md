@@ -14,4 +14,4 @@ English. For a local disk, append /storage to the frontend origin and persist La
 
 Professional 的 Bug A 是公開 CDN URL 缺少 /storage，回應為 404。官方 Burmese 基線的 Bug B 是 PNG 位元正確、回應 200，但 Content-Type 為 text/plain。便攜 Dockerfile 使用公開 /storage/ alias 並引入 mime.types。公開範例配置展示正確 URL、磁碟及持久化卷。檢查圖片來源時同時核對這兩個層級。
 
-在隔離站點執行 e2e/tests/storage/local-public-images.spec.ts。先上傳主辦方封面及 Logo，再建立及替換活動封面，驗證公開頁與結帳。刪除後以公開 API 確認圖片關聯消失。重啟和重建前後比較圖片位元，另從公開 URL 確認私有測試檔案仍無法取得。
+在使用本機 `FILESYSTEM_PUBLIC_DISK=public` 與同來源 `/storage` 的隔離站點設定 `E2E_PUBLIC_STORAGE_DRIVER=public`，再執行 `e2e/tests/storage/local-public-images.spec.ts`。S3 或 MinIO 環境會略過這項本機驗證。先上傳主辦方封面及 Logo，再建立及替換活動封面，驗證公開頁與結帳。刪除後以公開 API 確認圖片關聯消失。重啟和重建前後比較圖片位元，另從公開 URL 確認私有測試檔案仍無法取得。
