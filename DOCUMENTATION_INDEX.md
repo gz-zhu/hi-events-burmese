@@ -1,6 +1,6 @@
-# Hi.Events Burmese Edition documentation
+# Hi.Events Burmese Edition 文件索引
 
-[English README](README.md) · [မြန်မာဘာသာ README](README.my.md) · [Documentation matrix](DOCUMENTATION_MATRIX.md) · [Glossary](TRANSLATION_GLOSSARY.md) · [Changelog](DOCUMENTATION_CHANGELOG.md)
+[繁體中文首頁](README.md) · [English](README.en.md) · [မြန်မာဘာသာ README](README.my.md) · [Documentation matrix](DOCUMENTATION_MATRIX.md) · [Glossary](TRANSLATION_GLOSSARY.md) · [Changelog](DOCUMENTATION_CHANGELOG.md)
 
 | Chapter | Guide |
 |---|---|
@@ -17,3 +17,5 @@ The [portable kit](localization-kit/burmese/README.md), [source baselines](docs/
 [Architecture diagrams](DOCUMENTATION_ARCHITECTURE.md) · [Windows launcher](docs/examples/windows/Burmese-8123.ps1) · [Acceptance](DOCUMENTATION_ACCEPTANCE.md)
 
 [Source build](docs/examples/local/SOURCE_BUILD.md) · [Backup/restore commands](docs/examples/local/RESTORE.md)
+
+[DOC-00～DOC-20 對應矩陣](DOC_COVERAGE.md)

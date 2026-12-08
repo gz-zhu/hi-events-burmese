@@ -1,31 +1,29 @@
 # Hi.Events Burmese Edition
 
-**English** · [မြန်မာဘာသာ](README.my.md) · [Beginner's guide](DOCUMENTATION_INDEX.md)
+**繁體中文** | [English](README.en.md) | [မြန်မာဘာသာ](README.my.md)
 
-A self-hosted edition of [Hi.Events v2.2.0](https://github.com/HiEventsDev/Hi.Events/tree/6ec8a7915d9e4eb00c12475849ec2e481760226a) with the upstream interface and Myanmar Unicode localization. It supports 22 interface locale catalogs, including Myanmar, Japanese, Simplified Chinese and Traditional Chinese. Event organizers can create events, sell tickets, manage orders and attendees, issue electronic tickets, and check them in using QR codes. This edition has its own source repository and should run in a separate Compose project with its own data and credentials. The [Professional Edition](https://github.com/gz-zhu/syuatelier-events-professional/tree/codex/professional-v21-delivery) is maintained separately.
+Hi.Events Burmese Edition 是獨立維護的私人自架票務版本，以 [Hi.Events v2.2.0](https://github.com/HiEventsDev/Hi.Events/tree/6ec8a7915d9e4eb00c12475849ec2e481760226a) 為基礎，沿用上游操作介面並加入緬甸語 Unicode 及 Noto Sans Myanmar 字型支援。可建立及發布活動、設定票種與商品、管理訂單與出席者、簽發電子票及使用 QR Code 驗票。另行維護的 [SYUATELIER EVENTS Professional Edition](https://github.com/gz-zhu/syuatelier-events-professional/tree/codex/professional-v21-delivery) 有自己的品牌、儲存庫與業務資料。
 
-![Burmese Edition sign-in from the Portable Preview](docs/my/images/login-my.png)
+![Portable Preview 本機驗收時的緬甸語登入畫面](docs/my/images/login-my.png)
 
-## Quick start on Windows and WSL 2
+Portable Preview 已有安裝、免費訂單、本機測試信件及 QR 驗票的歷史驗收紀錄。兩庫各有 **22 種可選介面語言**並已完成靜態盤點。全語言的真實瀏覽器、帳戶及雙站登入隔離驗收仍屬 QA-L10N。繁體中文是文件首頁的語言。應用程式首次訪問的語言協商以瀏覽器偏好為準，候選修復仍待驗收。 [驗收紀錄](DOCUMENTATION_ACCEPTANCE.md)
 
-For a local evaluation, use a 64-bit computer with virtualization, about 8 GB of RAM, and around 30 GB of free SSD space for a single installation. Two local installations or a source build need more memory and disk space. Open Ubuntu under WSL 2 and check that Git, Docker Desktop's Linux engine, and Docker Compose are available. [Full installation guide in Myanmar](docs/my/01-install.md)
+## 安裝與本機啟動
 
-Run these commands in the Ubuntu terminal using a GitHub account with access to this private repository.
+單站本機評估建議使用支援虛擬化的 64 位元電腦、約 8 GB RAM 和約 30 GB SSD 可用空間。雙站或原始碼建置需要更多空間。先設定 Windows、WSL 2、Ubuntu、Docker Desktop 的 Linux Engine 及 Git。 [緬甸語零基礎安裝](docs/my/01-install.md)
+
+使用獲授權的 GitHub 帳戶，在 WSL 的 Ubuntu 終端執行。
 
 ~~~bash
 git clone --branch codex/portable-burmese-kit https://github.com/gz-zhu/hi-events-burmese.git
 cd hi-events-burmese
 ~~~
 
-Choose an image source before creating the Compose project.
-
-| Method | Requirements |
+| 安裝方式 | 所需來源 |
 | --- | --- |
-| Build from source | Follow the [pinned source and lockfile recipe](docs/examples/local/SOURCE_BUILD.md). Use the image tag produced by that recipe in the next step. |
-| Load the Portable Preview archive | Obtain the archive and its SHA-256 from the repository owner, compare the downloaded checksum, and use `docker load -i /path/to/your-verified-archive.tar.gz`. The archive's local tag is `syuatelier/hi-events:burmese-v2.2.0-portable-preview`. |
-| Localize an existing upstream installation | Use the [Burmese Localization Kit](localization-kit/burmese/INSTALL.md) for its supported upstream source baseline and follow its dry-run and verification steps. |
-
-The local archive tag identifies an image that has been built or loaded. The private Git repository provides the source. Access to an archive is arranged separately.
+| 原始碼建置 | 結合固定提交與依賴鎖檔建置，啟動時使用實際建出的映像標籤。 [建置方法](docs/examples/local/SOURCE_BUILD.md) |
+| Portable Preview 離線封存 | 向維護者取得封存檔與 SHA-256，核對後執行 `docker load -i /path/to/verified-archive.tar.gz`。以下使用匯入後的本機標籤。 |
+| Localization Kit | 適用於符合指定上游基準的安裝。請執行 dry-run 並核對版本及驗證結果。 [移植套件](localization-kit/burmese/INSTALL.md) |
 
 ~~~bash
 cd docs/examples/local
@@ -35,21 +33,18 @@ docker compose -p burmese-demo up -d --no-build --wait --wait-timeout 300
 docker compose -p burmese-demo ps
 ~~~
 
-Open the application at [localhost:8123](http://localhost:8123) and the local test inbox at [localhost:18123](http://localhost:18123). The example binds to loopback. Choose different ports for a second installation and generate a fresh environment for it. Use the [Windows launcher](docs/examples/windows/Burmese-8123.ps1) after completing the documented setup.
+示範限定本機回送介面。應用程式使用 [8123](http://localhost:8123)，Mailpit 測試收件匣使用 [18123](http://localhost:18123)。已有同名專案或連接埠時，請選擇各自的專案、連接埠及新環境。Docker 事故期間現有站點維持停止。安裝指令適用於已具備可用 Docker Engine 的環境。 [Windows 啟動器](docs/examples/windows/Burmese-8123.ps1)
 
-## Learn ticketing and deployment
+## 操作與維護
 
-- [Create an organizer, publish an event and test a free order](docs/my/02-ticketing.md). The chapter continues through electronic tickets and QR check-in.
-- [Customize your event branding and connect a website](docs/my/03-customize.md) using an event link, widget, API or webhook.
-- [Set up LAN access, your domain and HTTPS](docs/my/04-network.md) and review [payment and email options](docs/my/05-payments.md).
-- [Start, stop, back up and restore your site](docs/my/06-maintenance.md). See also the [restore procedure](docs/examples/local/RESTORE.md) and [troubleshooting](docs/my/07-troubleshoot.md).
+- [緬甸語操作手冊與文件索引](DOCUMENTATION_INDEX.md)
+- [建立主辦方、活動與訂單，使用電子票及驗票](docs/my/02-ticketing.md)
+- [品牌設定、網站連結、Widget、API 與 Webhook](docs/my/03-customize.md)
+- [區域網路、網域與 HTTPS](docs/my/04-network.md) · [付款與郵件](docs/my/05-payments.md)
+- [備份、復原、更新及日常維護](docs/my/06-maintenance.md) · [復原指令](docs/examples/local/RESTORE.md) · [疑難排解](docs/my/07-troubleshoot.md)
 
-## Validation and known limits
+Dompdf 輸出的緬甸文 PDF 發票仍可能出現複合字形問題。正式付款、外部 SMTP、原生語言審校與 Cloud 驗收須各自確認。 [版本表](DOCUMENTATION_MATRIX.md) · [已知限制](localization-kit/burmese/KNOWN_ISSUES.md)
 
-Portable Preview has local test evidence for installation, ticketing, a free order, local email and QR check-in. Use test data on your own machine before deployment. The full language lifecycle and same-browser login isolation between editions are awaiting QA-L10N regression testing. The sign-in image above illustrates the archived version.
+## 授權與署名
 
-Dompdf can misrender combined Myanmar letters in PDF invoices. Native-language review, Codex Cloud acceptance, production payments and external SMTP remain separate acceptance items. [Acceptance record](DOCUMENTATION_ACCEPTANCE.md) · [Test evidence](docs/burmese-localization/TEST_REPORT.md) · [Known issues](localization-kit/burmese/KNOWN_ISSUES.md) · [Version matrix](DOCUMENTATION_MATRIX.md) · [Documentation changelog](DOCUMENTATION_CHANGELOG.md)
-
-## Source and licensing
-
-Based on [Hi.Events](https://github.com/HiEventsDev/Hi.Events). Preserve the **Powered by Hi.Events** attribution in web pages and mail and meet the applicable source obligations under [AGPL-3.0 and the attribution terms](LICENCE). Reserved seating, box office and enterprise SSO require the applicable [Hi.Events Enterprise licence](https://hi.events/licensing).
+原始專案為 [Hi.Events](https://github.com/HiEventsDev/Hi.Events)。請遵守 [AGPL-3.0 與署名條款](LICENCE)，並保留頁面及郵件的 **Powered by Hi.Events** 署名。指定座位、現場售票與企業單一登入須具備適用的 [Hi.Events Enterprise 授權](https://hi.events/licensing)。
