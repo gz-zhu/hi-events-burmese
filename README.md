@@ -35,7 +35,7 @@ docker compose -p burmese-demo up -d --no-build --wait --wait-timeout 300
 docker compose -p burmese-demo ps
 ~~~
 
-示範限定本機回送介面。應用程式使用 [8123](http://localhost:8123)，Mailpit 測試收件匣使用 [18123](http://localhost:18123)。已有同名專案或連接埠時，請選擇各自的專案、連接埠及新環境。Docker 事故期間現有站點維持停止。安裝指令適用於已具備可用 Docker Engine 的環境。 [Windows 啟動器](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/examples/windows/Burmese-8123.ps1)
+示範限定本機回送介面。應用程式使用 [8123](http://localhost:8123)，Mailpit 測試收件匣使用 [18123](http://localhost:18123)。已有同名專案或連接埠時，請選擇各自的專案、連接埠及新環境。Docker 事故期間現有站點維持停止。安裝指令適用於已具備可用 Docker Engine 的環境。 [Windows 啟動器](https://github.com/gz-zhu/hi-events-burmese/blob/ae42f4e20fe45f1707f86ef2cd7a6287069a8cad/docs/examples/windows/Burmese-8123.ps1)
 
 ## 操作與維護
 
