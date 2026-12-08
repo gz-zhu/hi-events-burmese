@@ -1,6 +1,6 @@
 # Hi.Events Burmese Edition documentation
 
-[Upstream English README](README.md) · [မြန်မာဘာသာ README](README.my.md) · [Documentation matrix](DOCUMENTATION_MATRIX.md) · [Glossary](TRANSLATION_GLOSSARY.md) · [Changelog](DOCUMENTATION_CHANGELOG.md)
+[English README](README.md) · [မြန်မာဘာသာ README](README.my.md) · [Documentation matrix](DOCUMENTATION_MATRIX.md) · [Glossary](TRANSLATION_GLOSSARY.md) · [Changelog](DOCUMENTATION_CHANGELOG.md)
 
 | Chapter | Guide |
 |---|---|
