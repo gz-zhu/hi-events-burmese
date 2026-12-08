@@ -133,7 +133,7 @@ export const Register = () => {
 
             <div className={classes.registerCard}>
                 {passwordLoginEnabled && (
-                <form onSubmit={form.onSubmit((values) => registerUser(values as RegisterAccountRequest))}>
+                <form onSubmit={form.onSubmit(registerUser)}>
 
                     <SimpleGrid verticalSpacing={{base: "md", lg: 0}} cols={{base: 1, lg: 2}} mb="md">
                         <TextInput

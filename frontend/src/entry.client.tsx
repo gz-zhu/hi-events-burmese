@@ -14,7 +14,6 @@ declare global {
         __REHYDRATED_STATE__?: DehydratedState;
         __THEME_COLORS__?: ThemeColors;
         __SSR_STYLED__?: boolean;
-        __SSR_LOCALE__?: string;
     }
 }
 
