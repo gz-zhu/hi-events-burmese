@@ -1,229 +1,52 @@
-<div align="center">
+# Hi.Events Burmese Edition
 
-<img src=".github/assets/readme-banner.png" alt="Hi.Events - Open-source event ticketing and management platform" width="100%">
+> 此首頁刊登於預設分支 `feature/burmese-localization`。產品安裝、建置與測試資料請使用[產品交付版本](https://github.com/gz-zhu/hi-events-burmese/tree/8fc64dfed9373a76cce15680e3670d9ae90bc27d)。以下複製指令已指定產品交付分支。
 
-# Hi.Events
+**繁體中文** | [English](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/README.en.md) | [မြန်မာဘာသာ](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/README.my.md)
 
-### Open-source event ticketing and management platform
+Hi.Events Burmese Edition 是獨立維護的私人自架票務版本，以 [Hi.Events v2.2.0](https://github.com/HiEventsDev/Hi.Events/tree/6ec8a7915d9e4eb00c12475849ec2e481760226a) 為基礎，沿用上游操作介面並加入緬甸語 Unicode 及 Noto Sans Myanmar 字型支援。可建立及發布活動、設定票種與商品、管理訂單與出席者、簽發電子票及使用 QR Code 驗票。另行維護的 [SYUATELIER EVENTS Professional Edition](https://github.com/gz-zhu/syuatelier-events-professional/tree/codex/professional-v21-delivery) 有自己的品牌、儲存庫與業務資料。
 
-Sell tickets online for conferences, nightlife events, concerts, club nights, workshops, and festivals.<br>
-Self-hosted or cloud. Your events, your brand, your data.
+![Portable Preview 本機驗收時的緬甸語登入畫面](docs/my/images/login-my.png)
 
-[Try Cloud →](https://app.hi.events/auth/register?utm_source=gh-readme) · [Live Demo](https://app.hi.events/event/2/hievents-conference-2030?utm_source=gh-readme) · [Documentation](https://hi.events/docs?utm_source=gh-readme) · [Enterprise & licensing](https://hi.events/licensing?utm_source=gh-readme) · [Website](https://hi.events?utm_source=gh-readme)
+Portable Preview 已有安裝、免費訂單、本機測試信件及 QR 驗票的歷史驗收紀錄。兩庫各有 **22 種可選介面語言**並已完成靜態盤點。全語言的真實瀏覽器、帳戶及雙站登入隔離驗收仍屬 QA-L10N。繁體中文是文件首頁的語言。應用程式首次訪問的語言協商以瀏覽器偏好為準，候選修復仍待驗收。 [驗收紀錄](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/DOCUMENTATION_ACCEPTANCE.md)
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/HiEventsDev/hi.events/blob/develop/LICENCE)
-[![GitHub Release](https://img.shields.io/github/v/release/HiEventsDev/hi.events?include_prereleases)](https://github.com/HiEventsDev/hi.events/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/HiEventsDev/hi.events?style=flat)](https://github.com/HiEventsDev/hi.events)
-[![Docker Pulls](https://img.shields.io/docker/pulls/daveearley/hi.events-all-in-one)](https://hub.docker.com/r/daveearley/hi.events-all-in-one)
-[![E2E Tests](https://github.com/HiEventsDev/hi.events/actions/workflows/e2e.yml/badge.svg?event=push)](https://github.com/HiEventsDev/hi.events/actions/workflows/e2e.yml)
+## 安裝與本機啟動
 
-<a href="https://trendshift.io/repositories/10563" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/10563" alt="HiEventsDev%2Fhi.events | Trendshift" width="250" height="55"/>
-</a>
+單站本機評估建議使用支援虛擬化的 64 位元電腦、約 8 GB RAM 和約 30 GB SSD 可用空間。雙站或原始碼建置需要更多空間。先設定 Windows、WSL 2、Ubuntu、Docker Desktop 的 Linux Engine 及 Git。 [緬甸語零基礎安裝](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/01-install.md)
 
-<p>
-<a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.pt-br.md">Português (Brasil)</a> · <a href="README.pl.md">Polski</a> · <a href="README.cs.md">Čeština</a> · <a href="README.sk.md">Slovenčina</a> · <a href="README.hu.md">Magyar</a> · <a href="README.sv.md">Svenska</a> · <a href="README.fi.md">Suomi</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-cn.md">简体中文</a> · <a href="README.zh-hk.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
-</p>
+使用獲授權的 GitHub 帳戶，在 WSL 的 Ubuntu 終端執行。
 
-</div>
+~~~bash
+git clone --branch codex/portable-burmese-kit https://github.com/gz-zhu/hi-events-burmese.git
+cd hi-events-burmese
+~~~
 
-<br>
+| 安裝方式 | 所需來源 |
+| --- | --- |
+| 原始碼建置 | 結合固定提交與依賴鎖檔建置，啟動時使用實際建出的映像標籤。 [建置方法](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/examples/local/SOURCE_BUILD.md) |
+| Portable Preview 離線封存 | 向維護者取得封存檔與 SHA-256，核對後執行 `docker load -i /path/to/verified-archive.tar.gz`。以下使用匯入後的本機標籤。 |
+| Localization Kit | 適用於符合指定上游基準的安裝。請執行 dry-run 並核對版本及驗證結果。 [移植套件](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/localization-kit/burmese/INSTALL.md) |
 
-> [!NOTE]
-> **Hi.Events 2.0 is here** with recurring events, reserved seating, a box office, lineups and schedules, single
-> sign-on, team permissions and API keys. [See what's new →](https://github.com/HiEventsDev/hi.events/releases)
+~~~bash
+cd docs/examples/local
+./make-local-env.sh burmese-demo 8123 18123 syuatelier/hi-events:burmese-v2.2.0-portable-preview
+docker compose -p burmese-demo config --quiet
+docker compose -p burmese-demo up -d --no-build --wait --wait-timeout 300
+docker compose -p burmese-demo ps
+~~~
 
-<br>
+示範限定本機回送介面。應用程式使用 [8123](http://localhost:8123)，Mailpit 測試收件匣使用 [18123](http://localhost:18123)。已有同名專案或連接埠時，請選擇各自的專案、連接埠及新環境。Docker 事故期間現有站點維持停止。安裝指令適用於已具備可用 Docker Engine 的環境。 [Windows 啟動器](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/examples/windows/Burmese-8123.ps1)
 
-<img alt="Hi.Events event dashboard on desktop and an event page on mobile" src=".github/assets/readme-showcase.png" width="100%"/>
+## 操作與維護
 
-<br>
+- [緬甸語操作手冊與文件索引](DOCUMENTATION_INDEX.md)
+- [建立主辦方、活動與訂單，使用電子票及驗票](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/02-ticketing.md)
+- [品牌設定、網站連結、Widget、API 與 Webhook](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/03-customize.md)
+- [區域網路、網域與 HTTPS](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/04-network.md) · [付款與郵件](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/05-payments.md)
+- [備份、復原、更新及日常維護](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/06-maintenance.md) · [復原指令](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/examples/local/RESTORE.md) · [疑難排解](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/docs/my/07-troubleshoot.md)
 
-## Why Hi.Events?
+Dompdf 輸出的緬甸文 PDF 發票仍可能出現複合字形問題。正式付款、外部 SMTP、原生語言審校與 Cloud 驗收須各自確認。 [版本表](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/DOCUMENTATION_MATRIX.md) · [已知限制](https://github.com/gz-zhu/hi-events-burmese/blob/8fc64dfed9373a76cce15680e3670d9ae90bc27d/localization-kit/burmese/KNOWN_ISSUES.md)
 
-Most ticketing platforms take a fee on every ticket and keep your customer data. **Hi.Events is an open-source
-alternative to Eventbrite, Tickettailor, Dice.fm and other ticketing platforms** that gives you full control over your
-branding, checkout and data.
+## 授權與署名
 
-Trusted by thousands of event organizers worldwide — from nightlife promoters and festivals to venues, community groups,
-and conference hosts. Run it yourself, or let us run it for you on Hi.Events Cloud.
-
-<br>
-
-## Features
-
-**📅 Events**
-- One-off and recurring events, with per-date prices, capacity and times
-- Duplicate an event in one click
-- Saved venues and online events
-- Event homepage designer and branded organizer pages
-- Lineup and schedule pages
-
-**🎟️ Tickets & products**
-- Paid, free, donation and tiered tickets
-- Reserved seating <sup>Enterprise</sup>
-- Add-ons and merchandise
-- Hidden tickets unlocked by promo codes
-- Per-order limits and scheduled sale windows
-- Shared capacity and automatic waitlists
-
-**🛒 Selling**
-- Customisable embeds for your own site: ticket widgets, buttons, event lists, lineups and schedules
-- Promo codes and discounts
-- Tracking links for promoters and affiliates
-- Custom registration questions
-- Marketing opt-in at checkout
-- Meta, TikTok, Google Analytics and Tag Manager tracking
-
-**💳 Payments**
-- Payouts to your own Stripe account
-- Taxes and fees, included or added at checkout
-- Invoicing and offline payments
-- Full and partial refunds
-
-**🚪 Attendees & the door**
-- Box office for door sales <sup>Enterprise</sup>
-- Check-in by phone camera or USB scanner
-- Shareable check-in lists with live counts
-- Attendee messaging and custom email templates
-- Branded PDF tickets
-- Manually added attendees
-- Sales, tax and promo code reports
-
-<br>
-
-## Built for organisations
-
-**🔐 Security & access**
-- Single sign-on
-- Two-factor authentication
-- Team roles and permissions
-- Multiple organizers under one account
-
-**🔌 Integrations**
-- REST API and API keys
-- Webhooks
-- CSV and XLSX exports
-
-**🗄️ Your data**
-- Self-host with Docker
-- Account deletion and anonymisation
-- Available in 21 languages
-
-**✅ Tested**
-- A comprehensive test suite is run on every change
-
-<br>
-
-## Quick Start
-
-Built with **Laravel 13** (PHP >=8.3) · **React 19** with SSR · **TypeScript** · **PostgreSQL** · **Redis** · **Docker**.
-
-### One-Click Deploy
-
-[![Deploy on DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://github.com/HiEventsDev/hi.events-digitalocean)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://github.com/HiEventsDev/hi.events-render.com)
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/8CGKmu?referralCode=KvSr11)
-[![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/8DIRY6)
-
-### Docker
-
-```bash
-git clone https://github.com/HiEventsDev/hi.events.git
-cd hi.events/docker/all-in-one
-
-cp .env.example .env
-
-# Generate keys (Linux/macOS)
-echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
-echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
-
-docker compose up -d
-```
-
-> [!TIP]
-> **Windows users:** See `./docker/all-in-one/README.md` for key generation instructions.
-
-Open `http://localhost:8123` and create your account.
-
-📖 [Full installation guide](https://hi.events/docs/getting-started?utm_source=gh-readme)
-
-> [!IMPORTANT]
-> **Upgrading from 1.x?** Read the [release notes](https://github.com/HiEventsDev/hi.events/releases) before upgrading.
-
-### REST API
-
-Create API keys under **Settings → API keys**, where you'll also find the API reference.
-
-<br>
-
-## Languages
-
-English, Deutsch, Français, Italiano, Nederlands, Español, Português, Português (Brasil),
-Polski, Čeština, Slovenčina, Magyar, Svenska, Suomi, Ελληνικά, Türkçe, Tiếng Việt, 简体中文, 繁體中文, 日本語 and 한국어.
-
-Corrections and new languages are welcome — see the [contributing guide](CONTRIBUTING.md).
-
-<br>
-
-## Hi.Events Cloud
-
-Prefer not to self-host? **[Hi.Events Cloud](https://app.hi.events/auth/register?utm_source=gh-readme)** is the fully
-managed version, run by the team that builds Hi.Events.
-
-[Get started →](https://app.hi.events/auth/register?utm_source=gh-readme)
-
-<br>
-
-## Licensing
-
-Hi.Events is licensed under **AGPL-3.0 with additional terms**. The additional terms require the "Powered by Hi.Events"
-attribution to be retained on pages and emails generated by the software — see [LICENCE](LICENCE) for the exact wording.
-
-Reserved seating and the box office are covered by the [Hi.Events Enterprise Licence](backend/ee/LICENCE) and need a
-licence for production use.
-
-**Commercial licences are available** if you'd like to remove the attribution or need terms that suit a white-labelled
-deployment. [Licensing options](https://hi.events/licensing?utm_source=gh-readme) ·
-[hello@hi.events](mailto:hello@hi.events)
-
-<br>
-
-## Contributing
-
-Contributions are welcome — see the [contributing guide](CONTRIBUTING.md) to get started. Please open an issue or
-discussion before starting significant work so we can align on the approach. Contributors sign
-a [CLA](CLA.md).
-
-<a href="https://github.com/HiEventsDev/hi.events/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=HiEventsDev/hi.events" alt="Hi.Events contributors" />
-</a>
-
-<br>
-
-## Security
-
-Found a vulnerability? Please report it privately to [security@hi.events](mailto:security@hi.events) rather than opening
-a public issue. See our [security policy](SECURITY.md).
-
-<br>
-
-## Support
-
-📖 [Documentation](https://hi.events/docs?utm_source=gh-readme) ·
-🐛 [GitHub Issues](https://github.com/HiEventsDev/hi.events/issues) ·
-💬 [Discussions](https://github.com/HiEventsDev/hi.events/discussions) ·
-📧 [hello@hi.events](mailto:hello@hi.events)
-
-New features and improvements are listed on
-the [releases page](https://github.com/HiEventsDev/hi.events/releases).
-
-<br>
-
-<div align="center">
-
-**[Website](https://hi.events)** · **[Documentation](https://hi.events/docs)** · **[Cloud](https://app.hi.events/auth/register?utm_source=gh-readme)** · **[Licensing](https://hi.events/licensing)**
-
-Made with ☘️ in Ireland
-
-</div>
+原始專案為 [Hi.Events](https://github.com/HiEventsDev/Hi.Events)。請遵守 [AGPL-3.0 與署名條款](LICENCE)，並保留頁面及郵件的 **Powered by Hi.Events** 署名。指定座位、現場售票與企業單一登入須具備適用的 [Hi.Events Enterprise 授權](https://hi.events/licensing)。
