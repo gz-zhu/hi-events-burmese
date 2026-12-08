@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { EventCreatePage } from '../../pages/event-create.page';
 import { uniqueName } from '../../utils/unique';
-import { cookieDomain } from '../../utils/env';
+import { cookieDomain, LOCALE_COOKIE_NAME } from '../../utils/env';
 import { fileURLToPath } from 'node:url';
 
 const toUtcDate = (value: string): Date =>
@@ -230,7 +230,7 @@ test.describe('event creation', () => {
   test('dates follow the locale format (24-hour clock in German)', async ({ freshAccount }) => {
     const title = uniqueName('E2E German Event');
     const page = await freshAccount.newAuthedPage();
-    await page.context().addCookies([{ name: 'locale', value: 'de', domain: cookieDomain(), path: '/' }]);
+    await page.context().addCookies([{ name: LOCALE_COOKIE_NAME, value: 'de', domain: cookieDomain(), path: '/' }]);
 
     const events = new EventCreatePage(page);
     await events.gotoDashboard();

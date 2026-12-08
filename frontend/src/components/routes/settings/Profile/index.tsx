@@ -10,7 +10,7 @@ import {useResendEmailConfirmation} from "../../../../mutations/useResendEmailCo
 import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler.tsx";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {timezones} from "../../../../../data/timezones.ts";
-import {availableLocales, getLocaleName, localeToFlagEmojiMap, SupportedLocales} from "../../../../locales.ts";
+import {saveLocaleCookie, availableLocales, getLocaleName, localeToFlagEmojiMap, SupportedLocales} from "../../../../locales.ts";
 import {getConfig} from "../../../../utilites/config.ts";
 import {Callout} from "../../../common/Callout";
 import {ConfirmIdentityModal} from "../../../common/ConfirmIdentity/ConfirmIdentityModal.tsx";
@@ -95,7 +95,7 @@ const Profile = () => {
                 showSuccess(t`Profile updated successfully`);
 
                 if (localeChanged) {
-                    document.cookie = `locale=${values.locale};path=/;max-age=31536000`;
+                    saveLocaleCookie(values.locale);
                     window.location.reload();
                 }
             },

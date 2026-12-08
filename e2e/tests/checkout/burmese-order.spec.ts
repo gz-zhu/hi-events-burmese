@@ -1,11 +1,12 @@
 import {expect, test} from '../../fixtures';
 import {createCompletedOrder, createLiveEventWithProduct, createSoldOutEvent} from '../../api/factory';
-import {API_BASE_URL} from '../../utils/env';
+import {API_BASE_URL, LOCALE_COOKIE_NAME} from '../../utils/env';
 import {uniqueEmail} from '../../utils/unique';
 
 test.use({locale: 'my-MM'});
 
 test('a Burmese free order preserves JPY, Tokyo time, ticket email and check-in', async ({account, api, page, playwright, mailpit}) => {
+    await page.context().addCookies([{name: LOCALE_COOKIE_NAME, value: 'my', url: new URL(API_BASE_URL).origin}]);
     const event = await createLiveEventWithProduct(api, {
         organizerId: account.organizerId,
         title: 'တိုကျို မြန်မာဂီတည',

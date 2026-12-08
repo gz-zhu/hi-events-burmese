@@ -10,3 +10,6 @@ export const SUPERADMIN_EMAIL = process.env.E2E_SUPERADMIN_EMAIL ?? 'superadmin@
 export const SUPERADMIN_PASSWORD = process.env.E2E_SUPERADMIN_PASSWORD ?? 'SuperAdminPass123!';
 
 export const cookieDomain = (): string => new URL(BASE_URL).hostname;
+
+const frontendPort = new URL(BASE_URL).port;
+export const LOCALE_COOKIE_NAME = process.env.E2E_LOCALE_COOKIE_NAME ?? (frontendPort ? `locale_${frontendPort}` : 'locale');
